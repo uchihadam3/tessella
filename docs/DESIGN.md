@@ -231,7 +231,7 @@ e buracos contam como apagado.**
 desenha um caminho entre os dois poços do painel. Nada mais muda de regra no deserto — muda só *onde*
 a luz aparece e *quanto* dela dá para ver.
 
-**Ensinar uma vez, depois nunca mais mostrar tudo** (como o The Witness): o primeiro painel mostra o
+**Ensinar uma vez, depois nunca mais mostrar tudo** (como o The Witness) — os cinco primeiros ensinam às claras; do sexto em diante não há grade no chão e cada um é mais difícil de achar que o anterior: o primeiro painel mostra o
 caminho inteiro (o sol passa pelos furos de uma cobertura de pedra e marca o próprio painel). Daí em
 diante cada painel esconde a luz de um jeito novo e é preciso pensar onde está o resto:
 
@@ -242,13 +242,13 @@ diante cada painel esconde a luz de um jeito novo e é preciso pensar onde está
 | 3 | portão | um pano sobre a cobertura inteira | só os furos, vistos por baixo |
 | 4 | avenida | a luz cai no chão, não no painel | o piso tem a grade e os dois poços do painel |
 | 5 | avenida | uma estela faz sombra em duas colunas | dar a volta: o caminho está gravado atrás dela |
-| 6 | avenida | areia sobre um trecho (e nos furos acima) | deduzir: o único caminho fino que liga as pontas |
-| 7 | avenida | o chão todo soterrado | ler a treliça por baixo |
+| 6 | avenida | areia sobre um trecho (e nos furos acima); sem grade no chão | deduzir: o único caminho fino que liga as pontas |
+| 7 | avenida | o chão todo soterrado; o teto tem um anel de furos-isca | ler a treliça por baixo e achar a parte que liga os poços |
 | 8 | fora do pátio | um muro no caminho | as fileiras de trás sobem pela parede: desdobrar |
-| 9 | pátio | a luz vai longe | seguir o feixe da placa de bronze até a parede do santuário |
-| 10 | pátio | duas treliças, uma sobre a outra | só passa onde as duas estão abertas (o chão mostra o começo) |
-| 11 | pátio | ladrilhos polidos | só brilham vistos das pegadas no chão |
-| 12 | pátio | vigas no lugar de treliça | desta vez o caminho é a sombra |
+| 9 | pátio | a luz vai longe, para trás de você | seguir o feixe da placa de bronze até um muro em ruína nas dunas |
+| 10 | pátio | duas treliças sobre um chão soterrado | por baixo, o céu só aparece onde as duas estão abertas |
+| 11 | pátio | um piso todo polido | só brilha visto de um degrau da escada do santuário (pegadas) |
+| 12 | pátio | vigas bem no alto, a sombra cai longe | desta vez o caminho é a sombra |
 | 13–15 | coração | dois disfarces de uma vez | estela + areia na gravação; duas treliças sobre chão soterrado; vigas + areia |
 
 **Erro:** o painel inteiro pisca (como nos painéis de ambiente do Witness — mostrar quadrados entregaria a

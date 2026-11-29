@@ -84,6 +84,16 @@ export class PanelView {
   powered = false;
   /** tiles where sunlight falls on the face (drawn as warm patches; set by the place) */
   sunTiles: Set<number> | null = null;
+  /**
+   * When set, the sun on the face is a glare: it only shows seen from around this direction (world,
+   * from the face) — straight in front of the panel there is nothing to see.
+   */
+  glareDir: THREE.Vector3 | null = null;
+  glareTol = 13;
+  /** how much of the glare is seen now (0..1) */
+  private glareSeen = 0;
+  /** the camera the glare is judged from */
+  static viewer: THREE.Camera | null = null;
   solved = false;
   hover: number = -1; // tile index, -2 seal
   pressFlash = 0;
@@ -382,6 +392,20 @@ export class PanelView {
   /** Per-frame animation; returns true if something changed. */
   update(dt: number, time: number): boolean {
     let changed = this.dirty;
+    if (this.glareDir && PanelView.viewer) {
+      const c = new THREE.Vector3();
+      this.face.getWorldPosition(c);
+      const v = PanelView.viewer.position.clone().sub(c);
+      const d = v.length();
+      const ang = THREE.MathUtils.radToDeg(v.normalize().angleTo(this.glareDir));
+      // fully there within the tolerance, a faint sheen a little outside it, nothing beyond
+      let seen = d > 9 ? 0 : THREE.MathUtils.clamp(1 - (ang - this.glareTol) / 9, 0, 1);
+      seen = Math.round(seen * 10) / 10;
+      if (seen !== this.glareSeen) {
+        this.glareSeen = seen;
+        changed = true;
+      }
+    }
     for (let i = 0; i < this.anim.length; i++) {
       const target = this.state[i];
       const a = this.anim[i];
@@ -559,7 +583,10 @@ export class PanelView {
           ctx.globalAlpha = 1;
         }
         // sunlight falling on this tile through something above the panel
-        if (this.sunTiles?.has(i)) {
+        const sunK = this.glareDir ? this.glareSeen : 1;
+        if (sunK > 0 && this.sunTiles?.has(i)) {
+          ctx.save();
+          ctx.globalAlpha = sunK;
           const cx = x + S / 2, cy = y + S / 2;
           const sg = ctx.createRadialGradient(cx, cy, S * 0.05, cx, cy, S * 0.62);
           sg.addColorStop(0, a > 0.5 ? 'rgba(255,236,170,0.55)' : 'rgba(255,214,120,0.85)');
@@ -567,6 +594,7 @@ export class PanelView {
           sg.addColorStop(1, 'rgba(255,190,90,0)');
           ctx.fillStyle = sg;
           ctx.fillRect(x, y, S, S);
+          ctx.restore();
         }
         // error blink
         if (blinkOn && this.blinkTiles.has(i)) {

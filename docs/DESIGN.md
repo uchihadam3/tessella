@@ -242,17 +242,22 @@ diante cada painel esconde a luz de um jeito novo e é preciso pensar onde está
 | 3 | portão | um pano sobre a cobertura inteira | só os furos, vistos por baixo |
 | 4 | avenida | a luz cai no chão, não no painel | o piso tem a grade e os dois poços do painel |
 | 5 | avenida | uma estela faz sombra em duas colunas | dar a volta: o caminho está gravado atrás dela |
-| 6 | avenida | areia sobre um trecho (e nos furos acima); sem grade no chão | deduzir: o único caminho fino que liga as pontas |
-| 7 | avenida | o chão todo soterrado; o teto tem um anel de furos-isca | ler a treliça por baixo e achar a parte que liga os poços |
+| 6 | avenida | nada à vista — o painel parece apagado | dar uns passos para o lado: o reflexo do sol na tela mostra o caminho |
+| 7 | avenida | o chão todo soterrado; o teto tem um anel de furos-isca; sem grade | ler a treliça por baixo e achar a parte que liga os poços |
 | 8 | fora do pátio | um muro no caminho | as fileiras de trás sobem pela parede: desdobrar |
-| 9 | pátio | a luz vai longe, para trás de você | seguir o feixe da placa de bronze até um muro em ruína nas dunas |
+| 9 | pátio | uma laje sobre o laguinho em frente ao painel | o caminho está em ouro na face de baixo da laje: só a água mostra |
 | 10 | pátio | duas treliças sobre um chão soterrado | por baixo, o céu só aparece onde as duas estão abertas |
-| 11 | pátio | um piso todo polido | só brilha visto de um degrau da escada do santuário (pegadas) |
-| 12 | pátio | vigas bem no alto, a sombra cai longe | desta vez o caminho é a sombra |
-| 13–15 | coração | dois disfarces de uma vez | estela + areia na gravação; duas treliças sobre chão soterrado; vigas + areia |
+| 11 | pátio | um piso polido sem marca nenhuma | só brilha visto de um ponto, a dois passos do painel |
+| 12 | pátio | vigas no alto fazem sombra nas costas do painel | dar a volta; de trás tudo fica espelhado |
+| 13 | coração | reflexo do sol na tela + uma palmeira tapando um canto | ver de lado e deduzir o canto |
+| 14 | coração | duas treliças + furos-isca sobre chão soterrado | combinar as duas e achar o caminho |
+| 15 | coração | laje no laguinho com parte do ouro gasto | ler no reflexo e deduzir o resto |
+
+Tudo fica perto do painel, na sua cara: o truque é *de onde* olhar (de lado, de cima, de trás, na água),
+não *quão longe* ir.
 
 **Erro:** o painel inteiro pisca (como nos painéis de ambiente do Witness — mostrar quadrados entregaria a
-resposta). **Técnica:** `src/world/areas/desert.ts` (cobertura, pérgola e suas variações, placa de bronze);
+resposta). **Técnica:** `src/world/areas/desert.ts` (cobertura, pérgola e suas variações, reflexo na tela, laguinho, sombra nas costas);
 `tools/build-desert.ts` escreve os painéis e confere que cada desenho é um caminho e que, nos de
 dedução, o que se vê basta para uma resposta só (`src/puzzle/pathsolver.ts`).
 

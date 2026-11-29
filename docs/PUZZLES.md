@@ -437,7 +437,7 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 |---|---|---|---|---|---|
 | mosaic.light.1 | 4×4 | well + Placa | 1 | 2 | A luz da pérgola cai no chão, ao lado do painel; os poços no piso dizem que aquele chão é o painel. |
 | mosaic.light.2 | 4×4 | well + Placa | 1 | 3 | Uma estela faz sombra num pedaço do caminho; atrás dela o caminho inteiro está gravado. |
-| mosaic.light.3 | 5×5 | well + Placa | 1 | 3 | A areia cobre um trecho: o caminho que falta é o único que liga as pontas sem encostar. |
+| mosaic.light.3 | 5×5 | well + Placa | 1 | 3 | De frente não há nada; alguns passos para o lado, o sol brilha no próprio painel e mostra o caminho. |
 | mosaic.light.4 | 5×5 | well + Placa | 1 | 4 | O chão está todo soterrado: só a treliça, vista por baixo, mostra o caminho. |
 | mosaic.light.5 | 4×5 | well + Placa | 1 | 4 | A pérgola encosta num muro: as primeiras fileiras da luz sobem pela parede. |
 
@@ -445,18 +445,18 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mosaic.court.1 | 4×4 | well + Placa | 1 | 3 | Uma placa de bronze reflete o sol: o caminho aparece longe, na parede do santuário. |
+| mosaic.court.1 | 4×4 | well + Placa | 1 | 3 | No alto de uma coluna, fora da vista, o caminho está incrustado em ouro: só aparece refletido no laguinho ao pé do painel. |
 | mosaic.court.2 | 5×5 | well + Placa | 1 | 5 | Duas treliças, uma sobre a outra: só passa luz onde as duas estão abertas. |
-| mosaic.court.3 | 5×5 | well + Placa | 1 | 4 | Ladrilhos polidos que só brilham vistos de um ponto: as pegadas no chão. |
-| mosaic.court.4 | 5×5 | well + Placa | 1 | 4 | Vigas de pedra no alto: desta vez o caminho é a sombra. |
+| mosaic.court.3 | 5×5 | well + Placa | 1 | 4 | Um piso polido que só brilha visto de um ponto, a dois passos do painel, sem marca nenhuma. |
+| mosaic.court.4 | 5×5 | well + Placa | 1 | 4 | Vigas no alto fazem sombra nas costas do painel: dar a volta — e lembrar que de trás tudo fica ao contrário. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mosaic.heart.1 | 5×5 | well + Placa | 1 | 7 | Coração: a estela faz sombra em metade do caminho e a areia cobriu o pé da gravação. |
+| mosaic.heart.1 | 5×5 | well + Placa | 1 | 7 | Coração: o brilho do sol no painel, com uma palmeira tapando um canto — o resto se deduz. |
 | mosaic.heart.2 | 5×5 | well + Placa | 1 | 8 | Coração: duas treliças sobre um chão todo soterrado. |
-| mosaic.heart.3 | 6×6 | well + Placa | 1 | 8 | Coração: a sombra das vigas, com a areia cobrindo o meio. |
+| mosaic.heart.3 | 6×6 | well + Placa | 1 | 8 | Coração: o reflexo do topo da coluna, com areia sobre parte da incrustação — o resto se deduz. |
 
 ### secret
 

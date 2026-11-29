@@ -13,7 +13,7 @@ import type { PuzzleDef } from '../../puzzle/types';
 import type { AreaId } from '../../data/areas';
 import { rng } from '../noise';
 import { audio } from '../../audio';
-import { hoodStation, pergolaStation, mirrorStation } from './desert';
+import { hoodStation, pergolaStation, glareStation, poolStation, backShadowStation } from './desert';
 import { DESERT_SEEN } from '../../data/puzzles/mosaic';
 
 // ───────────────────────── station helpers ─────────────────────────
@@ -451,30 +451,27 @@ export function buildMosaic(world: World, pm: PanelManager): AreaCtx {
     pergolaStation(a, ld[0], 'light', L(-34, 3.6), R, sand, sandS),
     pergolaStation(a, ld[1], 'light', L(-34, -3.6), nR, sand, sandS, { stele: { fromCol: 2, cols: 2 } }),
     // (from here on, nothing is handed over: no grid on the floor, only the wells)
-    pergolaStation(a, ld[2], 'light', L(-25, 3.6), R, sand, sandS, { sand: DESERT_SEEN['mosaic.light.3'], clog: true, noGrid: true }),
+    glareStation(a, ld[2], 'light', L(-25, 4.5), nR, 1),
     pergolaStation(a, ld[3], 'light', L(-25, -3.6), nR, sand, sandS, { sand: '?????/?????/?????/?????/?????', decoys: true, noGrid: true }),
     pergolaStation(a, ld[4], 'light', L(-14, -23.5), nR, sand, sandS, { wall: 2, noGrid: true }),
   ];
 
   // ── the court ──
   const cd = a.group('court');
-  // the bronze plate throws the light far behind you, onto a ruined wall out in the dunes
-  const wallAt = L(0, 31);
-  // the polished tiles gleam only seen from one step of the sanctuary stairs
-  const stepAt = L(16, -10.35);
-  const stepY = cy + ((16 - (22 - steps * run)) / (steps * run)) * (roofY - cy) + ((roofY - cy) / steps) * 0.5;
+  // (everything in front of you; seen only the right way)
+  const gleamSpot = L(7.4, -7.6);
   const court = [
-    mirrorStation(a, cd[0], 'court', L(11, 0), F, { x: wallAt.x, z: wallAt.z, y: a.y(wallAt.x, wallAt.z) + 2.2, build: true }, cy, sand),
+    poolStation(a, cd[0], 'court', L(10, 0), nF, sand, '', cy),
     pergolaStation(a, cd[1], 'court', L(-8, -7), nR, sand, sandS, { twoRoofs: true, sand: '?????/?????/?????/?????/?????', noGrid: true, y: cy }),
-    pergolaStation(a, cd[2], 'court', L(5, -7), nR, sand, sandS, { gleam: true, spot: { x: stepAt.x, z: stepAt.z, y: stepY }, noGrid: true, y: cy }),
-    pergolaStation(a, cd[3], 'court', L(-8, 7), R, sand, sandS, { beams: true, height: 6, noGrid: true, y: cy }),
+    pergolaStation(a, cd[2], 'court', L(5, -7), nR, sand, sandS, { gleam: true, spot: { x: gleamSpot.x, z: gleamSpot.z, y: cy + 0.06 }, hideSpot: true, noGrid: true, y: cy }),
+    backShadowStation(a, cd[3], 'court', L(-8, 9), nF, sand, cy),
   ];
   // ── the heart: the same sun, hidden two ways at once ──
   const hd = a.group('heart');
   const heart = [
-    pergolaStation(a, hd[0], 'heart', L(5, 7), R, sand, sandS, { stele: { fromCol: 3, cols: 2, sandRows: 2 }, noGrid: true, y: cy }),
+    glareStation(a, hd[0], 'heart', L(5, 9), nF, -1, DESERT_SEEN['mosaic.heart.1'], cy),
     pergolaStation(a, hd[1], 'heart', L(13, 7), R, sand, sandS, { twoRoofs: true, decoys: true, sand: '?????/?????/?????/?????/?????', noGrid: true, y: cy }),
-    pergolaStation(a, hd[2], 'heart', L(-1.2, 0), nF, sand, sandS, { beams: true, height: 6, sand: DESERT_SEEN['mosaic.heart.3'], clog: true, cs: 0.85, noGrid: true, y: cy }),
+    poolStation(a, hd[2], 'heart', L(-3, 0), nF, sand, DESERT_SEEN['mosaic.heart.3'], cy),
   ];
   a.addTotem(S.x, S.z, roofY + 4.8);
   a.exclude(C.x, C.z, 26);

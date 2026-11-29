@@ -81,7 +81,7 @@ const P: AreaPuzzles = {
       target: '11100/00100/00111/00001/00001',
       targetDisplay: 'world',
       difficulty: 3,
-      note: 'A areia cobre um trecho: o caminho que falta é o único que liga as pontas sem encostar.',
+      note: 'De frente não há nada; alguns passos para o lado, o sol brilha no próprio painel e mostra o caminho.',
     }),
     puzzle('mosaic.light.4', {
       grid: `
@@ -121,7 +121,7 @@ const P: AreaPuzzles = {
       target: '1001/1001/1111/0000',
       targetDisplay: 'world',
       difficulty: 3,
-      note: 'Uma placa de bronze reflete o sol: o caminho aparece longe, na parede do santuário.',
+      note: 'Uma laje de pedra repousa sobre o laguinho; o caminho está incrustado em ouro na face de baixo — ninguém em pé vê, mas a água mostra.',
     }),
     puzzle('mosaic.court.2', {
       grid: `
@@ -147,7 +147,7 @@ const P: AreaPuzzles = {
       target: '00000/01110/11011/00000/00000',
       targetDisplay: 'world',
       difficulty: 4,
-      note: 'Ladrilhos polidos que só brilham vistos de um ponto: as pegadas no chão.',
+      note: 'Um piso polido que só brilha visto de um ponto, a dois passos do painel, sem marca nenhuma.',
     }),
     puzzle('mosaic.court.4', {
       grid: `
@@ -160,7 +160,7 @@ const P: AreaPuzzles = {
       target: '00011/00110/01100/11000/10000',
       targetDisplay: 'world',
       difficulty: 4,
-      note: 'Vigas de pedra no alto: desta vez o caminho é a sombra.',
+      note: 'Vigas no alto fazem sombra nas costas do painel: dar a volta — e lembrar que de trás tudo fica ao contrário.',
     }),
   ],
   heart: [
@@ -175,7 +175,7 @@ const P: AreaPuzzles = {
       target: '00111/11101/10001/00111/11100',
       targetDisplay: 'world',
       difficulty: 7,
-      note: 'Coração: a estela faz sombra em metade do caminho e a areia cobriu o pé da gravação.',
+      note: 'Coração: o brilho do sol no painel, com uma palmeira tapando um canto — o resto se deduz.',
     }),
     puzzle('mosaic.heart.2', {
       grid: `
@@ -202,7 +202,7 @@ const P: AreaPuzzles = {
       target: '111000/001000/001110/000010/011110/010000',
       targetDisplay: 'world',
       difficulty: 8,
-      note: 'Coração: a sombra das vigas, com a areia cobrindo o meio.',
+      note: 'Coração: o reflexo da face de baixo da laje, com parte da incrustação gasta — o resto se deduz.',
     }),
   ],
   secret: [],
@@ -212,7 +212,6 @@ export default P;
 
 /** What each panel lets you see (for the world builder): '.' visible, '?' hidden. */
 export const DESERT_SEEN: Record<string, string> = {
-  "mosaic.light.3": "...../...??/...??/...../.....",
   "mosaic.heart.1": "...../...../...../...??/...??",
   "mosaic.heart.3": "....../....../..????/..????/....../......"
 };

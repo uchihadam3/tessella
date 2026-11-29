@@ -21,20 +21,20 @@ const G: Record<string, Spec[]> = {
   light: [
     { path: '0W00/0111/0001/00W1', difficulty: 2, note: 'A luz da pérgola cai no chão, ao lado do painel; os poços no piso dizem que aquele chão é o painel.' },
     { path: 'W100/0100/0111/000W', difficulty: 3, note: 'Uma estela faz sombra num pedaço do caminho; atrás dela o caminho inteiro está gravado.' },
-    { path: 'W1100/00100/00111/00001/0000W', difficulty: 3, seen: '...../...??/...??/...../.....', note: 'A areia cobre um trecho: o caminho que falta é o único que liga as pontas sem encostar.' },
+    { path: 'W1100/00100/00111/00001/0000W', difficulty: 3, note: 'De frente não há nada; alguns passos para o lado, o sol brilha no próprio painel e mostra o caminho.' },
     { path: '0011W/00100/01100/01000/W1000', difficulty: 4, note: 'O chão está todo soterrado: só a treliça, vista por baixo, mostra o caminho.' },
     { path: '001W/0010/0110/0100/W100', difficulty: 4, note: 'A pérgola encosta num muro: as primeiras fileiras da luz sobem pela parede.' },
   ],
   court: [
-    { path: 'W00W/1001/1111/0000', difficulty: 3, note: 'Uma placa de bronze reflete o sol: o caminho aparece longe, na parede do santuário.' },
+    { path: 'W00W/1001/1111/0000', difficulty: 3, note: 'Uma laje de pedra repousa sobre o laguinho; o caminho está incrustado em ouro na face de baixo — ninguém em pé vê, mas a água mostra.' },
     { path: 'W0000/11100/00100/00111/0000W', difficulty: 5, note: 'Duas treliças, uma sobre a outra: só passa luz onde as duas estão abertas.' },
-    { path: '00000/01110/W101W/00000/00000', difficulty: 4, note: 'Ladrilhos polidos que só brilham vistos de um ponto: as pegadas no chão.' },
-    { path: '0001W/00110/01100/11000/W0000', difficulty: 4, note: 'Vigas de pedra no alto: desta vez o caminho é a sombra.' },
+    { path: '00000/01110/W101W/00000/00000', difficulty: 4, note: 'Um piso polido que só brilha visto de um ponto, a dois passos do painel, sem marca nenhuma.' },
+    { path: '0001W/00110/01100/11000/W0000', difficulty: 4, note: 'Vigas no alto fazem sombra nas costas do painel: dar a volta — e lembrar que de trás tudo fica ao contrário.' },
   ],
   heart: [
-    { path: '00111/11101/W0001/00111/W1100', difficulty: 7, seen: '...../...../...../...??/...??', note: 'Coração: a estela faz sombra em metade do caminho e a areia cobriu o pé da gravação.' },
+    { path: '00111/11101/W0001/00111/W1100', difficulty: 7, seen: '...../...../...../...??/...??', note: 'Coração: o brilho do sol no painel, com uma palmeira tapando um canto — o resto se deduz.' },
     { path: '0W000/01110/00010/01110/W1000', difficulty: 8, note: 'Coração: duas treliças sobre um chão todo soterrado.' },
-    { path: 'W11000/001000/001110/000010/011110/0W0000', difficulty: 8, seen: '....../....../..????/..????/....../......', note: 'Coração: a sombra das vigas, com a areia cobrindo o meio.' },
+    { path: 'W11000/001000/001110/000010/011110/0W0000', difficulty: 8, seen: '....../....../..????/..????/....../......', note: 'Coração: o reflexo da face de baixo da laje, com parte da incrustação gasta — o resto se deduz.' },
   ],
 };
 let out = `/**

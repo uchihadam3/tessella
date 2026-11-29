@@ -427,12 +427,39 @@ export class ConstellationSystem {
     }),
   );
 
+  /**
+   * A faint warm shimmer on the ground at your feet when you stand on a picture's spot (only there,
+   * so it tells nothing from afar); a little stronger as you turn its way.
+   */
+  private spotGlow = new THREE.Mesh(
+    new THREE.CircleGeometry(0.8, 40).rotateX(-Math.PI / 2),
+    new THREE.ShaderMaterial({
+      uniforms: { uOpacity: { value: 0 }, uTime: { value: 0 } },
+      vertexShader: 'varying vec2 vP; void main(){ vP = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform float uOpacity; uniform float uTime; varying vec2 vP;
+        float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        void main(){
+          float r = length(vP) / 0.8;
+          float ring = smoothstep(1.0, 0.55, r) * (0.35 + 0.65 * smoothstep(0.0, 0.6, r));
+          vec2 cell = floor(vP * 14.0);
+          float tw = step(0.93, h(cell)) * (0.5 + 0.5 * sin(uTime * 3.0 + h(cell + 7.0) * 6.283));
+          float a = uOpacity * (ring * 0.55 + tw * smoothstep(1.0, 0.3, r));
+          gl_FragColor = vec4(1.0, 0.86, 0.55, a);
+        }`,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    }),
+  );
+  private glowTime = 0;
+
   constructor(private world: World) {
     world.root.add(this.group);
     this.veil.frustumCulled = false;
     this.veil.renderOrder = 18;
     this.veil.visible = false;
     this.group.add(this.veil);
+    this.spotGlow.visible = false;
+    this.spotGlow.renderOrder = 2;
+    this.group.add(this.spotGlow);
   }
 
   // ───────────────────────── placement ─────────────────────────
@@ -2017,6 +2044,8 @@ export class ConstellationSystem {
     this.lastFwd.copy(fwd);
     const steady = turn < 0.35;
     const cam = camera.position;
+    let glowWant = 0;
+    let glowAt: THREE.Vector3 | null = null;
     for (const it of this.items) {
       if (!it.near) {
         if (it.hold > 0 && !it.revealed) {
@@ -2033,6 +2062,12 @@ export class ConstellationSystem {
       const dv = Math.abs(cam.y - it.view.eye.y);
       const ang = THREE.MathUtils.radToDeg(fwd.angleTo(it.view.dir));
       const aligned = dh < SPOT_TOL && dv < 0.45 && ang < LOOK_TOL;
+      if (!it.revealed && !this.blaze && dv < 0.6) {
+        const onSpot = THREE.MathUtils.clamp(1 - (dh - 0.2) / 0.35, 0, 1);
+        const facing = THREE.MathUtils.clamp(1 - ang / 50, 0, 1);
+        const want = onSpot * (0.4 + 0.6 * facing);
+        if (want > glowWant) { glowWant = want; glowAt = it.view.eye; }
+      }
       let alpha: number;
       if (this.blaze) alpha = 1;
       else if (it.revealed) {
@@ -2060,6 +2095,18 @@ export class ConstellationSystem {
       }
       if (!this.blaze) focus = Math.max(focus, alpha);
     }
+    // the shimmer at your feet on a spot
+    this.glowTime += dt;
+    const gm = this.spotGlow.material as THREE.ShaderMaterial;
+    if (glowAt) {
+      const gy = this.groundAt(glowAt.x, glowAt.z);
+      this.spotGlow.position.set(glowAt.x, (isFinite(gy) ? gy : glowAt.y - 1.6) + 0.04, glowAt.z);
+    }
+    const gcur = gm.uniforms.uOpacity.value as number;
+    const gtarget = 0.32 * glowWant;
+    gm.uniforms.uOpacity.value = gcur + (gtarget - gcur) * Math.min(1, dt * 2.5);
+    gm.uniforms.uTime.value = this.glowTime;
+    this.spotGlow.visible = (gm.uniforms.uOpacity.value as number) > 0.004;
     // the world quietly dims as a picture lights up
     const veil = this.veil.material as THREE.ShaderMaterial;
     const target = 0.38 * Math.min(1, focus * 1.1);

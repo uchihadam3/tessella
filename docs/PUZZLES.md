@@ -437,26 +437,26 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 |---|---|---|---|---|---|
 | mosaic.light.1 | 4×4 | well + Placa | 1 | 2 | A luz da pérgola cai no chão, ao lado do painel; os poços no piso dizem que aquele chão é o painel. |
 | mosaic.light.2 | 4×4 | well + Placa | 1 | 3 | Uma estela faz sombra num pedaço do caminho; atrás dela o caminho inteiro está gravado. |
-| mosaic.light.3 | 5×5 | well + Placa | 1 | 3 | De frente não há nada; alguns passos para o lado, o sol brilha no próprio painel e mostra o caminho. |
-| mosaic.light.4 | 5×5 | well + Placa | 1 | 4 | O chão está todo soterrado: só a treliça, vista por baixo, mostra o caminho. |
-| mosaic.light.5 | 4×5 | well + Placa | 1 | 4 | A pérgola encosta num muro: as primeiras fileiras da luz sobem pela parede. |
+| mosaic.light.3 | 4×4 | well + Placa | 1 | 3 | Um poço velho ao lado do painel. De longe é só um poço; debruçado na borda, o caminho está no fundo. |
+| mosaic.light.4 | 4×4 | well + Placa | 1 | 3 | Uma coluna caída, oca. Olhando por dentro dela, da ponta aberta, o caminho está gravado no fundo. |
+| mosaic.light.5 | 5×5 | well + Placa | 1 | 4 | Uma casinha fechada, com a porta do lado de trás: lá dentro, no escuro, a luz desenha o caminho na parede. |
 
 ### court
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mosaic.court.1 | 4×4 | well + Placa | 1 | 3 | No alto de uma coluna, fora da vista, o caminho está incrustado em ouro: só aparece refletido no laguinho ao pé do painel. |
-| mosaic.court.2 | 5×5 | well + Placa | 1 | 5 | Duas treliças, uma sobre a outra: só passa luz onde as duas estão abertas. |
-| mosaic.court.3 | 5×5 | well + Placa | 1 | 4 | Um piso polido que só brilha visto de um ponto, a dois passos do painel, sem marca nenhuma. |
-| mosaic.court.4 | 5×5 | well + Placa | 1 | 4 | Vigas no alto fazem sombra nas costas do painel: dar a volta — e lembrar que de trás tudo fica ao contrário. |
+| mosaic.court.1 | 5×5 | well + Placa | 1 | 4 | Um laguinho que espelha o céu. De perto, olhando bem para baixo, a água fica transparente e o fundo mostra o caminho. |
+| mosaic.court.2 | 5×5 | well + Placa | 1 | 5 | O próprio cabo que liga este painel faz o caminho: sai de um poço no chão, dobra pelas casas e entra no outro. |
+| mosaic.court.3 | 5×5 | well + Placa | 1 | 5 | Um bloco de pedra fechado, sem porta. Num dos lados há uma fresta: espiando por ela, o caminho está na parede de dentro. |
+| mosaic.court.4 | 5×5 | well + Placa | 1 | 6 | Pegadas na areia: alguém andou de um poço ao outro. As marcas na borda contam as casas. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mosaic.heart.1 | 5×5 | well + Placa | 1 | 7 | Coração: o brilho do sol no painel, com uma palmeira tapando um canto — o resto se deduz. |
-| mosaic.heart.2 | 5×5 | well + Placa | 1 | 8 | Coração: duas treliças sobre um chão todo soterrado. |
-| mosaic.heart.3 | 6×6 | well + Placa | 1 | 8 | Coração: o reflexo do topo da coluna, com areia sobre parte da incrustação — o resto se deduz. |
+| mosaic.heart.1 | 5×5 | well + Placa | 1 | 7 | Coração: folhas de ouro espalhadas em hastes. Só de um ponto, que ninguém marca, elas se encaixam e formam o caminho. |
+| mosaic.heart.2 | 6×6 | well + Placa | 1 | 8 | Coração: o caminho está no mosaico do pátio, em ladrilhos um pouco mais escuros. De perto não se vê; da escada do santuário, sim. |
+| mosaic.heart.3 | 6×6 | well + Placa | 1 | 9 | Coração: pedras escuras nas dunas, que de baixo parecem soltas. Do alto do santuário formam o caminho — um monte de areia cobre um pedaço, e o resto se deduz. |
 
 ### secret
 

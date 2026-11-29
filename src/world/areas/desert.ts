@@ -14,7 +14,12 @@
  *             roofs one above the other (light only where both are open), beams instead of a
  *             pierced roof (the path is the shadow), polished tiles that only gleam seen from one
  *             spot (marked by footprints)
- *   mirror    a bronze plate throws the sunlight far away, onto a wall
+ *
+ * From the sixth panel on the drawing is never where you are looking, and each one is hidden a new
+ * way: at the bottom of a well, inside a fallen hollow column, on the back wall of a dark room, under
+ * water that only clears looking straight down, in the route of the panel's own cable, behind a
+ * chink in a closed block, in footprints in a sandbox, in gold leaves that line up from one spot,
+ * in a mosaic seen from the stairs, in stones on the dunes seen from the top of the sanctuary.
  *
  * Grids are laid out as seen by someone standing at the station's spot looking out along `v`:
  * row 0 farthest, column 0 on the left.
@@ -417,145 +422,497 @@ function carvedPlate(a: AreaCtx, def: PuzzleDef, c: V2, y: number, n: V2, size: 
   a.dynamic.add(me);
 }
 
-// ───────────────────────── mirror: the sun thrown onto a far wall ─────────────────────────
+// ───────────────── from the sixth panel on: the drawing is never where you are looking ─────────────────
 
-/** a lone panel (its drawing is on or around itself, seen only the right way), turned towards `face` */
+const unit = (v: V2) => {
+  const l = Math.hypot(v.x, v.z);
+  return { x: v.x / l, z: v.z / l };
+};
+const rightOf = (f: V2) => ({ x: -f.z, z: f.x });
+const groundY = (a: AreaCtx, x: number, z: number) => a.world.collision.groundAt(x, z, 9999)[0];
+
+/** a lone panel (its drawing is somewhere around it), turned towards `face` */
 function lonePanel(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, y?: number): Panel {
   return a.panel(def, { x: P.x, z: P.z, ...(y !== undefined ? { y } : {}), yaw: yawToward(P.x, P.z, P.x + face.x, P.z + face.z) }, group);
 }
 
-/**
- * The sun's glare on the panel itself: straight in front of it there is nothing to see; from a few
- * steps to one side (`side` 1 right, -1 left, as you face it) the path shines on its face. Cells in
- * `shaded` ('?' in a mask) stay dark — a palm leans over that corner.
- */
-export function glareStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, side: 1 | -1, shaded = '', y?: number): Panel {
-  const panel = lonePanel(a, def, group, P, face, y);
-  const t = answer(def);
-  const m = shaded.replace(/\//g, '');
-  const sun = new Set<number>();
-  for (let i = 0; i < t.length; i++) if (t[i] === '1' && m[i] !== '?') sun.add(i);
-  panel.view.sunTiles = sun;
-  // the direction the glare is seen from: 58° to the side, a little from above
-  const fl = Math.hypot(face.x, face.z);
-  const f = { x: face.x / fl, z: face.z / fl };
-  const right = { x: -f.z, z: f.x };
-  const ang = THREE.MathUtils.degToRad(58);
-  const dir = new THREE.Vector3(f.x * Math.cos(ang) - right.x * side * Math.sin(ang), 0.12, f.z * Math.cos(ang) - right.z * side * Math.sin(ang)).normalize();
-  panel.view.glareDir = dir;
-  panel.view.markDirty();
-  if (m.includes('?')) {
-    // the palm whose leaves keep the sun off part of the face
-    a.world.forest.add('palm', P.x - f.x * 0.9 + right.x * 0.8, P.z - f.z * 0.9 + right.z * 0.8, 0.9);
-  }
-  const c = new THREE.Vector3();
-  panel.view.face.getWorldPosition(c);
-  panel.view.root.userData.clue = { x: c.x + dir.x * 2.6, z: c.z + dir.z * 2.6, tx: P.x, tz: P.z, up: c.y };
-  return panel;
-}
+type Look = { bg: string; on: string; off: string; ring: string; hide?: string; hideCol?: string };
+const GOLD: Look = { bg: '#9c7d55', on: '#efbf55', off: '#a98656', ring: '#4a2e10' };
+const LIGHT: Look = { bg: '#000000', on: '#ffd890', off: '#000000', ring: '#5a3a10' };
 
-/**
- * A pool between you and the panel; over its far half a stone slab rests on low stones, a hand's
- * breadth above the water. The path is inlaid in gold on the slab's underside — no one standing
- * can see under it, but the water does: look down into the pool (far rows further off in the
- * reflection, left on the left). Cells in `sanded` are under sand.
- */
-export function poolStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, stone: THREE.Material, sanded = '', y?: number): Panel {
-  const fl = Math.hypot(face.x, face.z);
-  const f = { x: face.x / fl, z: face.z / fl };
-  const gy = y ?? a.y(P.x, P.z);
-  const rot = Math.atan2(-f.x, -f.z);
-  const PW = 2.6, PD = 2.6;
-  // the pool lies in front of the panel; the slab over its half nearest the panel
-  const pc = { x: P.x + f.x * (PD / 2 + 0.9), z: P.z + f.z * (PD / 2 + 0.9) };
-  for (const s of [-1, 1]) {
-    a.build.batch.add(G.box(PW + 0.5, 0.32, 0.25, 0.02), stone, mtx(pc.x + f.x * s * (PD / 2 + 0.12), gy + 0.16, pc.z + f.z * s * (PD / 2 + 0.12), rot));
-    a.build.batch.add(G.box(0.25, 0.32, PD, 0.02), stone, mtx(pc.x - f.z * s * (PW / 2 + 0.12), gy + 0.16, pc.z + f.x * s * (PW / 2 + 0.12), rot));
-  }
-  const wy = gy + 0.18;
-  const water = new Reflector(new THREE.PlaneGeometry(PW, PD), { textureWidth: 512, textureHeight: 512, color: new THREE.Color('#a9c2bd') });
-  water.rotation.order = 'YXZ';
-  water.rotation.y = rot;
-  water.rotation.x = -Math.PI / 2;
-  water.position.set(pc.x, wy, pc.z);
-  a.dynamic.add(water);
-  const cam = a.world.engine.camera;
-  a.onUpdate(() => { water.visible = Math.hypot(cam.position.x - pc.x, cam.position.z - pc.z) < 18; });
-  // the slab, over the half of the pool nearest the panel, resting on two low stones
-  const SW = PW - 0.2, SD = PD / 2 + 0.2;
-  const sc = { x: pc.x - f.x * (PD / 2 - SD / 2), z: pc.z - f.z * (PD / 2 - SD / 2) };
-  const sy = wy + 0.42;
-  for (const s of [-1, 1]) a.build.batch.add(G.box(0.4, sy - gy, SD * 0.8, 0.03), stone, mtx(sc.x - f.z * s * (SW / 2 - 0.15), gy + (sy - gy) / 2, sc.z + f.x * s * (SW / 2 - 0.15), rot));
-  a.build.batch.add(G.box(SW, 0.28, SD, 0.03), stone, mtx(sc.x, sy + 0.14, sc.z, rot));
-  a.world.collision.addBlocker({ x: sc.x, z: sc.z, hw: SW / 2, hd: SD / 2, rot, y0: gy, y1: sy + 0.28 });
-  // its underside: seen in the water by someone in front of the pool (row 0 the far side)
+/** the panel's drawing on a canvas: row 0 at the top, column 0 on the left */
+function drawingTexture(def: PuzzleDef, look: Look, px = 64): THREE.CanvasTexture {
   const w = def.w, h = def.h, t = answer(def);
-  const cs = Math.min(SW, SD) * 0.86 / Math.max(w, h);
-  const viewDir = { x: -f.x, z: -f.z };
-  const rightV = { x: -viewDir.z, z: viewDir.x };
-  const m = sanded.replace(/\//g, '');
-  const gold = new THREE.MeshStandardMaterial({ color: '#f0c25a', emissive: '#7a5414', emissiveIntensity: 0.8, roughness: 0.3, side: THREE.DoubleSide });
-  const sandM = new THREE.MeshStandardMaterial({ color: '#e2bf88', roughness: 1, side: THREE.DoubleSide });
-  for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
-    const i = r * w + c;
-    if (t[i] !== '1' && m[i] !== '?') continue;
-    const q = { x: sc.x + rightV.x * (c - (w - 1) / 2) * cs + viewDir.x * ((h - 1) / 2 - r) * cs, z: sc.z + rightV.z * (c - (w - 1) / 2) * cs + viewDir.z * ((h - 1) / 2 - r) * cs };
-    const sq = new THREE.Mesh(new THREE.PlaneGeometry(cs * 0.86, cs * 0.86).rotateX(Math.PI / 2), m[i] === '?' ? sandM : gold);
-    sq.position.set(q.x, sy - 0.005, q.z);
-    sq.rotation.y = rot;
-    a.dynamic.add(sq);
-  }
-  const panel = lonePanel(a, def, group, P, face, y);
-  panel.view.root.userData.clue = { x: pc.x + f.x * (PD / 2 + 1.4), z: pc.z + f.z * (PD / 2 + 1.4), tx: pc.x - f.x * 0.3, tz: pc.z - f.z * 0.3 };
-  return panel;
-}
-
-/**
- * Beams above the panel throw their shadow on its back: walk round it. The shadow lies behind
- * the tile it belongs to, so seen from behind it is the other way round (left is right).
- */
-export function backShadowStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, stone: THREE.Material, y?: number): Panel {
-  const panel = lonePanel(a, def, group, P, face, y);
-  const v = panel.view;
-  const L = v.layout, U = v.unitM;
-  const w = def.w, h = def.h, t = answer(def);
-  const px = 48;
+  const m = (look.hide ?? '').replace(/\//g, '');
   const cv = document.createElement('canvas');
-  cv.width = Math.round((v.faceW / U) * px);
-  cv.height = Math.round((v.faceH / U) * px);
+  cv.width = w * px;
+  cv.height = h * px;
   const ctx = cv.getContext('2d')!;
-  ctx.fillStyle = '#b48a5c';
+  ctx.fillStyle = look.bg;
   ctx.fillRect(0, 0, cv.width, cv.height);
   for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
-    if (t[r * w + c] !== '1') continue;
-    // mirrored: the plane faces backwards
-    const cc = w - 1 - c;
-    ctx.fillStyle = 'rgba(40,24,10,0.78)';
-    ctx.fillRect((L.gx + cc) * px + 3, (L.gy + r) * px + 3, px - 6, px - 6);
+    const i = r * w + c;
+    ctx.fillStyle = m[i] === '?' ? (look.hideCol ?? look.off) : t[i] === '1' ? look.on : look.off;
+    ctx.fillRect(c * px + 4, r * px + 4, px - 8, px - 8);
+    if (isWell(def, i) && m[i] !== '?') {
+      ctx.beginPath();
+      ctx.arc(c * px + px / 2, r * px + px / 2, px * 0.27, 0, Math.PI * 2);
+      ctx.strokeStyle = look.ring;
+      ctx.lineWidth = px * 0.09;
+      ctx.stroke();
+    }
   }
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(v.faceW, v.faceH), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }));
-  back.position.copy(v.face.position);
-  back.position.z = -0.0625;
-  back.rotation.y = Math.PI;
-  v.face.parent!.add(back);
-  // the beams, high over the panel, a little towards the sun
-  const fl = Math.hypot(face.x, face.z);
-  const f = { x: face.x / fl, z: face.z / fl };
-  const gy = y ?? a.y(P.x, P.z);
+  tex.anisotropy = 4;
+  return tex;
+}
+
+/** a flat plate with the drawing, lying on the ground at c (row 0 towards `far`) */
+function floorDrawing(a: AreaCtx, def: PuzzleDef, c: V2, y: number, far: V2, size: number, material: THREE.Material) {
+  const cell = size / Math.max(def.w, def.h);
+  const me = new THREE.Mesh(flat(new THREE.PlaneGeometry(def.w * cell, def.h * cell)), material);
+  me.position.set(c.x, y, c.z);
+  me.rotation.y = Math.atan2(-far.x, -far.z);
+  a.dynamic.add(me);
+  return me;
+}
+
+/** an upright plate with the drawing, at centre c, facing `n` (seen from that side the right way round) */
+function wallDrawing(a: AreaCtx, def: PuzzleDef, c: THREE.Vector3, n: V2, size: number, material: THREE.Material) {
+  const cell = size / Math.max(def.w, def.h);
+  const me = new THREE.Mesh(new THREE.PlaneGeometry(def.w * cell, def.h * cell), material);
+  me.position.copy(c);
+  me.rotation.y = Math.atan2(n.x, n.z);
+  a.dynamic.add(me);
+  return me;
+}
+
+const goldMat = (def: PuzzleDef, glow = 0.25, look: Look = GOLD) => {
+  const tex = drawingTexture(def, look);
+  return new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: '#ffffff', emissiveIntensity: glow, roughness: 0.6 });
+};
+
+/** the cells of the path in order, from one well to the other (the first well found is the start) */
+function pathOrder(def: PuzzleDef, from?: number): number[] {
+  const w = def.w, t = answer(def);
+  const wells = [...t].map((_, i) => i).filter((i) => isWell(def, i));
+  const out = [from ?? wells[0]];
+  const seen = new Set(out);
+  for (;;) {
+    const i = out[out.length - 1], r = Math.floor(i / w), c = i % w;
+    const next = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([rr, cc]) => rr >= 0 && rr < def.h && cc >= 0 && cc < w).map(([rr, cc]) => rr * w + cc).find((j) => t[j] === '1' && !seen.has(j));
+    if (next === undefined) return out;
+    out.push(next);
+    seen.add(next);
+  }
+}
+
+/** a ring of stone blocks */
+function stoneRing(a: AreaCtx, stone: THREE.Material, c: V2, y: number, R: number, thick: number, h: number, n = 16) {
+  for (let k = 0; k < n; k++) {
+    const th = (k / n) * Math.PI * 2;
+    a.build.batch.add(G.box((2 * Math.PI * R) / n * 1.06, h, thick, 0.02), stone, mtx(c.x + Math.cos(th) * R, y + h / 2, c.z + Math.sin(th) * R, -th - Math.PI / 2));
+  }
+}
+
+/**
+ * An old well beside the panel. From a few steps away it is only a well — its rim is higher than
+ * anything inside can be seen over; leaning over the rim, the path is carved on its floor.
+ */
+export function wellStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, stone: THREE.Material, wood: THREE.Material, y?: number): Panel {
+  const f = unit(face), r = rightOf(f);
+  const panel = lonePanel(a, def, group, P, face, y);
+  const W = { x: P.x - r.x * 2.9 + f.x * 0.4, z: P.z - r.z * 2.9 + f.z * 0.4 };
+  let wy = Infinity;
+  for (let k = 0; k < 8; k++) wy = Math.min(wy, groundY(a, W.x + Math.cos(k) * 1.1, W.z + Math.sin(k) * 1.1));
+  wy -= 0.05;
+  let fy = -Infinity;
+  for (let k = 0; k < 9; k++) fy = Math.max(fy, groundY(a, W.x + Math.cos(k) * 0.8 * (k % 2), W.z + Math.sin(k) * 0.8 * (k % 2)));
+  const rimH = 0.74;
+  stoneRing(a, stone, W, wy, 0.98, 0.28, rimH);
+  stoneRing(a, stone, W, wy + rimH, 1.0, 0.36, 0.12);
+  // its floor, deep in shadow, and the drawing on it
+  const floor = new THREE.Mesh(flat(new THREE.CircleGeometry(0.86, 24)), new THREE.MeshStandardMaterial({ color: '#6b5236', roughness: 1 }));
+  floor.position.set(W.x, fy + 0.04, W.z);
+  a.dynamic.add(floor);
+  floorDrawing(a, def, W, fy + 0.06, f, 1.12, goldMat(def, 0.3));
+  // the winch over it
+  for (const s of [-1, 1]) a.build.batch.add(G.box(0.16, 2.3, 0.16), wood, mtx(W.x + f.x * s * 1.18, wy + 1.15, W.z + f.z * s * 1.18, Math.atan2(f.x, f.z)));
+  const beam = new THREE.Mesh(G.cyl(0.07, 0.07, 2.6, 8), wood);
+  beam.rotation.order = 'YXZ';
+  beam.rotation.y = Math.atan2(f.x, f.z);
+  beam.rotation.x = Math.PI / 2;
+  beam.position.set(W.x, wy + 2.15, W.z);
+  a.dynamic.add(beam);
+  a.world.collision.addBlocker({ x: W.x, z: W.z, r: 1.22, y0: wy, y1: wy + rimH + 0.1 });
+  a.exclude(W.x, W.z, 2);
+  panel.view.root.userData.clue = { x: W.x + r.x * 1.62, z: W.z + r.z * 1.62, tx: W.x, tz: W.z, look: 'down' };
+  return panel;
+}
+
+/**
+ * A fallen column, hollow, lying on two blocks at eye height. Its open end looks along `open`;
+ * looking into it from there, the path is carved on the far end inside.
+ */
+export function tubeStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, T: V2, open: V2, stone: THREE.Material, y?: number): Panel {
+  const o = unit(open);
+  const panel = lonePanel(a, def, group, P, face, y);
+  const L = 3.2, Ro = 0.78, Ri = 0.66;
+  let gy = Infinity;
+  for (const s of [-1, 0, 1]) gy = Math.min(gy, groundY(a, T.x + o.x * s * L / 2, T.z + o.z * s * L / 2));
+  const hy = gy + 1.6;
+  const yaw = Math.atan2(o.x, o.z);
+  const tube = (rad: number, side: THREE.Side) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, L, 28, 1, true).rotateX(Math.PI / 2), side === THREE.BackSide ? new THREE.MeshStandardMaterial({ color: '#8a6d4a', roughness: 1, side }) : stone);
+    m.position.set(T.x, hy, T.z);
+    m.rotation.y = yaw;
+    m.castShadow = side !== THREE.BackSide;
+    m.receiveShadow = true;
+    a.dynamic.add(m);
+  };
+  tube(Ro, THREE.FrontSide);
+  tube(Ri, THREE.BackSide);
+  const lip = new THREE.Mesh(new THREE.RingGeometry(Ri, Ro, 28), stone);
+  lip.position.set(T.x + o.x * L / 2, hy, T.z + o.z * L / 2);
+  lip.rotation.y = yaw;
+  a.dynamic.add(lip);
+  const cap = new THREE.Mesh(new THREE.CircleGeometry(Ro, 28), stone);
+  cap.position.set(T.x - o.x * L / 2, hy, T.z - o.z * L / 2);
+  cap.rotation.y = yaw + Math.PI;
+  a.dynamic.add(cap);
+  const back = new THREE.Mesh(new THREE.CircleGeometry(Ri, 28), new THREE.MeshStandardMaterial({ color: '#6b5236', roughness: 1 }));
+  back.position.set(T.x - o.x * (L / 2 - 0.02), hy, T.z - o.z * (L / 2 - 0.02));
+  back.rotation.y = yaw;
+  a.dynamic.add(back);
+  wallDrawing(a, def, new THREE.Vector3(T.x - o.x * (L / 2 - 0.04), hy, T.z - o.z * (L / 2 - 0.04)), o, 0.9, goldMat(def, 0.5));
+  // the two blocks it lies on
+  for (const s of [-0.3, 0.3]) a.build.batch.add(G.box(1.1, hy - Ro + 0.08 - gy, 0.6, 0.04), stone, mtx(T.x + o.x * s * L, gy + (hy - Ro + 0.08 - gy) / 2, T.z + o.z * s * L, yaw));
+  a.world.collision.addBlocker({ x: T.x, z: T.z, hw: Ro + 0.02, hd: L / 2, rot: yaw, y0: gy, y1: hy + Ro });
+  a.exclude(T.x, T.z, 2.5);
+  panel.view.root.userData.clue = { x: T.x + o.x * (L / 2 + 1.0), z: T.z + o.z * (L / 2 + 1.0), tx: T.x, tz: T.z, up: hy };
+  return panel;
+}
+
+/**
+ * A little stone house, roofed and closed, its door on the side `door` (away from the panel).
+ * Inside, in the dark, sunlight through chinks above the door draws the path on the back wall.
+ */
+export function darkRoomStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, H: V2, door: V2, stone: THREE.Material, y?: number): Panel {
+  const dz = unit(door), dx = { x: dz.z, z: -dz.x };
+  const panel = lonePanel(a, def, group, P, face, y);
+  const S = 3.6, t = 0.4, WH = 3.0;
+  const at = (lx: number, lz: number) => ({ x: H.x + dx.x * lx + dz.x * lz, z: H.z + dx.z * lx + dz.z * lz });
+  const rot = Math.atan2(dz.x, dz.z);
+  let fy = -Infinity;
+  for (const lx of [-2.5, 0, 2.5]) for (const lz of [-2.5, 0, 2.5]) { const q = at(lx, lz); fy = Math.max(fy, groundY(a, q.x, q.z)); }
+  fy += 0.12;
+  floorSlab(a.build, stone, H.x, fy, H.z, S + 2 * t + 1.6, S + 2 * t + 1.6, rot, 1.2);
+  const box = (lx: number, lz: number, w: number, d: number, y0: number, h: number) => {
+    const q = at(lx, lz);
+    a.build.batch.add(G.box(w, h, d, 0.02), stone, mtx(q.x, y0 + h / 2, q.z, rot));
+    a.world.collision.addBlocker({ x: q.x, z: q.z, hw: w / 2, hd: d / 2, rot, y0, y1: y0 + h });
+  };
+  const half = S / 2 + t / 2;
+  box(0, -half, S + 2 * t, t, fy, WH); // back
+  box(-half, 0, t, S, fy, WH);
+  box(half, 0, t, S, fy, WH);
+  const dw = 1.15, seg = (S + 2 * t - dw) / 2;
+  box(-(dw / 2 + seg / 2), half, seg, t, fy, WH);
+  box(dw / 2 + seg / 2, half, seg, t, fy, WH);
+  box(0, half, dw, t, fy + 2.15, WH - 2.15);
+  box(0, 0, S + 2 * t + 0.3, S + 2 * t + 0.3, fy + WH, 0.3); // roof
+  // the light on the back wall (and the chinks it comes through, above the door)
+  const tex = drawingTexture(def, LIGHT);
+  const lm = new THREE.MeshBasicMaterial({ map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const bw = at(0, -S / 2 + 0.03);
+  wallDrawing(a, def, new THREE.Vector3(bw.x, fy + 1.55, bw.z), dz, 2.2, lm);
+  const ch = at(0, S / 2 - 0.02);
+  const chinks = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.05), new THREE.MeshBasicMaterial({ color: '#fff0c8', toneMapped: false }));
+  chinks.position.set(ch.x, fy + 2.5, ch.z);
+  chinks.rotation.y = rot + Math.PI;
+  a.dynamic.add(chinks);
+  a.exclude(H.x, H.z, 4);
+  const inside = at(0, S / 2 - 0.5);
+  panel.view.root.userData.clue = { x: inside.x, z: inside.z, tx: bw.x, tz: bw.z, up: fy + 1.55, floor: fy };
+  return panel;
+}
+
+const poolVert = /* glsl */ `
+varying vec3 vW;
+void main() {
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vW = w.xyz;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}`;
+const poolFrag = /* glsl */ `
+uniform float uTime;
+varying vec3 vW;
+void main() {
+  vec3 V = normalize(cameraPosition - vW);
+  float c = V.y;
+  // like any still water: a mirror of the sky seen slantwise, clear only looking straight down
+  float clear = smoothstep(0.62, 0.86, c);
+  float rip = sin(vW.x * 7.0 + uTime * 1.3) * sin(vW.z * 6.0 - uTime * 1.1);
+  vec3 sky = mix(vec3(0.22, 0.40, 0.47), vec3(0.50, 0.64, 0.70), pow(1.0 - c, 2.0)) + rip * 0.025;
+  gl_FragColor = vec4(sky, 1.0 - clear * 0.9);
+}`;
+
+/**
+ * A square pool in the court. Seen from anywhere but right above, it only mirrors the sky; leaning
+ * over its edge and looking straight down, the water clears and the path is on its bottom.
+ */
+export function clearPoolStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, pc: V2, stone: THREE.Material, y: number): Panel {
+  const f = unit(face);
+  const panel = lonePanel(a, def, group, P, face, y);
+  const rot = Math.atan2(-f.x, -f.z);
+  const PW = 2.8;
   for (const s of [-1, 1]) {
-    const q = { x: P.x - f.z * s * 1.6 - f.x * 0.6, z: P.z + f.x * s * 1.6 - f.z * 0.6 };
-    column(a.build, stone, q.x, gy, q.z, 4.2, 0.2);
+    a.build.batch.add(G.box(PW + 0.5, 0.34, 0.25, 0.02), stone, mtx(pc.x + f.x * s * (PW / 2 + 0.12), y + 0.17, pc.z + f.z * s * (PW / 2 + 0.12), rot));
+    a.build.batch.add(G.box(0.25, 0.34, PW, 0.02), stone, mtx(pc.x - f.z * s * (PW / 2 + 0.12), y + 0.17, pc.z + f.x * s * (PW / 2 + 0.12), rot));
   }
-  const bm = new THREE.Group();
-  for (let k = 0; k < 4; k++) {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.22, 0.28), stone);
-    bar.position.set(P.x - f.x * (0.6 - (k - 1.5) * 0.45), gy + 4.25, P.z - f.z * (0.6 - (k - 1.5) * 0.45));
-    bar.rotation.y = Math.atan2(-f.x, -f.z);
-    bm.add(bar);
+  const bottom = new THREE.Mesh(flat(new THREE.PlaneGeometry(PW, PW)), new THREE.MeshStandardMaterial({ color: '#7d6a4f', roughness: 1 }));
+  bottom.position.set(pc.x, y + 0.02, pc.z);
+  bottom.rotation.y = rot;
+  a.dynamic.add(bottom);
+  floorDrawing(a, def, pc, y + 0.03, f, PW - 0.5, goldMat(def, 0.2));
+  const u = { uTime: { value: 0 } };
+  const water = new THREE.Mesh(flat(new THREE.PlaneGeometry(PW, PW)), new THREE.ShaderMaterial({ uniforms: u, vertexShader: poolVert, fragmentShader: poolFrag, transparent: true, depthWrite: false }));
+  water.position.set(pc.x, y + 0.27, pc.z);
+  water.rotation.y = rot;
+  water.renderOrder = 2;
+  a.dynamic.add(water);
+  a.onUpdate((_, time) => { u.uTime.value = time; });
+  a.world.collision.addBlocker({ x: pc.x, z: pc.z, hw: PW / 2 + 0.25, hd: PW / 2 + 0.25, rot, y0: y, y1: y + 0.34 });
+  panel.view.root.userData.clue = { x: pc.x + f.x * (PW / 2 + 0.55), z: pc.z + f.z * (PW / 2 + 0.55), tx: pc.x + f.x * 0.2, tz: pc.z + f.z * 0.2, look: 'down' };
+  return panel;
+}
+
+/**
+ * The panel's own cable draws the path: it comes up out of one well-socket in a paved square,
+ * runs from cell to cell and goes down into the other, then on to the panel. Row 0 of the square
+ * lies towards `far` (where the cable comes from); the panel stands beyond its last row.
+ */
+export function cableStation(a: AreaCtx, def: PuzzleDef, group: string, A: V2, far: V2, stone: THREE.Material, y: number): Panel {
+  const v = unit(far);
+  const cs = 0.95;
+  const n = Math.max(def.w, def.h);
+  const P = { x: A.x - v.x * (n * cs / 2 + 1.5), z: A.z - v.z * (n * cs / 2 + 1.5) };
+  const panel = lonePanel(a, def, group, P, { x: -v.x, z: -v.z }, y);
+  const rot = Math.atan2(-v.x, -v.z);
+  a.build.batch.add(G.box(n * cs + 0.8, 0.05, n * cs + 0.8), stone, mtx(A.x, y + 0.025, A.z, rot));
+  notches(a, A, v, n, cs, (n * cs) / 2 + 0.25, y + 0.052);
+  const at = frame(def.w, def.h, A, v, cs);
+  const top = y + 0.05;
+  const t = answer(def);
+  const wells = [...t].map((_, i) => i).filter((i) => isWell(def, i));
+  // start from the well farther from the panel
+  const dist = (i: number) => { const q = at(Math.floor(i / def.w), i % def.w); return Math.hypot(q.x - P.x, q.z - P.z); };
+  const start = dist(wells[0]) > dist(wells[1]) ? wells[0] : wells[1];
+  const order = pathOrder(def, start);
+  const pts: THREE.Vector3[] = [];
+  order.forEach((i, k) => {
+    const q = at(Math.floor(i / def.w), i % def.w);
+    if (k > 0) {
+      const p0 = pts[pts.length - 1];
+      for (const s of [0.25, 0.5, 0.75]) pts.push(new THREE.Vector3(p0.x + (q.x - p0.x) * s, top + 0.03, p0.z + (q.z - p0.z) * s));
+    }
+    pts.push(new THREE.Vector3(q.x, top + 0.03, q.z));
+  });
+  // the two sockets
+  for (const i of wells) {
+    const q = at(Math.floor(i / def.w), i % def.w);
+    a.build.batch.add(G.cyl(0.24, 0.27, 0.12, 16), stone, mtx(q.x, top + 0.06, q.z));
+    const hole = new THREE.Mesh(flat(new THREE.CircleGeometry(0.15, 16)), new THREE.MeshBasicMaterial({ color: '#1c140c' }));
+    hole.position.set(q.x, top + 0.125, q.z);
+    a.dynamic.add(hole);
   }
-  a.dynamic.add(bm);
-  panel.view.root.userData.clue = { x: P.x - f.x * 1.8, z: P.z - f.z * 1.8, tx: P.x, tz: P.z, up: gy + 1.4 };
+  // (the cable dips into the sockets)
+  pts[0].y = top + 0.1;
+  pts[pts.length - 1].y = top + 0.1;
+  panel.view.root.userData.cableVia = pts;
+  panel.view.root.userData.clue = { x: A.x + v.x * (n * cs / 2 + 1.2), z: A.z + v.z * (n * cs / 2 + 1.2), tx: A.x, tz: A.z, look: 'down' };
+  return panel;
+}
+
+/**
+ * A closed stone block, roofless, too tall to see over and with no way in. A chink at eye height in
+ * its side `hole` lets you see the inside of the opposite wall, where the path is carved.
+ */
+export function peepholeStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, E: V2, hole: V2, stone: THREE.Material, y: number): Panel {
+  const dz = unit(hole), dx = { x: dz.z, z: -dz.x };
+  const panel = lonePanel(a, def, group, P, face, y);
+  const S = 3.6, t = 0.4, WH = 3.4;
+  const at = (lx: number, lz: number) => ({ x: E.x + dx.x * lx + dz.x * lz, z: E.z + dx.z * lx + dz.z * lz });
+  const rot = Math.atan2(dz.x, dz.z);
+  const box = (lx: number, lz: number, w: number, d: number, y0: number, h: number) => {
+    const q = at(lx, lz);
+    a.build.batch.add(G.box(w, h, d, 0.02), stone, mtx(q.x, y0 + h / 2, q.z, rot));
+    a.world.collision.addBlocker({ x: q.x, z: q.z, hw: w / 2, hd: d / 2, rot, y0, y1: y0 + h });
+  };
+  const half = S / 2 + t / 2;
+  box(0, -half, S + 2 * t, t, y, WH);
+  box(-half, 0, t, S, y, WH);
+  box(half, 0, t, S, y, WH);
+  // the wall with the chink (an eye's height, a hand wide)
+  const eh = 1.62, hs = 0.3, hw = 0.26;
+  box(0, half, S + 2 * t, t, y, eh - hs / 2);
+  box(0, half, S + 2 * t, t, y + eh + hs / 2, WH - eh - hs / 2);
+  const side = (S + 2 * t - hw) / 2;
+  box(-(hw / 2 + side / 2), half, side, t, y + eh - hs / 2, hs);
+  box(hw / 2 + side / 2, half, side, t, y + eh - hs / 2, hs);
+  const inner = at(0, -S / 2 + 0.02);
+  wallDrawing(a, def, new THREE.Vector3(inner.x, y + eh, inner.z), dz, 1.3, goldMat(def, 0.35));
+  const out = at(0, half + 0.55);
+  panel.view.root.userData.clue = { x: out.x, z: out.z, tx: inner.x, tz: inner.z, up: y + eh };
+  return panel;
+}
+
+/** little marks along the four edges of a square, one per cell */
+function notches(a: AreaCtx, A: V2, v: V2, n: number, cs: number, off: number, y: number) {
+  const u = rightOf(v);
+  const notch = new THREE.MeshStandardMaterial({ color: '#a3825a', roughness: 1 });
+  for (let k = 0; k < n; k++) {
+    const o = (k - (n - 1) / 2) * cs;
+    for (const s of [-1, 1]) {
+      for (const [ax, bx] of [[v, u], [u, v]] as [V2, V2][]) {
+        const m = new THREE.Mesh(flat(new THREE.PlaneGeometry(0.07, 0.2)), notch);
+        m.position.set(A.x + ax.x * s * off + bx.x * o, y, A.z + ax.z * s * off + bx.z * o);
+        m.rotation.y = Math.atan2(ax.x, ax.z);
+        a.dynamic.add(m);
+      }
+    }
+  }
+}
+
+/**
+ * Footprints in a sandbox: someone walked from one well to the other. Marks on its stone edge
+ * count the cells; nothing else does.
+ */
+export function footprintStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, y: number): Panel {
+  const v = unit(far), u = rightOf(v);
+  const panel = lonePanel(a, def, group, P, face, y);
+  const cs = 0.95, n = Math.max(def.w, def.h), half = (n * cs) / 2;
+  const rot = Math.atan2(-v.x, -v.z);
+  const sandTop = y + 0.1;
+  a.build.batch.add(G.box(n * cs, 0.1, n * cs), M.sandSmooth(), mtx(A.x, y + 0.05, A.z, rot));
+  for (const s of [-1, 1]) {
+    a.build.batch.add(G.box(n * cs + 0.6, 0.18, 0.3, 0.02), stone, mtx(A.x + v.x * s * (half + 0.15), y + 0.09, A.z + v.z * s * (half + 0.15), rot));
+    a.build.batch.add(G.box(0.3, 0.18, n * cs, 0.02), stone, mtx(A.x + u.x * s * (half + 0.15), y + 0.09, A.z + u.z * s * (half + 0.15), rot));
+  }
+  a.world.collision.addFloor({ x: A.x, z: A.z, hw: half + 0.3, hd: half + 0.3, rot, top: y + 0.18, bottom: y, surface: 'sand' });
+  notches(a, A, v, n, cs, half + 0.15, y + 0.185);
+  const at = frame(def.w, def.h, A, v, cs);
+  const t = answer(def);
+  const wells = [...t].map((_, i) => i).filter((i) => isWell(def, i));
+  for (const i of wells) {
+    const q = at(Math.floor(i / def.w), i % def.w);
+    stoneRing(a, stone, q, sandTop - 0.02, 0.26, 0.09, 0.1, 10);
+    const d = new THREE.Mesh(flat(new THREE.CircleGeometry(0.21, 16)), new THREE.MeshStandardMaterial({ color: '#4b3820', roughness: 1 }));
+    d.position.set(q.x, sandTop + 0.005, q.z);
+    a.dynamic.add(d);
+  }
+  // the prints: two steps per cell, left and right
+  const order = pathOrder(def);
+  const printGeo = flat(new THREE.CircleGeometry(1, 12)).scale(0.06, 1, 0.11);
+  const printMat = new THREE.MeshStandardMaterial({ color: '#bf9a64', roughness: 1, transparent: true, opacity: 0.6 });
+  let foot = 1;
+  for (let k = 1; k < order.length; k++) {
+    const p0 = at(Math.floor(order[k - 1] / def.w), order[k - 1] % def.w), p1 = at(Math.floor(order[k] / def.w), order[k] % def.w);
+    const dir = unit({ x: p1.x - p0.x, z: p1.z - p0.z }), side = rightOf(dir);
+    for (const s of [0.22, 0.5, 0.78]) {
+      const m = new THREE.Mesh(printGeo, printMat);
+      m.position.set(p0.x + (p1.x - p0.x) * s + side.x * foot * 0.1, sandTop + 0.004, p0.z + (p1.z - p0.z) * s + side.z * foot * 0.1);
+      m.rotation.y = Math.atan2(dir.x, dir.z);
+      a.dynamic.add(m);
+      foot = -foot;
+    }
+  }
+  panel.view.root.userData.clue = { x: A.x - v.x * (half + 1.2), z: A.z - v.z * (half + 1.2), tx: A.x, tz: A.z, look: 'down' };
+  return panel;
+}
+
+/**
+ * Gold leaves on bronze rods of all heights, scattered over a patch of ground. Seen from the spot V
+ * (unmarked; eye height, looking along `dir`), each leaf covers exactly its cell of the drawing and
+ * together they make the path; from anywhere else they are a scatter.
+ */
+export function alignStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, V: V2, dir: V2, y: number): Panel {
+  const f = unit(dir), r = rightOf(f);
+  const panel = lonePanel(a, def, group, P, face, y);
+  const eye = new THREE.Vector3(V.x, y + 1.62, V.z);
+  const D0 = 6, cs = 0.55, lift = 0.4;
+  const t = answer(def);
+  const gold = new THREE.MeshStandardMaterial({ color: '#f0c25a', emissive: '#6a4410', emissiveIntensity: 0.5, metalness: 0.6, roughness: 0.35, side: THREE.DoubleSide });
+  const dark = new THREE.MeshStandardMaterial({ color: '#3a2410', roughness: 0.8, side: THREE.DoubleSide });
+  const rod = M.bronze();
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] !== '1') continue;
+    const row = Math.floor(i / def.w), col = i % def.w;
+    const k = 0.55 + (Math.abs(Math.sin(i * 12.9898 + 7.1) * 43758.5453) % 1) * 0.85;
+    const c = eye.clone().add(new THREE.Vector3(f.x * D0 + r.x * (col - (def.w - 1) / 2) * cs, (lift + ((def.h - 1) / 2 - row) * cs), f.z * D0 + r.z * (col - (def.w - 1) / 2) * cs));
+    const q = eye.clone().lerp(c, k);
+    const leaf = new THREE.Mesh(new THREE.PlaneGeometry(cs * 0.86 * k, cs * 0.86 * k), gold);
+    leaf.position.copy(q);
+    leaf.lookAt(eye);
+    a.dynamic.add(leaf);
+    if (isWell(def, i)) {
+      const ring = new THREE.Mesh(new THREE.RingGeometry(cs * 0.2 * k, cs * 0.28 * k, 20), dark);
+      ring.position.copy(q.clone().lerp(eye, 0.004));
+      ring.lookAt(eye);
+      a.dynamic.add(ring);
+    }
+    const gy = groundY(a, q.x, q.z);
+    const h = q.y - cs * 0.43 * k - gy;
+    if (h > 0.05) a.build.batch.add(G.cyl(0.022, 0.03, h, 6), rod, mtx(q.x, gy + h / 2, q.z));
+    a.world.collision.addBlocker({ x: q.x, z: q.z, r: 0.1, y0: gy, y1: q.y });
+  }
+  panel.view.root.userData.clue = { x: V.x, z: V.z, tx: V.x + f.x * 6, tz: V.z + f.z * 6, up: eye.y + lift, exact: true };
+  return panel;
+}
+
+/**
+ * Dark stones on the open sand, one per cell, and a ring of pebbles for each well. From the ground
+ * they are a scatter of rocks; from high above they make the path. Cells marked '?' in `hidden` lie
+ * under a heap of sand.
+ */
+export function dunesStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, hidden: string, view: { x: number; y: number; z: number }): Panel {
+  const v = unit(far);
+  const panel = lonePanel(a, def, group, P, face);
+  const cs = 2.7;
+  const at = frame(def.w, def.h, A, v, cs);
+  const t = answer(def);
+  const m = hidden.replace(/\//g, '');
+  const basalt = mat('basalt', { color: '#4a3f37', roughness: 0.9, detail: 0.3, scale: 1.5 });
+  for (let i = 0; i < t.length; i++) {
+    const q = at(Math.floor(i / def.w), i % def.w);
+    const gy = a.y(q.x, q.z);
+    if (m[i] === '?') continue;
+    if (isWell(def, i)) {
+      for (let k = 0; k < 8; k++) {
+        const th = (k / 8) * Math.PI * 2;
+        const px = q.x + Math.cos(th) * 0.85, pz = q.z + Math.sin(th) * 0.85;
+        a.build.batch.add(G.sphere(0.26, 8), basalt, mtx(px, a.y(px, pz) + 0.08, pz));
+      }
+    } else if (t[i] === '1') {
+      const s = 0.95 + (Math.abs(Math.sin(i * 7.3)) % 1) * 0.25;
+      const g = G.sphere(1, 10);
+      const mm = new THREE.Matrix4().compose(new THREE.Vector3(q.x, gy + 0.15, q.z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, i * 1.7, 0)), new THREE.Vector3(s, 0.55, s * 0.9));
+      a.build.batch.add(g, basalt, mm);
+      a.world.collision.addBlocker({ x: q.x, z: q.z, r: s * 0.8, y0: gy, y1: gy + 0.7 });
+    }
+    a.exclude(q.x, q.z, 1.6);
+  }
+  // the heap of sand over the hidden cells
+  const hid = [...m].map((ch, i) => (ch === '?' ? i : -1)).filter((i) => i >= 0);
+  if (hid.length) {
+    const cxz = hid.map((i) => at(Math.floor(i / def.w), i % def.w)).reduce((s, q) => ({ x: s.x + q.x / hid.length, z: s.z + q.z / hid.length }), { x: 0, z: 0 });
+    const heap = new THREE.Mesh(G.sphere(1, 20), M.sandSmooth());
+    heap.scale.set(cs * 1.45, 1.3, cs * 1.45);
+    heap.position.set(cxz.x, a.y(cxz.x, cxz.z) - 0.25, cxz.z);
+    heap.receiveShadow = true;
+    a.dynamic.add(heap);
+  }
+  panel.view.root.userData.clue = { x: view.x, z: view.z, tx: A.x, tz: A.z, floor: view.y };
   return panel;
 }

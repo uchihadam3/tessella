@@ -11,7 +11,9 @@ import { puzzle } from '../src/puzzle/board';
 import { check } from '../src/puzzle/rules';
 import { solve } from '../src/puzzle/solver';
 
-type Spec = { path: string; note: string; difficulty: number; seen?: string };
+// floor: the drawing lies flat and can be read from any side — its two wells must say which way it
+// goes (no turn or flip of the drawing may put the wells back where they were but move the path)
+type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean };
 const G: Record<string, Spec[]> = {
   gate: [
     { path: 'W10/010/01W', difficulty: 1, note: 'O sol passa pelos furos da cobertura e marca o caminho no próprio painel.' },
@@ -21,27 +23,28 @@ const G: Record<string, Spec[]> = {
   light: [
     { path: '0W00/0111/0001/00W1', difficulty: 2, note: 'A luz da pérgola cai no chão, ao lado do painel; os poços no piso dizem que aquele chão é o painel.' },
     { path: 'W100/0100/0111/000W', difficulty: 3, note: 'Uma estela faz sombra num pedaço do caminho; atrás dela o caminho inteiro está gravado.' },
-    { path: 'W1100/00100/00111/00001/0000W', difficulty: 3, note: 'De frente não há nada; alguns passos para o lado, o sol brilha no próprio painel e mostra o caminho.' },
-    { path: '0011W/00100/01100/01000/W1000', difficulty: 4, note: 'O chão está todo soterrado: só a treliça, vista por baixo, mostra o caminho.' },
-    { path: '001W/0010/0110/0100/W100', difficulty: 4, note: 'A pérgola encosta num muro: as primeiras fileiras da luz sobem pela parede.' },
+    // from here on the drawing is never where you are looking
+    { path: 'W110/0010/0110/0W00', difficulty: 3, floor: true, note: 'Um poço velho ao lado do painel. De longe é só um poço; debruçado na borda, o caminho está no fundo.' },
+    { path: '0W00/0110/0010/0W10', difficulty: 3, note: 'Uma coluna caída, oca. Olhando por dentro dela, da ponta aberta, o caminho está gravado no fundo.' },
+    { path: 'W0000/11100/00100/00111/0000W', difficulty: 4, note: 'Uma casinha fechada, com a porta do lado de trás: lá dentro, no escuro, a luz desenha o caminho na parede.' },
   ],
   court: [
-    { path: 'W00W/1001/1111/0000', difficulty: 3, note: 'Uma laje de pedra repousa sobre o laguinho; o caminho está incrustado em ouro na face de baixo — ninguém em pé vê, mas a água mostra.' },
-    { path: 'W0000/11100/00100/00111/0000W', difficulty: 5, note: 'Duas treliças, uma sobre a outra: só passa luz onde as duas estão abertas.' },
-    { path: '00000/01110/W101W/00000/00000', difficulty: 4, note: 'Um piso polido que só brilha visto de um ponto, a dois passos do painel, sem marca nenhuma.' },
-    { path: '0001W/00110/01100/11000/W0000', difficulty: 4, note: 'Vigas no alto fazem sombra nas costas do painel: dar a volta — e lembrar que de trás tudo fica ao contrário.' },
+    { path: '0W000/01110/00010/01110/W1000', difficulty: 4, floor: true, note: 'Um laguinho que espelha o céu. De perto, olhando bem para baixo, a água fica transparente e o fundo mostra o caminho.' },
+    { path: '00W00/00100/01100/01000/0111W', difficulty: 5, floor: true, note: 'O próprio cabo que liga este painel faz o caminho: sai de um poço no chão, dobra pelas casas e entra no outro.' },
+    { path: '0001W/00110/01100/11000/W0000', difficulty: 5, note: 'Um bloco de pedra fechado, sem porta. Num dos lados há uma fresta: espiando por ela, o caminho está na parede de dentro.' },
+    { path: '0W110/00010/01110/01000/01W00', difficulty: 6, floor: true, note: 'Pegadas na areia: alguém andou de um poço ao outro. As marcas na borda contam as casas.' },
   ],
   heart: [
-    { path: '00111/11101/W0001/00111/W1100', difficulty: 7, seen: '...../...../...../...??/...??', note: 'Coração: o brilho do sol no painel, com uma palmeira tapando um canto — o resto se deduz.' },
-    { path: '0W000/01110/00010/01110/W1000', difficulty: 8, note: 'Coração: duas treliças sobre um chão todo soterrado.' },
-    { path: 'W11000/001000/001110/000010/011110/0W0000', difficulty: 8, seen: '....../....../..????/..????/....../......', note: 'Coração: o reflexo da face de baixo da laje, com parte da incrustação gasta — o resto se deduz.' },
+    { path: '00111/11101/W0001/00111/W1100', difficulty: 7, note: 'Coração: folhas de ouro espalhadas em hastes. Só de um ponto, que ninguém marca, elas se encaixam e formam o caminho.' },
+    { path: 'W11000/001000/001110/000010/011110/0W0000', difficulty: 8, floor: true, note: 'Coração: o caminho está no mosaico do pátio, em ladrilhos um pouco mais escuros. De perto não se vê; da escada do santuário, sim.' },
+    { path: '000W00/011100/010000/011110/000010/W11110', difficulty: 9, floor: true, seen: '....../....../....../....??/....??/......', note: 'Coração: pedras escuras nas dunas, que de baixo parecem soltas. Do alto do santuário formam o caminho — um monte de areia cobre um pedaço, e o resto se deduz.' },
   ],
 };
 let out = `/**
  * O Templo das Areias — o sol mostra o caminho. Cada painel é um caminho de luz entre os seus dois
- * poços; a resposta é sempre o caminho que o sol desenha (pelos furos de uma cobertura, de uma
- * pérgola, refletido numa placa, ou a sombra de vigas). Só o primeiro mostra tudo; os outros escondem
- * uma parte de um jeito diferente. (gerado por tools/build-desert.ts)
+ * poços. Os cinco primeiros mostram o desenho às claras (o sol pelos furos de uma cobertura ou de uma
+ * pérgola); do sexto em diante, cada um esconde o desenho num lugar diferente — achar onde é o
+ * quebra-cabeça. (gerado por tools/build-desert.ts)
  */
 import { puzzle } from '../../puzzle/board';
 import type { AreaPuzzles } from './types';
@@ -65,6 +68,19 @@ for (const [group, list] of Object.entries(G)) {
     const st = Uint8Array.from(target.replace(/\//g, ''), (c) => (c === '1' ? 1 : 0));
     const res = check(def, st);
     if (!res.ok) throw new Error(`${id}: the drawing is not a path between the wells (${res.violations.map((v) => v.rule).join(',')})`);
+    if (sp.floor) {
+      // the eight ways to turn or flip a square drawing
+      const h = cells.length;
+      const T = [(r: number, c: number) => [r, c], (r: number, c: number) => [c, h - 1 - r], (r: number, c: number) => [h - 1 - r, w - 1 - c], (r: number, c: number) => [w - 1 - c, r], (r: number, c: number) => [r, w - 1 - c], (r: number, c: number) => [h - 1 - r, c], (r: number, c: number) => [c, r], (r: number, c: number) => [w - 1 - c, h - 1 - r]];
+      const wells = new Set<string>(), lit = new Set<string>();
+      cells.forEach((row, r) => row.forEach((ch, c) => { if (ch === 'W') wells.add(`${r},${c}`); if (ch !== '0') lit.add(`${r},${c}`); }));
+      for (const t of T.slice(1)) {
+        if (w !== h && t !== T[2] && t !== T[4] && t !== T[5]) continue;
+        const mw = [...wells].map((k) => t(...(k.split(',').map(Number) as [number, number])).join(','));
+        const ml = [...lit].map((k) => t(...(k.split(',').map(Number) as [number, number])).join(','));
+        if (mw.every((k) => wells.has(k)) && !ml.every((k) => lit.has(k))) throw new Error(`${id}: the drawing can be read turned around`);
+      }
+    }
     if (sp.seen) {
       const m = sp.seen.replace(/\//g, '');
       const partial = target.replace(/\//g, '').split('').map((c, j) => (m[j] === '?' ? '?' : c));

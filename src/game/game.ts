@@ -2,7 +2,6 @@
  * The game: builds the island, owns the progression rules, save/restore, the play loop,
  * area tracking (music/ambience/titles), unlock set-pieces and the ending.
  */
-import { PanelView } from '../puzzle/panelView';
 import * as THREE from 'three';
 import { Engine } from '../core/engine';
 import { Input } from '../core/input';
@@ -99,7 +98,6 @@ export class Game {
     await tick();
     this.world = new World(this.engine);
     this.pm = new PanelManager(this.engine.camera, this.engine.renderer.domElement);
-    PanelView.viewer = this.engine.camera;
     this.pm.group.userData.castAs = 'bad'; // panels and cables: never part of a constellation
     this.engine.scene.add(this.pm.group);
     progress(0.25, 'areas');

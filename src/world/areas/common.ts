@@ -281,7 +281,13 @@ export class AreaCtx implements AreaRuntime {
         const off = (q: Panel) => (q.view.mount === 'floor' ? q.view.faceH / 2 + 0.35 : 0.35);
         const back = (q: Panel) => new THREE.Vector3(-Math.sin(q.view.root.rotation.y) * off(q), 0, -Math.cos(q.view.root.rotation.y) * off(q));
         const ba = back(prev), bb = back(p);
-        const pts = this.groundRoute(a.x + ba.x, a.z + ba.z, b.x + bb.x, b.z + bb.z, 0.03, a.y + 0.03, b.y + 0.03);
+        let pts = this.groundRoute(a.x + ba.x, a.z + ba.z, b.x + bb.x, b.z + bb.z, 0.03, a.y + 0.03, b.y + 0.03);
+        // (a cable that has to pass a given way on its way to the panel)
+        const via = p.view.root.userData.cableVia as THREE.Vector3[] | undefined;
+        if (via?.length) {
+          const s = via[0], e = via[via.length - 1];
+          pts = [...this.groundRoute(a.x + ba.x, a.z + ba.z, s.x, s.z, 0.03, a.y + 0.03, s.y).slice(0, -1), ...via, ...this.groundRoute(e.x, e.z, b.x + bb.x, b.z + bb.z, 0.03, e.y, b.y + 0.03).slice(1)];
+        }
         this.pm.link(prev, p, pts, this.spec.lit);
       }
       prev = p;

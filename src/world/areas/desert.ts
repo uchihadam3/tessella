@@ -135,6 +135,14 @@ export interface PergolaOpts {
   gleam?: boolean;
   /** cell size (m) */
   cs?: number;
+  /** no grid drawn on the floor: only the two wells tell where the panel is */
+  noGrid?: boolean;
+  /** the roof has a ring of extra holes around the grid: light that belongs to no path */
+  decoys?: boolean;
+  /** how high the roof (or the beams) stands */
+  height?: number;
+  /** polished tiles: the spot they gleam from (somewhere else, marked by footprints), its floor height */
+  spot?: { x: number; z: number; y: number };
   /** a fixed floor height (on a paved court) */
   y?: number;
 }
@@ -153,11 +161,13 @@ export function pergolaStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2,
   const pc = { x: V.x + v.x * (1.6 + (h * cs) / 2), z: V.z + v.z * (1.6 + (h * cs) / 2) };
   const at = frame(w, h, pc, v, cs);
   const ry = Math.atan2(-v.x, -v.z);
-  const H = 2.7;
+  const H = o.height ?? 2.7;
   const shift = { x: (DESERT_SUN.x / DESERT_SUN.y) * H, z: (DESERT_SUN.z / DESERT_SUN.y) * H };
   const lc = { x: pc.x + shift.x, z: pc.z + shift.z };
   const lat = frame(w, h, lc, v, cs);
-  const span = Math.max(w, h) * cs;
+  const span = Math.max(w, h) * cs + (o.decoys ? 2 * cs : 0);
+  // extra holes of a decoy ring around the grid (cells r = -1..h, c = -1..w outside it)
+  const ring = (r: number, c: number) => (r < 0 || r >= h || c < 0 || c >= w) && ((r * 7 + c * 3 + 11) % 3 === 0);
 
   // the paved floor: the panel's grid with its two wells
   let fy = o.y ?? -Infinity;
@@ -174,8 +184,8 @@ export function pergolaStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2,
     floorSlab(a.build, stoneS, mid.x, fy, mid.z, fsz, fsz, ry, 0.1);
   }
   const grout = M.sandstone();
-  for (let k = 0; k <= w; k++) { const q = at((h - 1) / 2, k - 0.5); a.build.batch.add(G.box(0.05, 0.02, h * cs), grout, mtx(q.x, fy + 0.005, q.z, ry)); }
-  for (let k = 0; k <= h; k++) { const q = at(k - 0.5, (w - 1) / 2); a.build.batch.add(G.box(w * cs, 0.02, 0.05), grout, mtx(q.x, fy + 0.005, q.z, ry)); }
+  if (!o.noGrid) for (let k = 0; k <= w; k++) { const q = at((h - 1) / 2, k - 0.5); a.build.batch.add(G.box(0.05, 0.02, h * cs), grout, mtx(q.x, fy + 0.005, q.z, ry)); }
+  if (!o.noGrid) for (let k = 0; k <= h; k++) { const q = at(k - 0.5, (w - 1) / 2); a.build.batch.add(G.box(w * cs, 0.02, 0.05), grout, mtx(q.x, fy + 0.005, q.z, ry)); }
   const water = mat('wellWater', { color: '#3e8fb0', roughness: 0.1, detail: 0, scale: 1 });
   for (let i = 0; i < w * h; i++) {
     if (!isWell(def, i)) continue;
@@ -210,18 +220,23 @@ export function pergolaStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2,
       a.build.batch.add(G.box(cs * 0.9, 0.02, cs * 0.9), polish, mtx(q.x, fy + 0.012, q.z, ry));
       glints.push(add(flat(new THREE.PlaneGeometry(cs * 0.86, cs * 0.86)), q.x, fy + 0.03, q.z, gm));
     }
-    // decoys: other polished tiles that never flash
+    // the rest of the floor polished too (from anywhere but the spot, all of it looks the same)
     for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
-      if (t[r * w + c] === '1' || (r + 2 * c) % 3) continue;
+      if (t[r * w + c] === '1' || (!o.spot && (r + 2 * c) % 3)) continue;
       const q = at(r, c);
       a.build.batch.add(G.box(cs * 0.9, 0.02, cs * 0.9), polish, mtx(q.x, fy + 0.012, q.z, ry));
     }
-    // footprints at the spot
+    // footprints at the spot (here, or somewhere else the tiles can be seen from)
+    const S0 = o.spot ?? { x: V.x, z: V.z, y: fy };
+    const fdir = { x: pc.x - S0.x, z: pc.z - S0.z };
+    const fl = Math.hypot(fdir.x, fdir.z) || 1;
+    const fr = Math.atan2(-fdir.x / fl, -fdir.z / fl);
+    const fu = { x: -fdir.z / fl, z: fdir.x / fl };
     const foot = mat('footprint', { color: '#8a6a44', roughness: 0.95, detail: 0.1, scale: 2 });
-    for (const s of [-1, 1]) a.build.batch.add(G.box(0.14, 0.02, 0.3), foot, mtx(V.x + u.x * s * 0.14, fy + 0.012, V.z + u.z * s * 0.14, ry));
+    for (const s of [-1, 1]) a.build.batch.add(G.box(0.14, 0.02, 0.3), foot, mtx(S0.x + fu.x * s * 0.14, S0.y + 0.012, S0.z + fu.z * s * 0.14, fr));
     const cam = a.world.engine.camera;
     a.onUpdate(() => {
-      const on = Math.hypot(cam.position.x - V.x, cam.position.z - V.z) < 0.7;
+      const on = Math.hypot(cam.position.x - S0.x, cam.position.z - S0.z) < 0.7 && Math.abs(cam.position.y - (S0.y + 1.6)) < 1.0;
       for (const m of glints) m.visible = on;
     });
   } else if (o.beams) {
@@ -241,7 +256,7 @@ export function pergolaStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2,
       if (hidden[r * w + c] === '?') continue;
       const q = at(r, c);
       if (t[r * w + c] === '1') add(flat(new THREE.PlaneGeometry(cs * 0.94, cs * 0.94)), q.x, fy + 0.02, q.z, shadeMat(0.82));
-      else add(flat(new THREE.PlaneGeometry(cs * 0.94, cs * 0.94)), q.x, fy + 0.02, q.z, sunny);
+      else if (!o.noGrid) add(flat(new THREE.PlaneGeometry(cs * 0.94, cs * 0.94)), q.x, fy + 0.02, q.z, sunny);
     }
   } else {
     // a pierced roof on four posts (or two, one above the other)
@@ -255,8 +270,11 @@ export function pergolaStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2,
         add(new THREE.BoxGeometry(0.26, 0.26, span + 0.7), lc.x + u.x * s * (span / 2 + 0.13), yy, lc.z + u.z * s * (span / 2 + 0.13), m);
       }
       const sandFill = M.sandSmooth();
-      for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
+      const k0 = o.decoys ? -1 : 0;
+      for (let r = k0; r < h - k0; r++) for (let c = k0; c < w - k0; c++) {
         const q = lat(r, c);
+        const inside = r >= 0 && r < h && c >= 0 && c < w;
+        if (!inside) { if (!ring(r, c)) add(new THREE.BoxGeometry(cs * 0.98, 0.2, cs * 0.98), q.x, yy, q.z, m); continue; }
         if (!open(r, c)) add(new THREE.BoxGeometry(cs * 0.98, 0.2, cs * 0.98), q.x, yy, q.z, m);
         else if (clogged(r, c)) add(new THREE.BoxGeometry(cs * 0.98, 0.24, cs * 0.98), q.x, yy + 0.02, q.z, sandFill);
       }
@@ -277,6 +295,14 @@ export function pergolaStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2,
       if (!lit(r, c)) continue;
       const q = at(r, c);
       add(flat(new THREE.PlaneGeometry(cs * 0.88, cs * 0.88)), q.x, fy + 0.025, q.z, lm);
+    }
+    // the decoy ring's light, where the floor is not buried
+    if (o.decoys && !hidden.split('').every((x) => x === '?')) {
+      for (let r = -1; r <= h; r++) for (let c = -1; c <= w; c++) {
+        if (!ring(r, c)) continue;
+        const q = at(r, c);
+        add(flat(new THREE.PlaneGeometry(cs * 0.88, cs * 0.88)), q.x, fy + 0.025, q.z, lm);
+      }
     }
   }
 
@@ -331,7 +357,8 @@ export function pergolaStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2,
 
   a.dynamic.add(g);
   const panel = sidePanel(a, def, group, V, v, (w * cs) / 2, o.y !== undefined ? o.y : undefined);
-  panel.view.root.userData.clue = { x: V.x, z: V.z, tx: pc.x, tz: pc.z };
+  panel.view.root.userData.clue = { x: V.x, z: V.z, tx: pc.x, tz: pc.z, y: fy };
+  if (o.spot) panel.view.root.userData.spot = o.spot;
   return panel;
 }
 
@@ -377,12 +404,12 @@ function carvedPlate(a: AreaCtx, def: PuzzleDef, c: V2, y: number, n: V2, size: 
  * A bronze plate on a post beside the spot V catches the sun and throws it along `beam` onto a
  * wall at `wall` (facing back along the beam): the drawing appears there, far from the panel.
  */
-export function mirrorStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2, v: V2, wall: { x: number; z: number; y: number }, y: number, stone: THREE.Material): Panel {
+export function mirrorStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2, v: V2, wall: { x: number; z: number; y: number; build?: boolean }, y: number, stone: THREE.Material): Panel {
   const w = def.w, h = def.h, t = answer(def);
   const u = { x: -v.z, z: v.x };
   const plate = { x: V.x + u.x * 1.4 + v.x * 0.6, z: V.z + u.z * 1.4 + v.z * 0.6 };
   a.build.batch.add(G.cyl(0.07, 0.09, 1.6, 8), stone, mtx(plate.x, y + 0.8, plate.z));
-  const disc = new THREE.Mesh(G.cyl(0.42, 0.42, 0.05, 24), M.bronze());
+  const disc = new THREE.Mesh(G.cyl(0.42, 0.42, 0.05, 24), new THREE.MeshStandardMaterial({ color: '#e8c37a', metalness: 0.25, roughness: 0.22, emissive: '#6b4c1c', emissiveIntensity: 0.9, side: THREE.DoubleSide }));
   disc.position.set(plate.x, y + 1.75, plate.z);
   disc.lookAt(wall.x, wall.y, wall.z);
   disc.rotateX(Math.PI / 2);
@@ -394,15 +421,27 @@ export function mirrorStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2, 
   shaft.position.copy(from).lerp(to, 0.5);
   shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize());
   a.dynamic.add(shaft);
-  // the drawing on the wall: row 0 at the top, as you see it from the spot
+  // the drawing on the wall, turned to the plate: row 0 at the top, as you see it standing
+  // between the plate and the wall
   const cs = 0.55;
   const lm = lightMat();
-  const nx = -v.x, nz = -v.z;
+  const dl = Math.hypot(wall.x - plate.x, wall.z - plate.z);
+  const d = { x: (wall.x - plate.x) / dl, z: (wall.z - plate.z) / dl };
+  const nx = -d.x, nz = -d.z;
+  const wu = { x: -d.z, z: d.x };
   const rot = Math.atan2(nx, nz);
+  if (wall.build) {
+    // a ruined wall standing on its own, out of the way
+    const gy = a.y(wall.x, wall.z) - 0.3;
+    const ww = w * cs + 1.4, wh = Math.max(wall.y - gy + (h * cs) / 2 + 0.8, 3);
+    a.build.batch.add(G.box(ww, wh, 0.6, 0.03), stone, mtx(wall.x + d.x * 0.32, gy + wh / 2, wall.z + d.z * 0.32, Math.atan2(-d.x, -d.z)));
+    a.world.collision.addBlocker({ x: wall.x + d.x * 0.32, z: wall.z + d.z * 0.32, hw: ww / 2, hd: 0.3, rot: Math.atan2(-d.x, -d.z), y0: gy, y1: gy + wh });
+    a.exclude(wall.x, wall.z, ww / 2 + 1);
+  }
   for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
     const i = r * w + c;
     if (t[i] !== '1') continue;
-    const px = wall.x + u.x * (c - (w - 1) / 2) * cs, pz = wall.z + u.z * (c - (w - 1) / 2) * cs;
+    const px = wall.x + wu.x * (c - (w - 1) / 2) * cs, pz = wall.z + wu.z * (c - (w - 1) / 2) * cs;
     const py = wall.y + ((h - 1) / 2 - r) * cs;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(cs * 0.88, cs * 0.88), lm);
     m.position.set(px + nx * 0.03, py, pz + nz * 0.03);

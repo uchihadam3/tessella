@@ -268,9 +268,9 @@ export function pergolaStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2,
       // each roof has extra holes of its own; only the path is open in both
       const extraA = (r: number, c: number) => (r * 3 + c * 5) % 4 === 1 && !open(r, c);
       const extraB = (r: number, c: number) => (r * 5 + c * 3) % 4 === 3 && !open(r, c) && !extraA(r, c);
-      roof(H + 0.35, (r, c) => open(r, c) || extraA(r, c), stone);
-      roof(H - 0.55, (r, c) => open(r, c) || extraB(r, c), mat('roofDark', { color: '#b98d58', roughness: 0.9, detail: 0.2, scale: 1.2 }));
-    } else roof(H + 0.35, open, stone);
+      roof(fy + H + 0.35, (r, c) => open(r, c) || extraA(r, c), stone);
+      roof(fy + H - 0.55, (r, c) => open(r, c) || extraB(r, c), mat('roofDark', { color: '#b98d58', roughness: 0.9, detail: 0.2, scale: 1.2 }));
+    } else roof(fy + H + 0.35, open, stone);
     add(flat(new THREE.PlaneGeometry(span + 0.5, span + 0.5)), pc.x, fy + 0.015, pc.z, shadeMat());
     const lm = lightMat();
     for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {

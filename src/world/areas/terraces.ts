@@ -37,6 +37,8 @@ export interface FieldOpts {
   delta?: number;
   /** growth: how alike the loose heights are to the path's */
   tight?: boolean;
+  /** cell size (a small field, as in the Citadel) */
+  cs?: number;
 }
 
 const mud = () => mat('terMud', { color: '#5c4a34', roughness: 1, detail: 0.35, scale: 2.5 });
@@ -106,11 +108,11 @@ function measures(def: PuzzleDef) {
  */
 export function fieldStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, o: FieldOpts): Panel {
   const v = unit(far), u = rightOf(v);
-  const cs = 1.35, w = def.w, h = def.h, n = Math.max(w, h), half = (n * cs) / 2;
+  const cs = o.cs ?? 1.35, w = def.w, h = def.h, n = Math.max(w, h), half = (n * cs) / 2;
   const rot = Math.atan2(-v.x, -v.z);
   const fy = levelOver(a, A, half + 2.2) + 0.15;
   // the terrace: a stone-edged platform of mud, bunds between the paddies
-  floorSlab(a.build, M.stone(), A.x, fy, A.z, n * cs + 4, n * cs + 4, rot, 2.4);
+  floorSlab(a.build, M.stone(), A.x, fy, A.z, n * cs + (o.cs ? 1.2 : 4), n * cs + (o.cs ? 1.2 : 4), rot, 2.4);
   floorSlab(a.build, mud(), A.x, fy + 0.02, A.z, n * cs, n * cs, rot, 0.05, 'gravel');
   // steps down from the terrace on the panel's side, as far as the ground
   {

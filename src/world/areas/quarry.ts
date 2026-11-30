@@ -80,9 +80,10 @@ function tray(a: AreaCtx, def: PuzzleDef, A: V2, v: V2, cs: number) {
 // ───────────────────────── 1. the sockets in the face ─────────────────────────
 
 /** a stretch of quarry face with the sockets the blocks left: the path, recessed; wells drilled */
-export function socketStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, C: V2, toward: V2): Panel {
+export function socketStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, C: V2, toward: V2, o: { seen?: string; cs?: number } = {}): Panel {
   const n = unit(toward), right = { x: n.z, z: -n.x };
-  const cs = 0.9, w = def.w, h = def.h;
+  const cs = o.cs ?? 0.9, w = def.w, h = def.h;
+  const hidden = (o.seen ?? '').replace(/\//g, '');
   const gy = a.y(C.x, C.z) - 0.2;
   const rot = Math.atan2(n.x, n.z);
   const stone = M.stone();
@@ -96,6 +97,11 @@ export function socketStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
     const i = r * w + c;
     const q = { x: C.x + right.x * (c - (w - 1) / 2) * cs, z: C.z + right.z * (c - (w - 1) / 2) * cs };
     const y = top - (r + 0.5) * cs;
+    if (hidden[i] === '?') {
+      // filled back with rubble: flush with the face, socket or not
+      a.build.batch.add(G.box(cs * 0.98, cs * 0.98, 0.6), mat('qRubble', { color: '#8d8578', roughness: 1, detail: 0.6, scale: 0.6 }), mtx(q.x + n.x * 0.04, y, q.z + n.z * 0.04, rot));
+      continue;
+    }
     if (!on(i)) a.build.batch.add(G.box(cs * 0.98, cs * 0.98, 0.6), stone, mtx(q.x, y, q.z, rot));
     else if (wells.includes(i)) {
       const d = new THREE.Mesh(new THREE.CircleGeometry(cs * 0.22, 14), holeM());

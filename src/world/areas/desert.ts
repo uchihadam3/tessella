@@ -51,6 +51,7 @@ export const isWell = (def: PuzzleDef, i: number) => def.cells[i].glyph?.kind ==
 
 /** the panel on its pedestal, standing to the left of the spot V (looking along v), turned to V */
 function sidePanel(a: AreaCtx, def: PuzzleDef, group: string, V: V2, v: V2, half: number, y?: number): Panel {
+  if (SHARE.panel) return SHARE.panel;
   const u = { x: -v.z, z: v.x };
   const P = { x: V.x + v.x * 1.2 - u.x * (half + 1.2), z: V.z + v.z * 1.2 - u.z * (half + 1.2) };
   let py = y;
@@ -433,7 +434,14 @@ export const rightOf = (f: V2) => ({ x: -f.z, z: f.x });
 export const groundY = (a: AreaCtx, x: number, z: number) => a.world.collision.groundAt(x, z, 9999)[0];
 
 /** a lone panel (its drawing is somewhere around it), turned towards `face` */
+/**
+ * When set, stations draw what they show into this panel's world instead of making their own (the
+ * Citadel puts two or three of the island's ways together for one panel).
+ */
+export const SHARE: { panel: Panel | null } = { panel: null };
+
 export function lonePanel(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, y?: number): Panel {
+  if (SHARE.panel) return SHARE.panel;
   // (on a slope: stand on the highest ground under the pedestal, so no edge sinks into it)
   if (y === undefined) {
     y = -Infinity;

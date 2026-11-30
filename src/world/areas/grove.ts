@@ -124,9 +124,10 @@ const flap = (b: THREE.Object3D, t: number, on: boolean) => {
 // ───────────────────────── 1. leaves ─────────────────────────
 
 /** a stone floor with the two wells; the wind has gathered red leaves only on the path's cells */
-export function leavesStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, slab: THREE.Material): Panel {
+export function leavesStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, slab: THREE.Material, o: { seen?: string; cs?: number } = {}): Panel {
   const v = unit(far);
-  const cs = 1.0, n = Math.max(def.w, def.h);
+  const cs = o.cs ?? 1.0, n = Math.max(def.w, def.h);
+  const hidden = (o.seen ?? '').replace(/\//g, '');
   const fy = levelOver(a, A, n * cs / 2 + 0.6) + 0.08;
   floorSlab(a.build, stone, A.x, fy, A.z, n * cs + 1, n * cs + 1, Math.atan2(-v.x, -v.z), 1.2);
   const at = frame(def.w, def.h, A, v, cs);
@@ -142,6 +143,11 @@ export function leavesStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
   const list: { q: THREE.Vector3; r: number; c: string }[] = [];
   for (let i = 0; i < def.w * def.h; i++) {
     const q = cellPos(def, at, i);
+    if (hidden[i] === '?') {
+      // a heap of every colour, swept up there: what lies under it cannot be told
+      for (let j = 0; j < 40; j++) list.push({ q: new THREE.Vector3(q.x + (rnd() - 0.5) * cs * 0.9, fy + 0.05 + rnd() * 0.12, q.z + (rnd() - 0.5) * cs * 0.9), r: rnd() * 6.3, c: ['#b8321f', '#d9a441', '#8a6a3a', '#cf4a25', '#a5802f'][j % 5] });
+      continue;
+    }
     const k = on(i) && !wells.includes(i) ? 9 : rnd() < 0.25 ? 1 : 0;
     for (let j = 0; j < k; j++) list.push({ q: new THREE.Vector3(q.x + (rnd() - 0.5) * cs * 0.8, fy + 0.045 + j * 0.002, q.z + (rnd() - 0.5) * cs * 0.8), r: rnd() * 6.3, c: on(i) ? reds[Math.floor(rnd() * reds.length)] : '#d9a441' });
   }

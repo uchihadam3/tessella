@@ -4,7 +4,7 @@
  */
 import type { AreaId } from '../data/areas';
 
-export const SAVE_VERSION = 18;
+export const SAVE_VERSION = 19;
 export const SLOT_COUNT = 3;
 const KEY = (slot: number) => `tessella.save.${slot}`;
 const LAST = 'tessella.lastSlot';
@@ -247,6 +247,15 @@ function hollowV18(d: SaveData): SaveData {
   return { ...d, panels };
 }
 
+/** version 19: the Citadel became every way at once (gate 4, court 6, halls 6, crown 4); a finished one stays finished. */
+function citadelV19(d: SaveData): SaveData {
+  const finished = !!d.panels['citadel.crown.10']?.done || !!d.panels['citadel.crown.4']?.done;
+  const panels: SaveData['panels'] = {};
+  for (const [id, v] of Object.entries(d.panels)) if (!id.startsWith('citadel.')) panels[id] = v;
+  if (finished) for (const [g, n] of Object.entries({ gate: 4, court: 6, halls: 6, crown: 4 })) for (let i = 1; i <= n; i++) panels[`citadel.${g}.${i}`] = { done: 1 };
+  return { ...d, panels };
+}
+
 function migrate(d: SaveData): SaveData {
   if (d.version < 2) d = { ...migrateV2(d), version: 2 };
   if (d.version < 3) d = { ...remap(d, INTRO_V3), version: 3 };
@@ -265,6 +274,7 @@ function migrate(d: SaveData): SaveData {
   if (d.version < 16) d = { ...valeV16(d), version: 16 };
   if (d.version < 17) d = { ...lakeV17(d), version: 17 };
   if (d.version < 18) d = { ...hollowV18(d), version: 18 };
+  if (d.version < 19) d = { ...citadelV19(d), version: 19 };
   return d;
 }
 

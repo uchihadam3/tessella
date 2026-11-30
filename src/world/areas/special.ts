@@ -12,6 +12,9 @@ import type { Panel, PanelManager } from '../../puzzle/panels';
 import type { PuzzleDef } from '../../puzzle/types';
 import { rng } from '../noise';
 import { echoStation, type EchoOpts } from './hollow';
+import { placeCitadel, type CitadelLayout } from './fortress';
+import { lensTower } from './cliffs';
+import { CITADEL_SEEN_LAYOUT } from '../../data/puzzles/citadel';
 import { audio } from '../../audio';
 
 function ring(a: AreaCtx, defs: PuzzleDef[], group: string, cx: number, cz: number, r: number, a0: number, a1: number, y: number, inward = true): Panel[] {
@@ -90,10 +93,27 @@ export function buildCitadel(world: World, pm: PanelManager): AreaCtx {
   a.exclude(C.x, C.z, R + 6);
   // courtyard paving
   floorSlab(b, slateD, C.x, Y, C.z, 70, 70, 0, 4);
-  // ── gate group: just inside the gate ──
-  const gz = C.z + R - 7;
-  const gate = ring(a, a.group('gate'), 'gate', C.x, gz + 26, 26, -Math.PI / 2 - 0.42, -Math.PI / 2 + 0.42, Y);
-  // ── court: around a central sunken basin with a bronze armillary ──
+  // ── the keep, its tower ──
+  const kz = C.z - 22;
+  solidBox(b, slateD, C.x, Y, kz, 26, 4.5, 20, 0);
+  stairs(b, slate, C.x, Y, kz + 14.2, 0, 4, 4.5 / 10, 0.42, 10);
+  const crownY = Y + 4.5;
+  b.batch.add(G.cyl(2.4, 3, 18, 12), slate, mtx(C.x, crownY + 9, kz - 4));
+  b.batch.add(G.cone(3.4, 6, 12), M.roofSlate(), mtx(C.x, crownY + 21, kz - 4));
+  world.collision.addBlocker({ x: C.x, z: kz - 4, r: 3, y0: Y, y1: Y + 40 });
+  a.addTotem(C.x, kz - 4 + 4.2, crownY + 0.1);
+  // the two long halls east and west (colonnades with a roof)
+  for (const sd of [-1, 1]) {
+    const hx = C.x + sd * 22;
+    floorSlab(b, slateD, hx, Y + 0.6, C.z - 4, 12, 30, 0, 0.6);
+    for (let k = 0; k < 6; k++) {
+      column(b, slate, hx - 5.6, Y + 0.6, C.z - 17 + k * 5.2, 7, 0.4);
+      column(b, slate, hx + 5.6, Y + 0.6, C.z - 17 + k * 5.2, 7, 0.4);
+    }
+    b.batch.add(G.box(12.6, 0.8, 31), slateD, mtx(hx, Y + 8, C.z - 4));
+    b.batch.add(G.box(13.4, 0.3, 32), bronze, mtx(hx, Y + 8.55, C.z - 4));
+  }
+  // the basin with the bronze armillary
   b.batch.add(G.cyl(6, 6.4, 0.8, 32), slate, mtx(C.x, Y + 0.4, C.z + 6));
   b.col.addBlocker({ x: C.x, z: C.z + 6, r: 6.2, y0: Y - 1, y1: Y + 0.8 });
   const armillary = new THREE.Group();
@@ -108,47 +128,11 @@ export function buildCitadel(world: World, pm: PanelManager): AreaCtx {
     armillary.rotation.y += dt * 0.15;
     armillary.children.forEach((c, i) => (c.rotation.x += dt * 0.1 * (i + 1)));
   });
-  const court = ring(a, a.group('court'), 'court', C.x, C.z + 6, 12, Math.PI * 0.15, Math.PI * 0.85, Y);
-  // ── halls: two long colonnaded halls east and west ──
-  const hallsDefs = a.group('halls');
-  const halls: Panel[] = [];
-  const half = Math.ceil(hallsDefs.length / 2);
-  for (const sd of [-1, 1]) {
-    const hx = C.x + sd * 22;
-    floorSlab(b, slateD, hx, Y + 0.6, C.z - 4, 12, 30, 0, 0.6);
-    for (let k = 0; k < 6; k++) {
-      column(b, slate, hx - 5, Y + 0.6, C.z - 17 + k * 5.2, 7, 0.4);
-      column(b, slate, hx + 5, Y + 0.6, C.z - 17 + k * 5.2, 7, 0.4);
-    }
-    b.batch.add(G.box(12.6, 0.8, 31), slateD, mtx(hx, Y + 8, C.z - 4));
-    b.batch.add(G.box(13.4, 0.3, 32), bronze, mtx(hx, Y + 8.55, C.z - 4));
-    const list = sd < 0 ? hallsDefs.slice(0, half) : hallsDefs.slice(half);
-    list.forEach((d, k) => {
-      const z = C.z - 14 + k * (24 / Math.max(1, list.length - 1));
-      halls.push(a.panel(d, { x: hx, z, y: Y + 0.6, yaw: sd < 0 ? Math.PI / 2 : -Math.PI / 2 }, 'halls'));
-    });
-    // braziers
-    for (const zz of [C.z - 19, C.z + 11]) {
-      b.batch.add(G.cyl(0.6, 0.3, 1.2, 12), bronze, mtx(hx, Y + 1.2, zz));
-      const fire = new THREE.Mesh(G.cone(0.5, 1.0, 10), M.glow('#ff9a3c', 3));
-      fire.position.set(hx, Y + 2.3, zz);
-      a.dynamic.add(fire);
-      a.onUpdate((dt, t) => fire.scale.set(1, 0.85 + 0.25 * Math.sin(t * 9 + zz), 1));
-      audio.addSource('fire', hx, Y + 2, zz, 12);
-    }
-  }
-  // ── the crown: a tall keep with a spiral of landings ──
-  const kz = C.z - 22;
-  solidBox(b, slateD, C.x, Y, kz, 26, 4.5, 20, 0);
-  const st = stairs(b, slate, C.x, Y, kz + 14.2, 0, 4, 4.5 / 10, 0.42, 10);
-  void st;
-  const crownY = Y + 4.5;
-  const crown = ring(a, a.group('crown'), 'crown', C.x, kz - 2, 10, Math.PI * 0.02, Math.PI * 0.98, crownY);
-  b.batch.add(G.cyl(2.4, 3, 18, 12), slate, mtx(C.x, crownY + 9, kz - 4));
-  b.batch.add(G.cone(3.4, 6, 12), M.roofSlate(), mtx(C.x, crownY + 21, kz - 4));
-  world.collision.addBlocker({ x: C.x, z: kz - 4, r: 3, y0: Y, y1: Y + 40 });
-  a.addTotem(C.x, kz - 4 + 4.2, crownY + 0.1);
-  // chain everything: gate → court → halls → crown
+  // the Citadel's ways stand on its floors, not on the rock under them
+  a.y = (x: number, z: number) => world.collision.groundAt(x, z, 9999)[0];
+  // a lighthouse outside the north wall: its lens throws drawings on the courtyard's walls
+  const lens = lensTower(a, { x: C.x, z: C.z - 50 }, 16, 12);
+  const [gate, court, halls, crown] = placeCitadel(a, C, Y, kz, crownY, lens, (id) => JSON.parse(CITADEL_SEEN_LAYOUT[id]) as CitadelLayout);
   a.chain([...gate, ...court, ...halls, ...crown]);
   // lanterns on the bridge
   for (let i = 1; i < 6; i++) {

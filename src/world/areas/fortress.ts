@@ -75,7 +75,7 @@ export function citadelStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2,
  */
 export function placeCitadel(a: AreaCtx, C: V2, Y: number, kz: number, crownY: number, lens: Lens, layoutOf: (id: string) => CitadelLayout): Panel[][] {
   const inner: V2[] = [], halls: V2[] = [], outer: V2[] = [];
-  for (let x = -30; x <= 30; x += 6.5) for (let z = -30; z <= 33; z += 6.5) {
+  for (let x = -30; x <= 30; x += 6) for (let z = -30; z <= 33; z += 6) {
     if (Math.hypot(x, z) > 32.5) continue;
     if (Math.hypot(x, z - 6) < 10) continue; // the basin
     if (z < -6 && Math.abs(x) < 15.5) continue; // the keep and its stairs
@@ -84,6 +84,7 @@ export function placeCitadel(a: AreaCtx, C: V2, Y: number, kz: number, crownY: n
     inner.push({ x: C.x + x, z: C.z + z });
   }
   for (const sx of [-22, 22]) for (const z of [-15.5, -9.3, -3.1, 3.1, 9.3]) halls.push({ x: C.x + sx, z: C.z + z });
+  const hallSet = new Set(halls);
   for (let k = 0; k < 44; k++) {
     const th = (k / 44) * Math.PI * 2;
     const x = Math.cos(th) * 47, z = Math.sin(th) * 47;
@@ -92,10 +93,13 @@ export function placeCitadel(a: AreaCtx, C: V2, Y: number, kz: number, crownY: n
     outer.push({ x: C.x + x, z: C.z + z });
   }
   /** n spots from the pool, the nearest to `from` (taken out of it) */
-  const take = (pool: V2[], from: V2, n: number): V2[] => {
+  const take = (pools: V2[][], from: V2, n: number): V2[] => {
     const out: V2[] = [];
     let cur = from;
-    for (let k = 0; k < n && pool.length; k++) {
+    for (let k = 0; k < n; k++) {
+      // (from the first pool that still has room)
+      const pool = pools.find((p) => p.length);
+      if (!pool) throw new Error('the Citadel is full');
       let best = 0;
       pool.forEach((q, j) => { if (Math.hypot(q.x - cur.x, q.z - cur.z) < Math.hypot(pool[best].x - cur.x, pool[best].z - cur.z)) best = j; });
       out.push(pool.splice(best, 1)[0]);
@@ -105,21 +109,28 @@ export function placeCitadel(a: AreaCtx, C: V2, Y: number, kz: number, crownY: n
   };
   const S: V2 = { x: 0, z: 1 };
   const out: Panel[][] = [];
-  const ground = (defs: PuzzleDef[], key: string, pool: V2[], anchors: V2[]) => defs.map((d, i) => {
+  const ground = (defs: PuzzleDef[], key: string, pool: V2[][], anchors: V2[]) => defs.map((d, i) => {
     const l = layoutOf(d.id);
     const spots = take(pool, anchors[i % anchors.length], spotsFor(l) + 1);
-    // the first spot holds the panel; the others its ways
-    return citadelStation(a, d, key, spots[0], S, spots.slice(1).length >= spotsFor(l) ? spots.slice(1) : spots, l, lens);
+    // the first spot holds the panel; the others its ways — the sun never under a hall's roof
+    const ways = l.ways.flatMap((w) => (w === 'parterre' ? [w, w] : [w])).concat(l.echo ? ['echo' as Way] : []);
+    const inHall = (q: V2) => hallSet.has(q);
+    ways.forEach((w, j) => {
+      if (w !== 'sun' || !inHall(spots[j + 1])) return;
+      const k = [0, ...ways.map((_, x) => x + 1)].find((x) => x !== j + 1 && !inHall(spots[x]));
+      if (k !== undefined) [spots[j + 1], spots[k]] = [spots[k], spots[j + 1]];
+    });
+    return citadelStation(a, d, key, spots[0], S, spots.slice(1), l, lens);
   });
-  out.push(ground(a.group('gate'), 'gate', inner, [{ x: C.x - 14, z: C.z + 26 }, { x: C.x + 14, z: C.z + 26 }, { x: C.x - 22, z: C.z + 18 }, { x: C.x + 22, z: C.z + 18 }]));
-  out.push(ground(a.group('court'), 'court', inner, [{ x: C.x - 10, z: C.z + 2 }, { x: C.x + 10, z: C.z + 2 }, { x: C.x - 8, z: C.z + 20 }, { x: C.x + 8, z: C.z + 20 }, { x: C.x - 22, z: C.z - 26 }, { x: C.x + 22, z: C.z - 26 }]));
-  out.push(ground(a.group('halls'), 'halls', [...halls, ...inner], [{ x: C.x - 22, z: C.z - 15 }, { x: C.x + 22, z: C.z - 15 }, { x: C.x - 22, z: C.z + 3 }, { x: C.x + 22, z: C.z + 3 }, { x: C.x - 22, z: C.z + 9 }, { x: C.x + 22, z: C.z + 9 }]));
+  out.push(ground(a.group('gate'), 'gate', [inner, outer], [{ x: C.x - 14, z: C.z + 26 }, { x: C.x + 14, z: C.z + 26 }, { x: C.x - 22, z: C.z + 18 }, { x: C.x + 22, z: C.z + 18 }]));
+  out.push(ground(a.group('court'), 'court', [inner, outer], [{ x: C.x - 10, z: C.z + 2 }, { x: C.x + 10, z: C.z + 2 }, { x: C.x - 8, z: C.z + 20 }, { x: C.x + 8, z: C.z + 20 }, { x: C.x - 22, z: C.z - 26 }, { x: C.x + 22, z: C.z - 26 }]));
+  out.push(ground(a.group('halls'), 'halls', [halls, inner, outer], [{ x: C.x - 22, z: C.z - 15 }, { x: C.x + 22, z: C.z - 15 }, { x: C.x - 22, z: C.z + 3 }, { x: C.x + 22, z: C.z + 3 }, { x: C.x - 22, z: C.z + 9 }, { x: C.x + 22, z: C.z + 9 }]));
   // the crown: panels on the keep, their ways far round the walls
   const roof = [{ x: C.x - 8, z: kz + 5 }, { x: C.x + 8, z: kz + 5 }, { x: C.x - 9, z: kz - 5 }, { x: C.x + 9, z: kz - 5 }];
   const quarters = [{ x: C.x - 47, z: C.z }, { x: C.x + 47, z: C.z }, { x: C.x - 30, z: C.z - 36 }, { x: C.x + 30, z: C.z + 36 }];
   out.push(a.group('crown').map((d, i) => {
     const l = layoutOf(d.id);
-    return citadelStation(a, d, 'crown', roof[i], S, take(outer, quarters[i], spotsFor(l)), l, lens);
+    return citadelStation(a, d, 'crown', roof[i], S, take([outer], quarters[i], spotsFor(l)), l, lens);
   }));
   void Y; void crownY;
   return out;

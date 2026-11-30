@@ -431,67 +431,47 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## A Cidadela — Todas as linguagens (40)
+## A Cidadela — Todas as linguagens (20)
 
 ### gate
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| citadel.gate.1 | 5×5 | Mosaico + Contorno | 1 | 4 | Sem tutorial — Mosaico + Contorno: o que uma linguagem decide, a outra aproveita. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga. |
-| citadel.gate.2 | 5×5 | Contorno + Afinidade | 1 | 4 | Sem tutorial — Contorno + Afinidade: o que uma linguagem decide, a outra aproveita. Ahá: um gargalo: o único caminho que liga as gemas; (3 "e se?" no caminho). |
-| citadel.gate.3 | 5×5 | Farol + Trama | 1 | 4 | Sem tutorial — Farol + Trama: o que uma linguagem decide, a outra aproveita. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (um "e se?" no caminho). |
-| citadel.gate.4 | 5×5 | Medida + Forma | 1~ | 6 | Sem tutorial — Medida + Forma: o que uma linguagem decide, a outra aproveita. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde. |
-| citadel.gate.5 | 5×5 | Medida + Afinidade | 1~ | 7 | Sem tutorial — Medida + Afinidade: o que uma linguagem decide, a outra aproveita. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (2 "e se?" no caminho). |
-| citadel.gate.6 | 5×5 | Forma + Gêmeos | 1~ | 7 | Sem tutorial — Forma + Gêmeos: o que uma linguagem decide, a outra aproveita. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída. |
+| citadel.gate.1 | 6×6 | well + Placa | 1 | 9 | O sol no chão, com areia por cima; e as folhas que o vento juntou, com montes que escondem: cada um diz uma parte. |
+| citadel.gate.2 | 6×6 | well + Placa | 1 | 9 | O arrozal colhido com arrozais alagados; e os encaixes na muralha, com entulho. |
+| citadel.gate.3 | 6×6 | well + Placa | 1 | 9 | Os canteiros gêmeos com vasos; e o avesso do pano, dobrado. |
+| citadel.gate.4 | 6×6 | well + Placa | 1 | 9 | O lampejo da torre no muro, com névoa; e o bloco de gelo, rachado. |
 
 ### court
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| citadel.court.1 | 6×6 | Forma + Trama | 1 | 5 | Sem tutorial — Forma + Trama: o que uma linguagem decide, a outra aproveita. Ahá: o molde incompleto só tem uma saída. |
-| citadel.court.2 | 6×6 | Mosaico + Farol | 1 | 5 | Sem tutorial — Mosaico + Farol: o que uma linguagem decide, a outra aproveita. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (2 "e se?" no caminho). |
-| citadel.court.3 | 6×6 | Farol + Medida | 1 | 6 | Sem tutorial — Farol + Medida: o que uma linguagem decide, a outra aproveita. Ahá: só um farol alcança aquela luz — o caminho até ela acende; depois: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (2 "e se?" no caminho). |
-| citadel.court.4 | 6×6 | Afinidade + Trama | 1 | 6 | Sem tutorial — Afinidade + Trama: o que uma linguagem decide, a outra aproveita. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| citadel.court.5 | 6×6 | Contorno + Gêmeos | 1 | 6 | Sem tutorial — Contorno + Gêmeos: o que uma linguagem decide, a outra aproveita. Ahá: a cópia só cabe num lugar; (4 "e se?" no caminho). |
-| citadel.court.6 | 6×6 | Contorno + Medida | 1 | 8 | Sem tutorial — Contorno + Medida: o que uma linguagem decide, a outra aproveita. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (3 "e se?" no caminho). |
-| citadel.court.7 | 6×6 | Medida + Gêmeos | 1~ | 8 | Sem tutorial — Medida + Gêmeos: o que uma linguagem decide, a outra aproveita. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: a cópia só cabe num lugar; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (3 "e se?" no caminho). |
-| citadel.court.8 | 6×6 | Mosaico + Afinidade | 1 | 9 | Sem tutorial — Mosaico + Afinidade: o que uma linguagem decide, a outra aproveita. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: um gargalo: o único caminho que liga as gemas; (3 "e se?" no caminho). |
-| citadel.court.9 | 6×6 | Forma + Mosaico | 1 | 9 | Sem tutorial — Forma + Mosaico: o que uma linguagem decide, a outra aproveita. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; (4 "e se?" no caminho). |
-| citadel.court.10 | 6×6 | Afinidade + Forma | 1~ | 9 | Sem tutorial — Afinidade + Forma: o que uma linguagem decide, a outra aproveita. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; e por fim: o molde incompleto só tem uma saída. |
+| citadel.court.1 | 6×6 | well + Placa | 1 | 10 | O sol e o avesso do pano. |
+| citadel.court.2 | 6×6 | well + Placa | 1 | 10 | As folhas e o gelo. |
+| citadel.court.3 | 6×6 | well + Placa | 1 | 10 | O arrozal e o lampejo. |
+| citadel.court.4 | 6×6 | well + Placa | 1 | 10 | Os encaixes e os canteiros gêmeos. |
+| citadel.court.5 | 6×6 | well + Placa | 1 | 10 | O sol com areia; o que ele não mostra, a caverna responde. |
+| citadel.court.6 | 6×6 | well + Placa | 1 | 10 | O gelo rachado; e os cristais da caverna respondendo. |
 
 ### halls
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| citadel.halls.1 | 7×6 | Contorno + Forma + Trama | 1 | 6 | Sem tutorial — Contorno + Forma + Trama: o que uma linguagem decide, a outra aproveita. Ahá: só existe um encaixe para o molde. |
-| citadel.halls.2 | 7×7 | Medida + Mosaico + Trama | 1 | 6 | Sem tutorial — Medida + Mosaico + Trama: o que uma linguagem decide, a outra aproveita. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali. |
-| citadel.halls.3 | 7×7 | Afinidade + Farol + Forma | 1 | 6 | Sem tutorial — Afinidade + Farol + Forma: o que uma linguagem decide, a outra aproveita. Ahá: só um farol alcança aquela luz — o caminho até ela acende; depois: um gargalo: o único caminho que liga as gemas; e por fim: só existe um encaixe para o molde. |
-| citadel.halls.4 | 6×6 | Farol + Contorno + Trama | 1 | 6 | Sem tutorial — Farol + Contorno + Trama: o que uma linguagem decide, a outra aproveita. Ahá: imagine o ladrilho do outro jeito — uma pista quebraria na hora. |
-| citadel.halls.5 | 7×6 | Afinidade + Medida + Farol | 1 | 6 | Sem tutorial — Afinidade + Medida + Farol: o que uma linguagem decide, a outra aproveita. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; e por fim: só um farol alcança aquela luz — o caminho até ela acende; (2 "e se?" no caminho). |
-| citadel.halls.6 | 7×7 | Farol + Contorno + Mosaico | 1 | 7 | Sem tutorial — Farol + Contorno + Mosaico: o que uma linguagem decide, a outra aproveita. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (4 "e se?" no caminho). |
-| citadel.halls.7 | 6×6 | Medida + Mosaico + Gêmeos | 1 | 7 | Sem tutorial — Medida + Mosaico + Gêmeos: o que uma linguagem decide, a outra aproveita. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; e por fim: a cópia só cabe num lugar; (2 "e se?" no caminho). |
-| citadel.halls.8 | 7×7 | Afinidade + Gêmeos + Trama | 1 | 8 | Sem tutorial — Afinidade + Gêmeos + Trama: o que uma linguagem decide, a outra aproveita. Ahá: um gargalo: o único caminho que liga as gemas; depois: a cópia só cabe num lugar. |
-| citadel.halls.9 | 6×6 | Contorno + Afinidade + Medida | 1 | 8 | Sem tutorial — Contorno + Afinidade + Medida: o que uma linguagem decide, a outra aproveita. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; e por fim: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (6 "e se?" no caminho). |
-| citadel.halls.10 | 7×7 | Medida + Mosaico + Contorno | 1 | 8 | Sem tutorial — Medida + Mosaico + Contorno: o que uma linguagem decide, a outra aproveita. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (6 "e se?" no caminho). |
-| citadel.halls.11 | 7×6 | Afinidade + Contorno + Mosaico | 1 | 8 | Sem tutorial — Afinidade + Contorno + Mosaico: o que uma linguagem decide, a outra aproveita. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; e por fim: um gargalo: o único caminho que liga as gemas; (5 "e se?" no caminho). |
-| citadel.halls.12 | 6×6 | Forma + Mosaico + Afinidade | 1 | 8 | Sem tutorial — Forma + Mosaico + Afinidade: o que uma linguagem decide, a outra aproveita. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; e por fim: um gargalo: o único caminho que liga as gemas; (um "e se?" no caminho). |
-| citadel.halls.13 | 7×7 | Contorno + Gêmeos + Forma | 1 | 9 | Sem tutorial — Contorno + Gêmeos + Forma: o que uma linguagem decide, a outra aproveita. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída; (4 "e se?" no caminho). |
-| citadel.halls.14 | 7×7 | Medida + Afinidade + Gêmeos | 1~ | 10 | Sem tutorial — Medida + Afinidade + Gêmeos: o que uma linguagem decide, a outra aproveita. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um gargalo: o único caminho que liga as gemas; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (3 "e se?" no caminho). |
+| citadel.halls.1 | 7×7 | well + Placa | 1 | 10 | Salões: as folhas e o arrozal. |
+| citadel.halls.2 | 7×7 | well + Placa | 1 | 10 | Salões: os encaixes e o pano. |
+| citadel.halls.3 | 7×7 | well + Placa | 1 | 10 | Salões: os canteiros e o lampejo. |
+| citadel.halls.4 | 7×7 | well + Placa | 1 | 10 | Salões: o sol e o gelo. |
+| citadel.halls.5 | 7×7 | well + Placa | 1 | 10 | Salões: o pano dobrado, e a caverna. |
+| citadel.halls.6 | 7×7 | well + Placa | 1 | 10 | Salões: o arrozal alagado, e a caverna. |
 
 ### crown
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| citadel.crown.1 | 7×7 | Afinidade + Farol + Medida + Mosaico + Eco | 1 | 7 | Sem tutorial — Afinidade + Farol + Medida + Mosaico + Eco: o que uma linguagem decide, a outra aproveita. Ahá: só um farol alcança aquela luz — o caminho até ela acende; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; e por fim: um gargalo: o único caminho que liga as gemas. |
-| citadel.crown.2 | 7×7 | Forma + Afinidade + Contorno + Trama + Eco | 1 | 7 | Sem tutorial — Forma + Afinidade + Contorno + Trama + Eco: o que uma linguagem decide, a outra aproveita. Ahá: um gargalo: o único caminho que liga as gemas; (um "e se?" no caminho). |
-| citadel.crown.3 | 6×6 | Afinidade + Mosaico + Eco | 1 | 7 | Sem tutorial — Afinidade + Mosaico + Eco: o que uma linguagem decide, a outra aproveita. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; e por fim: um gargalo: o único caminho que liga as gemas; (um "e se?" no caminho). |
-| citadel.crown.4 | 7×6 | Contorno + Mosaico + Medida + Eco | 1 | 7 | Sem tutorial — Contorno + Mosaico + Medida + Eco: o que uma linguagem decide, a outra aproveita. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (4 "e se?" no caminho). |
-| citadel.crown.5 | 7×6 | Medida + Afinidade + Contorno + Eco | 1 | 7 | Sem tutorial — Medida + Afinidade + Contorno + Eco: o que uma linguagem decide, a outra aproveita. Ahá: um gargalo: o único caminho que liga as gemas; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (3 "e se?" no caminho). |
-| citadel.crown.6 | 7×7 | Afinidade + Contorno + Farol + Eco | 1 | 7 | Sem tutorial — Afinidade + Contorno + Farol + Eco: o que uma linguagem decide, a outra aproveita. Ahá: só um farol alcança aquela luz — o caminho até ela acende; depois: um gargalo: o único caminho que liga as gemas; (5 "e se?" no caminho). |
-| citadel.crown.7 | 7×7 | Afinidade + Medida + Trama + Eco | 1 | 7 | Sem tutorial — Afinidade + Medida + Trama + Eco: o que uma linguagem decide, a outra aproveita. Ahá: um gargalo: o único caminho que liga as gemas; (6 "e se?" no caminho). |
-| citadel.crown.8 | 7×6 | Forma + Afinidade + Contorno + Eco | 1 | 8 | Sem tutorial — Forma + Afinidade + Contorno + Eco: o que uma linguagem decide, a outra aproveita. Ahá: um gargalo: o único caminho que liga as gemas; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída; (um "e se?" no caminho). |
-| citadel.crown.9 | 7×7 | Forma + Medida + Afinidade + Gêmeos + Eco | 1 | 8 | Sem tutorial — Forma + Medida + Afinidade + Gêmeos + Eco: o que uma linguagem decide, a outra aproveita. Ahá: o molde incompleto só tem uma saída; depois: um gargalo: o único caminho que liga as gemas; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (um "e se?" no caminho). |
-| citadel.crown.10 | 7×7 | Mosaico + Gêmeos + Medida + Eco | 1 | 9 | Sem tutorial — Mosaico + Gêmeos + Medida + Eco: o que uma linguagem decide, a outra aproveita. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: a cópia só cabe num lugar; e por fim: um número que não cabe de um lado da luz só pode estar do outro; (5 "e se?" no caminho). |
+| citadel.crown.1 | 7×7 | well + Placa | 1 | 10 | Coroa: o sol, os canteiros e o gelo — só os três juntos. |
+| citadel.crown.2 | 7×7 | well + Placa | 1 | 10 | Coroa: as folhas, os encaixes e o lampejo. |
+| citadel.crown.3 | 7×7 | well + Placa | 1 | 10 | Coroa: o arrozal, o pano e a caverna. |
+| citadel.crown.4 | 7×7 | well + Placa | 1 | 10 | Coroa: o sol, as folhas, os canteiros — e a caverna para o resto. |
 
 ### secret
 

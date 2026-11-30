@@ -162,10 +162,10 @@ export const AREAS: AreaSpec[] = [
     rule: { pt: 'Todas as linguagens', en: 'Every language' }, glyph: 'mix',
     lit: '#e8a560', accent: '#9c6b3c', anchor: [0, -440], totem: true,
     groups: [
-      { key: 'gate', count: 6, role: 'two languages per panel' },
-      { key: 'court', count: 10, role: 'two languages, deeper interactions' },
-      { key: 'halls', count: 14, role: 'three languages' },
-      { key: 'crown', count: 10, role: 'three or four languages incl. echo; the hardest of the island' },
+      { key: 'gate', count: 4, role: 'two of the island\'s ways per panel, each showing a part (sand, heaped leaves, flooded paddies, rubble, urns, mist, folds, cracks): only together they decide' },
+      { key: 'court', count: 6, role: 'two ways; or one way and the Resonant Hollow\'s crystals answering the rest' },
+      { key: 'halls', count: 6, role: 'two ways (or one and the crystals), 7x7, in the two halls' },
+      { key: 'crown', count: 4, role: 'three or four ways (and the crystals), their parts scattered round the walls; the panels on the keep' },
     ],
   },
   {

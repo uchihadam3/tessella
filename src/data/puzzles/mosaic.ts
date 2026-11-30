@@ -285,7 +285,7 @@ const P: AreaPuzzles = {
       target: '00000/01111/11001/10110/11100',
       targetDisplay: 'world',
       difficulty: 9,
-      note: 'Coração: duas lamparinas, uma escultura — cada pedra faz duas sombras. O caminho é só onde as duas caem juntas, a sombra mais escura.',
+      note: 'Coração: um canteiro de areia onde metade do caminho é mica (só brilha do lado oposto ao sol) e a outra metade é miragem (só de longe, rente ao chão). Ver as duas, de lugares bem diferentes, e juntar.',
     }),
   ],
   secret: [],

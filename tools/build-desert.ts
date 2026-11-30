@@ -37,7 +37,7 @@ const G: Record<string, Spec[]> = {
     { path: '111000/101100/110110/011011/W01001/11100W', difficulty: 8, floor: true, note: 'Coração: um labirinto com vários caminhos de um poço ao outro. Olhando ao longo dos corredores, a miragem só brilha no chão do caminho certo.' },
     { path: '01W000/110000/100111/111101/000011/W11110', difficulty: 8, note: 'Coração: blocos escuros sobre tocos nas dunas. Só se encaixam vistos do alto da escada do santuário.' },
     { path: '111111/100001/11000W/011110/000011/00000W', difficulty: 9, floor: true, note: 'Coração: os mesmos canais, mas a água secou. Pelas comportas, deduzir por onde ela correria de um poço ao outro — sem se perder nos becos.' },
-    { path: '00000/01111/1100W/101W0/11100', difficulty: 9, note: 'Coração: duas lamparinas, uma escultura — cada pedra faz duas sombras. O caminho é só onde as duas caem juntas, a sombra mais escura.' },
+    { path: '00000/01111/1100W/101W0/11100', difficulty: 9, floor: true, note: 'Coração: um canteiro de areia onde metade do caminho é mica (só brilha do lado oposto ao sol) e a outra metade é miragem (só de longe, rente ao chão). Ver as duas, de lugares bem diferentes, e juntar.' },
   ],
 };
 writeArea('mosaic', 'O Templo das Areias — o sol mostra o caminho. Cada painel é um caminho de luz entre os seus dois\npoços. Os cinco primeiros mostram o desenho às claras (o sol pelos furos de uma cobertura ou de uma\npérgola); do sexto em diante, cada um esconde o desenho num lugar diferente — achar onde é o\nquebra-cabeça. (gerado por tools/build-desert.ts)', G, 'DESERT_SEEN');

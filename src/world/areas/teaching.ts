@@ -13,7 +13,7 @@ import type { PuzzleDef } from '../../puzzle/types';
 import type { AreaId } from '../../data/areas';
 import { rng } from '../noise';
 import { audio } from '../../audio';
-import { hoodStation, pergolaStation, cableStation, mirageStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, shadowStation, glintStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
+import { hoodStation, pergolaStation, cableStation, mirageStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, glintStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
 import { DESERT_SEEN } from '../../data/puzzles/mosaic';
 import { leavesStation, mushroomStation, birdsStation, stonesStation, antsStation, shedStation, leanStation, squirrelStation, firefliesStation, frogsStation, flockStation, flock, barkStation, dripsStation, dripsAndFliesStation, fogStation } from './grove';
 
@@ -515,7 +515,7 @@ export function buildMosaic(world: World, pm: PanelManager): AreaCtx {
     mazeStation(a, hd[1], 'heart', L(-5, -24.6), nR, L(-5, -33.5), nR, sand, sandS, 3),
     ruinsAlignStation(a, hd[2], 'heart', L(30.5, -18.2), nF, new THREE.Vector3(L(30.5, -8.35).x, roofY + 1.62, L(30.5, -8.35).z), nR, M.stoneDark(), M.iron(), cy, { tilt: -0.42, D0: 14, cs: 1.25, kMin: 0.62, kMax: 1.3 }),
     channelsStation(a, hd[3], 'heart', L(21.2, 16), nF, L(26.2, 16), F, sand, lvl(L(26.2, 16), 3.6), false),
-    shadowStation(a, hd[4], 'heart', L(4.6, -11.4), R, L(1, -14.6), R, sand, cy, true),
+    glintStation(a, hd[4], 'heart', L(4.6, -11.4), R, L(1, -14.2), R, sand, sandS, cy, true),
   ];
   a.addTotem(S.x, S.z, roofY + 4.8);
   a.exclude(C.x, C.z, 26);

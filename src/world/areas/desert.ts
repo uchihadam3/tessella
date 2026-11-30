@@ -18,7 +18,7 @@
  * From the sixth panel on there is no drawing of the panel anywhere: the answer comes out of
  * something in the world, and each panel has its own trick — the route of its own cable, a mirage
  * seen only from afar, cloth strips of which only some move, an animal's tracks, stones on a wall
- * completed by their reflection, a scribbled wall read through red glass, a lamp's shadow, water in
+ * seen only in the water, a scribbled wall read through red glass, the glint of mica, water in
  * channels, pierced walls or scattered blocks that line up from one spot, a maze; in the heart, two
  * of those at once.
  *
@@ -1050,8 +1050,10 @@ void main() {
  * A bed of pale sand with two well-mouths. On the path's cells the sand is full of tiny flakes of
  * mica (and a few elsewhere, astray): each flake throws the sun into your eye only when you stand
  * opposite the sun, looking at it at the sun's own height. From anywhere else: plain sand.
+ * `withMirage`: only the first half of the path has mica; the rest shows only as a mirage, from
+ * afar — the two halves are seen from very different places.
  */
-export function glintStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, plate: THREE.Material, y: number): Panel {
+export function glintStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, plate: THREE.Material, y: number, withMirage = false): Panel {
   const v = unit(far);
   const cs = 1.15, n = Math.max(def.w, def.h);
   const rot = Math.atan2(-v.x, -v.z);
@@ -1067,11 +1069,15 @@ export function glintStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, f
     nor.push(Math.sin(t) * Math.cos(ph), Math.cos(t), Math.sin(t) * Math.sin(ph));
     seed.push(rnd());
   };
+  // (withMirage: the first half of the path glints, the second half only shows as a mirage from afar)
+  const order = pathOrder(def).filter((i) => !wells.includes(i));
+  const mirageCells = new Set(withMirage ? order.slice(Math.ceil(order.length / 2)) : []);
   for (let i = 0; i < def.w * def.h; i++) {
     const q = at(Math.floor(i / def.w), i % def.w);
-    const k = on(i) && !wells.includes(i) ? 420 : rnd() < 0.3 ? 14 : 0;
+    const k = on(i) && !wells.includes(i) && !mirageCells.has(i) ? 420 : rnd() < 0.3 ? 14 : 0;
     for (let j = 0; j < k; j++) flake(q);
   }
+  if (withMirage) mirage(a, [...mirageCells].map((i) => at(Math.floor(i / def.w), i % def.w)), y + 0.062, cs, rot, 11, 0.13);
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('aN', new THREE.Float32BufferAttribute(nor, 3));
@@ -1084,139 +1090,6 @@ export function glintStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, f
   a.exclude(A.x, A.z, (n * cs) / 2 + 1.5);
   const panel = lonePanel(a, def, group, P, face, y);
   panel.view.root.userData.clue = { x: A.x, z: A.z, tx: A.x, tz: A.z, sun: true };
-  return panel;
-}
-
-// ───────────────────────── shadows from a lamp ─────────────────────────
-
-/**
- * An alcove, open in front. Near its mouth an oil lamp burns on a pedestal, and between it and the
- * back wall stands a lumpy thing of stones on iron rods. On the back wall, its shadow: the path.
- * With two lamps (`two`), every stone throws two shadows; only where both fall is it really dark —
- * the path is the darkest of the shade.
- */
-export function shadowStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, C: V2, open: V2, stone: THREE.Material, y: number, two = false): Panel {
-  const dz = unit(open), dx = { x: dz.z, z: -dz.x };
-  const rot = Math.atan2(dz.x, dz.z);
-  const S = 4.2, D = 4.4, t = 0.4, WH = 3.6;
-  const at = (lx: number, lz: number) => ({ x: C.x + dx.x * lx + dz.x * lz, z: C.z + dx.z * lx + dz.z * lz });
-  const box = (lx: number, lz: number, w: number, d: number, y0: number, h: number) => {
-    const q = at(lx, lz);
-    a.build.batch.add(G.box(w, h, d, 0.02), stone, mtx(q.x, y0 + h / 2, q.z, rot));
-    a.world.collision.addBlocker({ x: q.x, z: q.z, hw: w / 2, hd: d / 2, rot, y0, y1: y0 + h });
-  };
-  box(0, -D / 2 - t / 2, S + 2 * t, t, y, WH);
-  box(-(S / 2 + t / 2), 0, t, D, y, WH);
-  box(S / 2 + t / 2, 0, t, D, y, WH);
-  box(0, 0, S + 2 * t + 0.4, D + t + 0.4, y + WH, 0.35);
-  // the lamps
-  const cs = 0.5;
-  const wallC = new THREE.Vector3(at(0, -D / 2 + 0.01).x, y + 1.9, at(0, -D / 2 + 0.01).z);
-  const lamps: THREE.Vector3[] = [];
-  for (const lx of two ? [-1.3, 1.3] : [0]) {
-    const q = at(lx, D / 2 - 0.7);
-    a.build.batch.add(G.cyl(0.18, 0.24, 1.25, 10), stone, mtx(q.x, y + 0.625, q.z));
-    a.world.collision.addBlocker({ x: q.x, z: q.z, r: 0.28, y0: y, y1: y + 1.3 });
-    const flame = new THREE.Mesh(G.cone(0.06, 0.2, 8), new THREE.MeshBasicMaterial({ color: '#ffcc66', toneMapped: false }));
-    flame.position.set(q.x, y + 1.42, q.z);
-    a.dynamic.add(flame);
-    a.build.batch.add(G.cyl(0.1, 0.07, 0.1, 10), M.bronze(), mtx(q.x, y + 1.3, q.z));
-    lamps.push(new THREE.Vector3(q.x, y + 1.42, q.z));
-  }
-  const fl = a.dynamic.children.slice(-lamps.length);
-  a.onUpdate((_, tm) => fl.forEach((f, k) => f.scale.set(1, 0.85 + Math.sin(tm * 13 + k * 2) * 0.1 + Math.sin(tm * 23 + k) * 0.05, 1)));
-  // which cells each lamp's shadow darkens
-  const { on } = cellsOf(def);
-  const rnd = rand(def.id.length * 31 + (two ? 7 : 1));
-  const cellAt = wallFrame(def.w, def.h, wallC, dz, cs);
-  const blocked = lamps.map(() => new Set<number>());
-  const ironM = M.iron();
-  const pieceAt = (L: THREE.Vector3, Q: THREE.Vector3, ring = false) => {
-    const k = 0.3 + rnd() * 0.32;
-    const p = L.clone().lerp(Q, k);
-    // (a stone at a fraction k of the way from the lamp to the wall throws a shadow 1/k its size)
-    const scale = cs * k * 0.92;
-    if (ring) {
-      const r = new THREE.Mesh(new THREE.TorusGeometry(scale * 0.32, scale * 0.12, 8, 18), ironM);
-      r.position.copy(p);
-      r.lookAt(L);
-      r.castShadow = false;
-      a.dynamic.add(r);
-    } else {
-      const m = new THREE.Mesh(G.box(scale, scale, scale * 0.8, 0.02), stone);
-      m.position.copy(p);
-      m.lookAt(L);
-      a.dynamic.add(m);
-    }
-    // a rod down to the stand
-    const len = Math.max(0.05, p.y - y);
-    a.build.batch.add(G.cyl(0.012, 0.012, len, 4), ironM, mtx(p.x, y + len / 2, p.z));
-    a.world.collision.addBlocker({ x: p.x, z: p.z, r: 0.12, y0: y, y1: p.y });
-  };
-  for (let i = 0; i < def.w * def.h; i++) {
-    const Q = cellAt(Math.floor(i / def.w), i % def.w);
-    if (on(i)) lamps.forEach((L, li) => { pieceAt(L, Q, isWell(def, i)); blocked[li].add(i); });
-    else if (two && rnd() < 0.45) {
-      // a stone in one lamp's light only: a lighter shade, a decoy
-      const li = rnd() < 0.5 ? 0 : 1;
-      pieceAt(lamps[li], Q);
-      blocked[li].add(i);
-    }
-  }
-  // the back wall, lit by the lamp(s), with the shadows on it
-  const px = 64, w = def.w, h = def.h, pad = 2;
-  const cv = document.createElement('canvas');
-  cv.width = (w + pad * 2) * px;
-  cv.height = (h + pad * 2) * px;
-  const g = cv.getContext('2d')!;
-  g.fillStyle = '#000';
-  g.fillRect(0, 0, cv.width, cv.height);
-  g.globalCompositeOperation = 'lighter';
-  lamps.forEach((_, li) => {
-    const off = two ? (li === 0 ? 1 : -1) * 0.9 * px : 0; // (the light pool sits across from its lamp)
-    const grd = g.createRadialGradient(cv.width / 2 + off, cv.height / 2, px * 0.3, cv.width / 2 + off, cv.height / 2, cv.width * 0.55);
-    grd.addColorStop(0, two ? 'rgba(255,200,120,0.55)' : 'rgba(255,205,130,0.95)');
-    grd.addColorStop(1, 'rgba(255,190,110,0)');
-    g.fillStyle = grd;
-    g.fillRect(0, 0, cv.width, cv.height);
-  });
-  g.globalCompositeOperation = 'source-over';
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const light = new THREE.Mesh(new THREE.PlaneGeometry((w + pad * 2) * cs, (h + pad * 2) * cs), new THREE.MeshBasicMaterial({ map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
-  light.position.copy(wallC);
-  light.rotation.y = rot;
-  a.dynamic.add(light);
-  // (the shadow squares darken what the lamp lights: drawn as a second, darkening layer)
-  const shade = document.createElement('canvas');
-  shade.width = cv.width;
-  shade.height = cv.height;
-  const sg = shade.getContext('2d')!;
-  for (let i = 0; i < w * h; i++) {
-    const nb = blocked.filter((s) => s.has(i)).length;
-    if (!nb) continue;
-    const r = Math.floor(i / w), c = i % w;
-    const al = two ? (nb === 2 ? 0.82 : 0.2) : 0.7;
-    if (isWell(def, i) && nb === lamps.length) {
-      // (the iron ring's shadow)
-      sg.strokeStyle = `rgba(20,12,6,${al})`;
-      sg.lineWidth = px * 0.13;
-      sg.beginPath();
-      sg.arc((c + pad + 0.5) * px, (r + pad + 0.5) * px, px * 0.3, 0, Math.PI * 2);
-      sg.stroke();
-    } else {
-      sg.fillStyle = `rgba(20,12,6,${al})`;
-      sg.fillRect((c + pad) * px + 2, (r + pad) * px + 2, px - 4, px - 4);
-    }
-  }
-  const st = new THREE.CanvasTexture(shade);
-  const dark = new THREE.Mesh(new THREE.PlaneGeometry((w + pad * 2) * cs, (h + pad * 2) * cs), new THREE.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false }));
-  dark.position.set(wallC.x + dz.x * 0.005, wallC.y, wallC.z + dz.z * 0.005);
-  dark.rotation.y = rot;
-  a.dynamic.add(dark);
-  const panel = lonePanel(a, def, group, P, face, y);
-  const beside = at(S / 2 - 0.45, 0.2);
-  panel.view.root.userData.clue = { x: beside.x, z: beside.z, tx: wallC.x, tz: wallC.z, up: wallC.y };
   return panel;
 }
 

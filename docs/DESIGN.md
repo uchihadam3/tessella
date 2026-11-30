@@ -256,7 +256,7 @@ faz sentido quando se percebe o truque — e o truque de cada um é diferente. N
 | 18 | coração | labirinto + miragem: vários caminhos atravessam; olhando ao longo dos corredores, a miragem só brilha no certo |
 | 19 | coração | peças + altura: blocos nas dunas que só se encaixam vistos do alto do santuário |
 | 20 | coração | água + dedução: os canais secaram; pelas comportas, por onde ela correria |
-| 21 | coração | sombra + duas lamparinas: cada pedra faz duas sombras; o caminho é só onde as duas caem juntas |
+| 21 | coração | mica + miragem: metade do caminho brilha do lado oposto ao sol, a outra metade só aparece de longe, rente ao chão |
 
 Nos desenhos de chão os dois poços nunca ficam em posições simétricas: dá para ler de qualquer lado sem
 ambiguidade (`tools/build-desert.ts` confere).

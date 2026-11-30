@@ -22,6 +22,8 @@ import { TERRACES_SEEN } from '../../data/puzzles/measure';
 import { bedStation, twinStation, mirante } from './garden';
 import { lampStation, beamStation, tideStation, foamStation, flashWall, lensTower, trailStation, trailRotor } from './cliffs';
 import { BEACON_SEEN } from '../../data/puzzles/beacon';
+import { cardRack, scatterCards, loom, clothStation, clothLine, gearStation, gearWall } from './vale';
+import { WEAVE_SEEN, WEAVE_SEEN_LAYOUT } from '../../data/puzzles/weave';
 import { GARDEN_SEEN_LAYOUT } from '../../data/puzzles/contour';
 import { leavesStation, mushroomStation, birdsStation, stonesStation, antsStation, shedStation, leanStation, squirrelStation, firefliesStation, frogsStation, flockStation, flock, barkStation, dripsStation, dripsAndFliesStation, fogStation } from './grove';
 
@@ -819,9 +821,7 @@ export function buildWeave(world: World, pm: PanelManager): AreaCtx {
   a.frame = mat('weaveFrame', { color: '#9b7650', roughness: 0.8, detail: 0.2, scale: 1.0, pattern: 'grain' });
   const ax = axes('weave');
   const gp = ax.at(-40, 0);
-  const gate = gateway(a, gp.x, gp.z, ax.ang, 4.2, 6.0, mat('weaveStone', { color: '#c8bfa8', roughness: 0.9, detail: 0.25, scale: 1.2, pattern: 'blocks' }), wood);
-  const ip = ax.at(-48, 0);
-  const intro = introRows(a, ax, ip);
+  const gate = gateway(a, gp.x, gp.z, ax.ang, 4.2, 6.0, mat('weaveStone', { color: '#c8bfa8', roughness: 0.9, detail: 0.25, scale: 1.2, pattern: 'blocks' }), wood, false);
   // windmills
   windmill(a, ax.at(-12, -26).x, ax.at(-12, -26).z, ax.ang + Math.PI, 1);
   windmill(a, ax.at(10, 30).x, ax.at(10, 30).z, ax.ang + Math.PI, 0.9);
@@ -875,32 +875,67 @@ export function buildWeave(world: World, pm: PanelManager): AreaCtx {
     }
   }
   a.exclude(bh.x, bh.z, 9);
-  // fabrics drying on lines (colourful)
-  const colors = ['#b993ff', '#e7c35a', '#e05a5a', '#5aa9e0', '#7fd18b'];
-  for (let i = 0; i < 5; i++) {
-    const p = ax.at(-28 + i * 3, -10);
-    const y = a.y(p.x, p.z);
-    const cl = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.2, 1, 4), M.cloth(colors[i]));
-    cl.position.set(p.x, y + 1.6, p.z);
-    cl.rotation.y = -ax.ang;
-    cl.castShadow = true;
-    a.dynamic.add(cl);
-    a.onUpdate((dt, t) => (cl.rotation.x = Math.sin(t * 1.4 + i) * 0.12));
-    b.batch.add(G.box(0.1, 2.9, 0.1), wood, mtx(p.x - Math.sin(ax.ang) * 0.9, y + 1.45, p.z + Math.cos(ax.ang) * 0.9));
-  }
-  const pr = ax.at(-12, 9);
-  const practice = row(a, a.group('practice'), 'practice', pr.x, pr.z, ax.ang, 3.8, pr.x - ax.r.x * 6, pr.z - ax.r.z * 6);
-  const tr = ax.at(8, -18);
-  const trial = arc(a, a.group('trial'), 'trial', tr.x, tr.z, 7.2, ax.ang + Math.PI * 0.3, ax.ang + Math.PI * 0.9, true);
-  const hp = ax.at(24, -4);
+  const L = (fw: number, side: number) => ax.at(fw, side);
+  const F = { x: ax.f.x, z: ax.f.z }, nF = { x: -ax.f.x, z: -ax.f.z }, R = { x: ax.r.x, z: ax.r.z }, nR = { x: -ax.r.x, z: -ax.r.z };
+  void R; void nR;
+  const lay = (id: string) => WEAVE_SEEN_LAYOUT[id] ?? '';
+  const seen = (id: string) => WEAVE_SEEN[id];
+  // ── the weaving house's yard: shown openly ──
+  const wk = a.group('workshop');
+  const workshop = [
+    (() => { cardRack(a, wk[0], L(-33, -8), nF); return lonePanel(a, wk[0], 'workshop', L(-36, -3.5), nF); })(),
+    clothStation(a, wk[1], 'workshop', L(-35, 5), nF, L(-30, 9), nF, { front: lay(wk[1].id) }),
+    gearStation(a, wk[2], 'workshop', L(-29.5, -1), nF, L(-25, -8), nF, { lay: lay(wk[2].id), motion: true }),
+  ];
+  // ── about the vale ──
+  const vl = a.group('vale');
+  const vale = [
+    gearStation(a, vl[0], 'vale', L(-19.5, -14), nF, L(-16, -19), nF, { lay: lay(vl[0].id) }),
+    (() => { loom(a, vl[1], L(-19, 7), nF, [0, 1, 2, 3, 4]); return lonePanel(a, vl[1], 'vale', L(-22.5, 3.5), nF); })(),
+    clothStation(a, vl[2], 'vale', L(-9.5, -9), nF, L(-5, -5), nF, { front: lay(vl[2].id) }),
+    gearStation(a, vl[3], 'vale', L(0.5, -10), nF, L(4, -15), nF, { lay: lay(vl[3].id), motion: true }),
+    (() => { scatterCards(a, vl[4], [L(-2, 4), L(7, 9), L(-8, 23), L(13, 2), L(3, 25)], lay(vl[4].id)); return lonePanel(a, vl[4], 'vale', L(-1, 14), nF); })(),
+    (() => { scatterCards(a, vl[5], [L(15, -27), null, L(19, -20), L(22, -32), L(7, -32)], lay(vl[5].id)); return lonePanel(a, vl[5], 'vale', L(11, -23), nF); })(),
+  ];
+  // ── about the great mill ──
+  const ml = a.group('mill');
+  const mill = [
+    gearStation(a, ml[0], 'mill', L(20.5, -12.5), nF, L(24, -17), nF, { lay: lay(ml[0].id) }),
+    (() => { scatterCards(a, ml[1], [L(27, 5), L(37, 9), L(41, -15), L(30, -21), L(39, 3), L(25, -1)], lay(ml[1].id)); return lonePanel(a, ml[1], 'mill', L(22, 7), nF); })(),
+    clothStation(a, ml[2], 'mill', L(9.5, 19), nF, L(14, 23), nF, { front: lay(ml[2].id), seen: seen(ml[2].id) }),
+    (() => {
+      loom(a, ml[3], L(17, 8), nF, [0, 2, 4], 3.1);
+      loom(a, ml[3], L(17, 14), nF, [1, 3, 5], 2.3);
+      return lonePanel(a, ml[3], 'mill', L(12.5, 11), nF);
+    })(),
+    gearStation(a, ml[4], 'mill', L(38.5, -14), nF, L(42, -19), nF, { lay: lay(ml[4].id) }),
+  ];
+  // ── the heart: a round deck, two ways at once ──
+  const hp = ax.at(-2, 38);
   const hy = a.y(hp.x, hp.z) + 0.4;
-  b.batch.add(G.cyl(8.5, 9, 1.2, 40), mat('weaveDeck', { color: '#a67c52', roughness: 0.85, detail: 0.2, scale: 1, pattern: 'grain' }), mtx(hp.x, hy - 0.6, hp.z));
-  b.col.addFloor({ x: hp.x, z: hp.z, r: 8.5, top: hy, bottom: hy - 2, surface: 'wood' });
-  a.exclude(hp.x, hp.z, 11);
-  const heart = arc(a, a.group('heart'), 'heart', hp.x, hp.z, 5, ax.ang + Math.PI * 0.55, ax.ang + Math.PI * 1.45, true, undefined, () => hy, 6);
-  a.addTotem(hp.x + ax.f.x * 1.5, hp.z + ax.f.z * 1.5, hy);
-  const mastery = masteryArc(a, ax, -26, -24);
-  finishChain(a, [intro, practice, trial, mastery, heart], gate);
+  b.batch.add(G.cyl(6.5, 7, 1.2, 40), mat('weaveDeck', { color: '#a67c52', roughness: 0.85, detail: 0.2, scale: 1, pattern: 'grain' }), mtx(hp.x, hy - 0.6, hp.z));
+  b.col.addFloor({ x: hp.x, z: hp.z, r: 6.5, top: hy, bottom: hy - 2, surface: 'wood' });
+  a.exclude(hp.x, hp.z, 9);
+  a.addTotem(hp.x, hp.z, hy);
+  const on = (fw: number, side: number) => L(-2 + fw, 38 + side);
+  const ht = a.group('heart');
+  const heart = [
+    (() => { scatterCards(a, ht[0], [L(-30, -20), L(-24, 27), L(0, -31), null, L(31, 30), null, L(45, 5)], lay(ht[0].id)); return lonePanel(a, ht[0], 'heart', on(-4.6, 0), nF); })(),
+    gearStation(a, ht[1], 'heart', on(-3, -3.6), R, L(-16, 41), nF, { lay: lay(ht[1].id) }),
+    clothStation(a, ht[2], 'heart', on(3, -3.6), R, L(8, 47), F, { front: lay(ht[2].id), seen: seen(ht[2].id) }),
+    (() => {
+      loom(a, ht[3], L(-18, 30), nF, [0, 2, 4, 6], 2.6);
+      gearWall(a, ht[3], L(-10, 50), nF, { lay: lay(ht[3].id) });
+      return lonePanel(a, ht[3], 'heart', on(-3, 3.6), nR);
+    })(),
+    (() => {
+      clothLine(a, ht[4], L(11, 39), nF, { front: Array.from({ length: ht[4].h }, () => '0'.repeat(ht[4].w)).join('/'), seen: seen(ht[4].id) });
+      gearWall(a, ht[4], L(2, 52), nF, { lay: lay(ht[4].id) });
+      return lonePanel(a, ht[4], 'heart', on(3, 3.6), nR);
+    })(),
+  ];
+  finishChain(a, [workshop, vale, mill, heart]);
+  void gate;
   addParticles(a, ax.A.x, ax.A.z, 50, 14, ['#c9b6ff', '#ffffff'], 'pollen');
   return a;
 }

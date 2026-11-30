@@ -339,90 +339,46 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## O Vale dos Moinhos — Trama (58)
+## O Vale dos Moinhos — Trama (19)
 
-### intro
-
-| id | tamanho | linguagens | soluções | dif. | percepção |
-|---|---|---|---|---|---|
-| weave.intro.1 | 1×1 | Trama | 1 | 1 | Um fio de um: acender. |
-| weave.intro.2 | 2×1 | Trama | 1 | 1 | Um fio de dois: os dois acesos. |
-| weave.intro.3 | 2×1 | Trama | 1 | 1 | Um fio só, na coluna que pede um. |
-| weave.intro.4 | 3×1 | Trama | 1 | 1 | Um fio de três: três ladrilhos acesos seguidos. |
-| weave.intro.5 | 3×1 | Trama | 1 | 1 | Um fio de dois — e uma coluna vazia. |
-| weave.intro.6 | 3×1 | Trama | 1 | 1 | As colunas também têm fios: o anel vazio é coluna sem luz. |
-| weave.intro.7 | 3×1 | Trama | 1 | 1 | Dois fios de um: o meio separa. |
-| weave.intro.8 | 4×1 | Trama | 1 | 1 | Dois fios de um: entre eles, escuro. |
-| weave.intro.9 | 3×1 | Trama | 1 | 1 | O buraco corta o fio. |
-| weave.intro.10 | 2×2 | Trama | 1 | 1 | Zero: uma linha sem fio nenhum. |
-| weave.intro.11 | 2×2 | Trama | 1 | 1 | Uma coluna cheia, a outra vazia. |
-| weave.intro.12 | 2×2 | Trama | 1 | 1 | Linhas e colunas se cruzam. |
-| weave.intro.13 | 3×2 | Trama | 1 | 1 | Uma barra e um pé no meio. |
-| weave.intro.14 | 3×3 | Trama | 1 | 1 | Uma cruz tecida. |
-| weave.intro.15 | 3×2 | Trama | 1 | 1 | Uma linha sem número: ela se lê pelas colunas. |
-| weave.intro.16 | 3×3 | Trama | 1 | 1 | Em cada coluna, dois fios separados pelo meio escuro. |
-| weave.intro.17 | 3×3 | Trama | 1 | 1 | Buracos no tear: um H. |
-| weave.intro.18 | 4×4 | Trama | 1 | 2 | Dois fios separados: entre eles sempre há pelo menos um ladrilho escuro. |
-| weave.intro.19 | 5×5 | Trama | 1 | 1 | O desenho é o moinho do vale: as pás em X sobre a torre. |
-| weave.intro.20 | 5×5 | Trama | 1 | 1 | Portão: uma chave. |
-
-### practice
+### workshop
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| weave.practice.1 | 6×6 | Trama | 1 | 2 | seq A1/4 — a sequência mais longa de uma linha cobre o meio dela. Uma folha com sua nervura. |
-| weave.practice.2 | 7×6 | Trama | 1 | 2 | seq A2/4 — a sequência mais longa de uma linha cobre o meio dela. Um cogumelo à sombra do moinho. |
-| weave.practice.3 | 7×7 | Trama | 1 | 2 | seq A3/4 — a sequência mais longa de uma linha cobre o meio dela. Um barco à vela no lago. |
-| weave.practice.4 | 7×7 | Trama | 1 | 3 | seq A4/4 — a sequência mais longa de uma linha cobre o meio dela. A âncora do barqueiro. |
-| weave.practice.5 | 8×6 | Trama | 1 | 2 | seq B1/4 — sequências separadas: sempre um escuro entre elas. Um peixe no riacho. |
-| weave.practice.6 | 7×7 | Trama | 1 | 2 | seq B2/4 — sequências separadas: sempre um escuro entre elas. Uma borboleta sobre a lavanda. |
-| weave.practice.7 | 8×8 | Trama | 1 | 2 | seq B3/4 — sequências separadas: sempre um escuro entre elas. Um pássaro em voo. |
-| weave.practice.8 | 8×8 | Trama | 1 | 2 | seq B4/4 — sequências separadas: sempre um escuro entre elas. A casa do moleiro. |
-| weave.practice.9 | 6×6 | Trama | 1 | 2 | seq C1/4 — tapeçarias simétricas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. . |
-| weave.practice.10 | 6×6 | Trama | 1 | 2 | seq C2/4 — tapeçarias simétricas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. . |
-| weave.practice.11 | 6×6 | Trama | 1 | 2 | seq C3/4 — tapeçarias simétricas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. . |
-| weave.practice.12 | 6×6 | Trama | 1 | 2 | seq C4/4 — tapeçarias simétricas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. . |
+| weave.workshop.1 | 4×4 | well + Placa | 1 | 3 | Os cartões perfurados do tear, pendurados em ordem: cada cartão é uma fileira, cada furo uma casa do caminho (o canto cortado fica em cima, à esquerda). |
+| weave.workshop.2 | 4×4 | well + Placa | 1 | 4 | Um pano no varal: na frente, um bordado de enfeite; o caminho é o fio que aparece no avesso — espelhado, visto de trás. |
+| weave.workshop.3 | 4×4 | well + Placa | 1 | 4 | As engrenagens do moinho: quando o vento sopra, giram as que estão engatadas do eixo das velas até a mó. |
 
-### trial
+### vale
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| weave.trial.1 | 7×7 | Trama | 1 | 3 | seq D1/4 — fios partidos: a sequência não atravessa o buraco. Fios partidos: o sino do vale; uma linha ficou sem fio: ela se lê pelas que a cruzam; Ahá: um "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.trial.2 | 7×7 | Trama | 1 | 3 | seq D2/4 — fios partidos: a sequência não atravessa o buraco. Fios partidos: uma flor de lavanda; Ahá: um "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.trial.3 | 8×6 | Trama | 1 | 3 | seq D3/4 — fios partidos: a sequência não atravessa o buraco. Fios partidos: a tartaruga do lago; duas linhas ficaram sem fio: elas se leem pelas que as cruzam; Ahá: um "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.trial.4 | 6×8 | Trama | 1 | 4 | seq D4/4 — fios partidos: a sequência não atravessa o buraco. Fios partidos: o farol visto do vale; três linhas ficaram sem fio: elas se leem pelas que as cruzam; Ahá: dois "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.trial.5 | 9×9 | Trama | 1 | 3 | seq E1/4 — fios partidos em desenhos maiores. Fios partidos: o caracol da horta, com a casa nas costas; Ahá: um "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.trial.6 | 8×8 | Trama | 1 | 3 | seq E2/4 — fios partidos em desenhos maiores. Fios partidos: a árvore do moinho; Ahá: um "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.trial.7 | 8×8 | Trama | 1 | 3 | seq E3/4 — fios partidos em desenhos maiores. Fios partidos: as torres da Cidadela ao longe; duas linhas ficaram sem fio: elas se leem pelas que as cruzam; Ahá: um "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.trial.8 | 8×8 | Trama | 1 | 3 | seq E4/4 — fios partidos em desenhos maiores. Fios partidos: a coruja do celeiro; uma linha ficou sem fio: ela se lê pelas que a cruzam; Ahá: um "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.trial.9 | 8×8 | Trama | 1 | 3 | seq F1/4 — "e se?": a sequência ali não fecharia. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
-| weave.trial.10 | 8×8 | Trama | 1 | 3 | seq F2/4 — "e se?": a sequência ali não fecharia. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
-| weave.trial.11 | 8×8 | Trama | 1 | 3 | seq F3/4 — "e se?": a sequência ali não fecharia. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
-| weave.trial.12 | 8×8 | Trama | 1 | 6 | seq F4/4 — "e se?": a sequência ali não fecharia. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
+| weave.vale.1 | 5×5 | well + Placa | 1 | 5 | Engrenagens paradas: só engatam as do mesmo plano, lado a lado; as duplas passam de um plano ao outro. |
+| weave.vale.2 | 5×5 | well + Placa | 1 | 6 | O tear vai passando os cartões um a um quando o vento gira as velas: só se vê o cartão da vez (os entalhes na borda contam a fileira). |
+| weave.vale.3 | 5×5 | well + Placa | 1 | 6 | O bordado da frente deste pano é um caminho também — errado. O certo está no avesso. |
+| weave.vale.4 | 5×5 | well + Placa | 1 | 7 | Engrenagens girando ao vento — mas giram também algumas soltas engatadas no trem: qual é o caminho? |
+| weave.vale.5 | 5×5 | well + Placa | 1 | 7 | O vento espalhou os cartões pelo vale; alguns caíram de cabeça para baixo (o canto cortado mostra). |
+| weave.vale.6 | 5×5 | well + Placa | 1 | 7 | Falta um cartão: os outros estão no vale; deduzir a fileira que falta. |
 
-### mastery
+### mill
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| weave.mastery.1 | 9×9 | Trama | 1 | 5 | seq G1/4 — tapeçarias partidas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
-| weave.mastery.2 | 9×9 | Trama | 1 | 5 | seq G2/4 — tapeçarias partidas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
-| weave.mastery.3 | 9×9 | Trama | 1 | 5 | seq G3/4 — tapeçarias partidas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
-| weave.mastery.4 | 9×9 | Trama | 1 | 6 | seq G4/4 — tapeçarias partidas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
-| weave.mastery.5 | 10×10 | Trama | 1 | 5 | seq H1/4 — o grande tear: deduções cruzadas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
-| weave.mastery.6 | 10×10 | Trama | 1 | 5 | seq H2/4 — o grande tear: deduções cruzadas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
-| weave.mastery.7 | 10×10 | Trama | 1 | 5 | seq H3/4 — o grande tear: deduções cruzadas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
-| weave.mastery.8 | 10×10 | Trama | 1 | 6 | seq H4/4 — o grande tear: deduções cruzadas. As colunas se espelham: se a resposta é única, o desenho também é simétrico — o que vale de um lado vale do outro. Ahá: imagine a sequência ali — o fio não fecharia. |
+| weave.mill.1 | 6×6 | well + Placa | 1 | 8 | O trem de engrenagens do moinho grande, com muitas duplas. |
+| weave.mill.2 | 6×6 | well + Placa | 1 | 8 | Cartões espalhados pelo moinho, metade de cabeça para baixo. |
+| weave.mill.3 | 6×6 | well + Placa | 1 | 8 | Um pano dobrado no varal: a dobra cobre parte do avesso; e a frente mente. |
+| weave.mill.4 | 6×6 | well + Placa | 1 | 9 | Dois teares lado a lado, um com as fileiras pares, o outro com as ímpares, cada um no seu ritmo. |
+| weave.mill.5 | 6×6 | well + Placa | 1 | 9 | Engrenagens paradas, e algumas foram tiradas: deduzir. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| weave.heart.1 | 10×10 | Trama | 1 | 6 | Obra-prima 1/6. O grande pinheiro do vale; uma linha ficou sem fio: ela se lê pelas que a cruzam; Ahá: três "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.heart.2 | 10×10 | Trama | 1 | 6 | Obra-prima 2/6. O mapa da ilha — com o lago no meio; duas linhas ficaram sem fio: elas se leem pelas que as cruzam; Ahá: três "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.heart.3 | 9×9 | Trama | 1 | 6 | Obra-prima 3/6. O sol sobre o vale; três linhas ficaram sem fio: elas se leem pelas que as cruzam; Ahá: três "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.heart.4 | 10×10 | Trama | 1 | 6 | Obra-prima 4/6. O grande moinho; uma linha ficou sem fio: ela se lê pelas que a cruzam; Ahá: três "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.heart.5 | 10×10 | Trama | 1 | 6 | Obra-prima 5/6. O emblema dos nove ladrilhos; duas linhas ficaram sem fio: elas se leem pelas que as cruzam; Ahá: quatro "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
-| weave.heart.6 | 10×10 | Trama | 1 | 7 | Obra-prima 6/6. A raposa do bosque, orelhas em pé; uma linha ficou sem fio: ela se lê pelas que a cruzam; Ahá: seis "e se?" — imagine a sequência ali: o fio cruzado não fecharia. |
+| weave.heart.1 | 7×7 | well + Placa | 1 | 10 | Coração: cartões pelo vale inteiro, muitos de cabeça para baixo, e faltam dois. |
+| weave.heart.2 | 7×7 | well + Placa | 1 | 10 | Coração: o maior trem de engrenagens, com várias tiradas. |
+| weave.heart.3 | 7×7 | well + Placa | 1 | 10 | Coração: o maior pano, a frente mentindo e o avesso dobrado em vários lugares. |
+| weave.heart.4 | 7×7 | well + Placa | 1 | 10 | Coração: o tear mostra as fileiras pares; as ímpares se tiram das engrenagens. |
+| weave.heart.5 | 7×7 | well + Placa | 1 | 10 | Coração: o avesso do pano, coberto em muitos lugares, e as engrenagens debaixo dele. |
 
 ### secret
 

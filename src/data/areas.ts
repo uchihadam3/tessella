@@ -137,9 +137,14 @@ export const AREAS: AreaSpec[] = [
   },
   {
     id: 'weave', number: 7, name: { pt: 'O Vale dos Moinhos', en: 'The Windmill Vale' },
-    rule: { pt: 'Trama', en: 'Weave' }, glyph: 'weave',
+    rule: { pt: 'O vento e o tear', en: 'The wind and the loom' }, glyph: 'weave',
     lit: '#b993ff', accent: '#e7c35a', anchor: [-75, -207], totem: true,
-    groups: OPEN_GROUPS('threads are runs; gaps between runs', 'pictures of the vale', 'broken threads (holes)', 'mastery pictures'),
+    groups: [
+      { key: 'workshop', count: 3, role: 'shown openly: punched cards hung in order; a cloth whose path shows on the back, mirrored; gears turning in the wind' },
+      { key: 'vale', count: 6, role: 'gears standing still (planes and double gears); a loom feeding its cards one at a time; a cloth whose front lies; gears turning with loose ones too; cards blown about the vale (some face down); a missing card' },
+      { key: 'mill', count: 5, role: 'the great mill: a long gear train; cards everywhere, half face down; a folded cloth; two looms; gears taken out' },
+      { key: 'heart', count: 5, role: 'two at once: cards all over the vale, two missing; the biggest gear train; the biggest lying cloth; a loom and gears; a covered cloth and gears' },
+    ],
   },
   {
     id: 'twins', number: 8, name: { pt: 'O Lago Espelhado', en: 'The Mirror Lake' },

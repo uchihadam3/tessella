@@ -320,3 +320,36 @@ export function signalPaths(w: number, h: number, wells: [number, number], seq: 
   }
   return found.size;
 }
+
+/**
+ * Gears (the Windmill Vale): every cell holds a gear on the front plane (a), the back plane (b), both
+ * on one axle (x), none (.), or unseen (?); wells: A B X. Gears on the same plane next to each other
+ * mesh: the path is a train of meshing gears from well to well.
+ */
+const PLANES: Record<string, string> = { a: 'a', b: 'b', x: 'ab', A: 'a', B: 'b', X: 'ab', '?': 'ab', '.': '' };
+export const meshes = (p: string, q: string) => [...(PLANES[p] ?? '')].some((c) => (PLANES[q] ?? '').includes(c));
+/** how many paths (up to max) join the wells stepping only between cells that mesh */
+export function gearPaths(w: number, h: number, wells: [number, number], lay: string, max = 2, known?: string): number {
+  const [A, B] = wells;
+  const on = new Uint8Array(w * h);
+  const nb = (i: number) => { const r = Math.floor(i / w), c = i % w; const o: number[] = []; if (r > 0) o.push(i - w); if (r < h - 1) o.push(i + w); if (c > 0) o.push(i - 1); if (c < w - 1) o.push(i + 1); return o; };
+  let count = 0;
+  on[A] = 1;
+  const go = (i: number) => {
+    if (count >= max) return;
+    const mustEnd = i !== A && nb(i).includes(B);
+    for (const j of nb(i)) {
+      if (on[j] || !meshes(lay[i], lay[j])) continue;
+      if (known && known[j] === '0') continue;
+      if (mustEnd && j !== B) continue;
+      if (j === B) { if (nb(B).every((k) => k === i || !on[k]) && (!known || [...known].every((ch, k) => ch !== '1' || on[k] || k === B))) count++; continue; }
+      if ('ABX'.includes(lay[j])) continue;
+      if (nb(j).some((k) => k !== i && on[k])) continue;
+      on[j] = 1;
+      go(j);
+      on[j] = 0;
+    }
+  };
+  go(A);
+  return count;
+}

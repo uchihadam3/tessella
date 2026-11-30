@@ -4,7 +4,7 @@
  */
 import type { AreaId } from '../data/areas';
 
-export const SAVE_VERSION = 15;
+export const SAVE_VERSION = 16;
 export const SLOT_COUNT = 3;
 const KEY = (slot: number) => `tessella.save.${slot}`;
 const LAST = 'tessella.lastSlot';
@@ -220,6 +220,15 @@ function cliffsV15(d: SaveData): SaveData {
   return { ...d, panels };
 }
 
+/** version 16: the Windmill Vale became "the wind and the loom" (workshop 3, vale 6, mill 5, heart 5); a finished one stays finished. */
+function valeV16(d: SaveData): SaveData {
+  const finished = !!d.panels['weave.heart.6']?.done || !!d.panels['weave.heart.5']?.done;
+  const panels: SaveData['panels'] = {};
+  for (const [id, v] of Object.entries(d.panels)) if (!id.startsWith('weave.')) panels[id] = v;
+  if (finished) for (const [g, n] of Object.entries({ workshop: 3, vale: 6, mill: 5, heart: 5 })) for (let i = 1; i <= n; i++) panels[`weave.${g}.${i}`] = { done: 1 };
+  return { ...d, panels };
+}
+
 function migrate(d: SaveData): SaveData {
   if (d.version < 2) d = { ...migrateV2(d), version: 2 };
   if (d.version < 3) d = { ...remap(d, INTRO_V3), version: 3 };
@@ -235,6 +244,7 @@ function migrate(d: SaveData): SaveData {
   if (d.version < 13) d = { ...quarryV13(d), version: 13 };
   if (d.version < 14) d = { ...gardenV14(d), version: 14 };
   if (d.version < 15) d = { ...cliffsV15(d), version: 15 };
+  if (d.version < 16) d = { ...valeV16(d), version: 16 };
   return d;
 }
 

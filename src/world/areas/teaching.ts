@@ -472,11 +472,11 @@ export function buildContour(world: World, pm: PanelManager): AreaCtx {
   const onTop = (fw: number, side: number) => L(14 + fw, side);
   const mr = a.group('mirante');
   const mir = [
-    bedStation(a, mr[0], 'mirante', onTop(-1.5, -3.6), R, L(14, -13.5), F, { kind: 'knot', lay: one(mr[0].id), cs: 1.3, tall: true }),
-    twinStation(a, mr[1], 'mirante', onTop(1.5, 3.6), nR, L(14, 13.5), F, { lay: lay(mr[1].id), B: L(-27, 25), farB: F, xf: 'mirror', cs: 1.05, hidden: 'A' }),
-    bedStation(a, mr[2], 'mirante', onTop(3.6, -1.5), nF, L(27.5, -9), F, { kind: 'rake', lay: one(mr[2].id), cs: 1.25 }),
-    bedStation(a, mr[3], 'mirante', onTop(3.6, 1.5), nF, L(27.5, 9), F, { kind: 'knot', lay: one(mr[3].id), cs: 1.3, tall: true }),
-    twinStation(a, mr[4], 'mirante', onTop(-3.4, 2.2), nR, L(1, 28), F, { lay: lay(mr[4].id), B: L(-26, -26), farB: F, xf: 'rot180', cs: 1.0 }),
+    bedStation(a, mr[0], 'mirante', onTop(-1.5, -2.4), R, L(14, -13.5), F, { kind: 'knot', lay: one(mr[0].id), cs: 1.3, tall: true }),
+    twinStation(a, mr[1], 'mirante', onTop(1.5, 2.4), nR, L(14, 13.5), F, { lay: lay(mr[1].id), B: L(-27, 25), farB: F, xf: 'mirror', cs: 1.05, hidden: 'A' }),
+    bedStation(a, mr[2], 'mirante', onTop(2.4, -1.5), nF, L(27.5, -9), F, { kind: 'rake', lay: one(mr[2].id), cs: 1.25 }),
+    bedStation(a, mr[3], 'mirante', onTop(2.4, 1.5), nF, L(27.5, 9), F, { kind: 'knot', lay: one(mr[3].id), cs: 1.3, tall: true }),
+    twinStation(a, mr[4], 'mirante', onTop(-2.2, 2.4), nR, L(1, 28), F, { lay: lay(mr[4].id), B: L(-26, -26), farB: F, xf: 'rot180', cs: 1.0 }),
   ];
   void top;
   // ── heart: the gazebo, two ways at once ──

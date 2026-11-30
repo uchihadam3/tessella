@@ -199,90 +199,46 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## O Jardim de Sebes — Contorno (58)
+## O Jardim de Sebes — Ler o jardim (19)
 
-### intro
-
-| id | tamanho | linguagens | soluções | dif. | percepção |
-|---|---|---|---|---|---|
-| contour.intro.1 | 1×1 | Contorno | 1 | 1 | Quatro lados brilhando: acender o ladrilho sozinho. |
-| contour.intro.2 | 2×1 | Contorno | 1 | 1 | Para manter os quatro lados, o vizinho precisa ficar escuro. |
-| contour.intro.3 | 2×1 | Contorno | 1 | 1 | Três lados: acesos os dois — o lado entre eles não é borda. |
-| contour.intro.4 | 2×1 | Contorno | 1 | 1 | Três lados: os dois acesos, do outro lado também. |
-| contour.intro.5 | 2×1 | Contorno | 1 | 1 | Um lado só: o ladrilho apagado, com um vizinho aceso. |
-| contour.intro.6 | 3×1 | Contorno | 1 | 1 | Duas ilhas acesas, separadas por um escuro. |
-| contour.intro.7 | 3×1 | Contorno | 1 | 1 | As pontas com três lados: tudo aceso. |
-| contour.intro.8 | 3×1 | Contorno | 1 | 1 | No meio de três acesos, só sobram dois lados de borda. |
-| contour.intro.9 | 3×1 | Contorno | 2 | 2 | Conta-se a borda de luz, não a luz: o próprio ladrilho pode estar apagado. |
-| contour.intro.10 | 3×1 | Contorno | 1 | 1 | Aceso, com o rebite aceso de um lado e o escuro do outro. |
-| contour.intro.11 | 3×1 | Contorno | 1 | 1 | Entre o rebite escuro e o vizinho apagado: uma ilha de luz. |
-| contour.intro.12 | 3×1 | Contorno | 1 | 1 | O buraco conta como escuro: duas ilhas. |
-| contour.intro.13 | 2×2 | Contorno | 1 | 1 | Duas ilhas em cantos opostos. |
-| contour.intro.14 | 2×2 | Contorno | 1 | 1 | Os de cima acesos; os de baixo apagados. |
-| contour.intro.15 | 2×2 | Contorno | 1 | 1 | A coluna da esquerda pede luz no painel todo. |
-| contour.intro.16 | 2×2 | Contorno | 1 | 1 | Cada canto com dois lados para fora: todos acesos. |
-| contour.intro.17 | 3×3 | Contorno | 1 | 1 | Zero bordas: igual a todos os vizinhos — a luz do rebite se espalha em cruz. |
-| contour.intro.18 | 3×3 | Contorno | 1 | 1 | Fora do painel é escuro: um canto com 3 só pode estar aceso. |
-| contour.intro.19 | 4×4 | Contorno | 1 | 1 | Uma corrente: os zeros copiam os vizinhos e cada dedução acende a próxima. |
-| contour.intro.20 | 4×4 | Contorno | 1 | 1 | Portão: o 4 é uma ilha, o zero no canto é sombra, os 3 se apoiam na borda. |
-
-### practice
+### beds
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| contour.practice.1 | 5×5 | Contorno | 1 | 3 | seq A1/4 — o zero copia todos os vizinhos. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.2 | 5×5 | Contorno | 1 | 3 | seq A2/4 — o zero copia todos os vizinhos. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.3 | 5×5 | Contorno | 1 | 3 | seq A3/4 — o zero copia todos os vizinhos. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.4 | 5×5 | Contorno | 1 | 4 | seq A4/4 — o zero copia todos os vizinhos. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.5 | 5×5 | Contorno | 1 | 3 | seq B1/4 — o quatro é uma ilha. Uma ilha de quatro lados. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.6 | 5×5 | Contorno | 1 | 4 | seq B2/4 — o quatro é uma ilha. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.7 | 5×5 | Contorno | 1 | 3 | seq B3/4 — o quatro é uma ilha. Uma ilha de quatro lados. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.8 | 5×5 | Contorno | 1 | 4 | seq B4/4 — o quatro é uma ilha. Uma ilha de quatro lados. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.9 | 5×5 | Contorno | 1 | 3 | seq C1/4 — fora do painel é escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.10 | 5×5 | Contorno | 1 | 4 | seq C2/4 — fora do painel é escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.11 | 5×5 | Contorno | 1 | 3 | seq C3/4 — fora do painel é escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.practice.12 | 5×5 | Contorno | 1 | 4 | seq C4/4 — fora do painel é escuro. Uma ilha de quatro lados. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
+| contour.beds.1 | 4×4 | well + Placa | 1 | 3 | Num canteiro de cascalho, a sebe baixa vai de um chafariz ao outro: o desenho, às claras. |
+| contour.beds.2 | 4×4 | well + Placa | 1 | 4 | Agora todo canteiro tem o seu pedaço de sebe, reto ou dobrado: só uma sebe inteira liga um chafariz ao outro. |
+| contour.beds.3 | 4×4 | well + Placa | 1 | 4 | Dois canteiros de flores, um espelho do outro: o caminho é onde eles diferem. |
 
-### trial
+### parterre
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| contour.trial.1 | 6×6 | Contorno | 1 | 4 | seq D1/4 — "e se?" de um passo. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.2 | 6×6 | Contorno | 1 | 4 | seq D2/4 — "e se?" de um passo. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.3 | 6×6 | Contorno | 1 | 4 | seq D3/4 — "e se?" de um passo. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.4 | 6×6 | Contorno | 1 | 5 | seq D4/4 — "e se?" de um passo. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.5 | 6×6 | Contorno | 1 | 3 | seq E1/4 — pistas esparsas: cada borda conta. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.6 | 6×6 | Contorno | 1 | 3 | seq E2/4 — pistas esparsas: cada borda conta. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.7 | 6×6 | Contorno | 1 | 5 | seq E3/4 — pistas esparsas: cada borda conta. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.8 | 6×6 | Contorno | 1 | 4 | seq E4/4 — pistas esparsas: cada borda conta. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.9 | 6×6 | Contorno | 1 | 4 | seq F1/4 — rochas contam como escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.10 | 6×6 | Contorno | 1 | 4 | seq F2/4 — rochas contam como escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.11 | 6×6 | Contorno | 1 | 5 | seq F3/4 — rochas contam como escuro. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.trial.12 | 6×6 | Contorno | 1 | 6 | seq F4/4 — rochas contam como escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
+| contour.parterre.1 | 5×5 | well + Placa | 1 | 5 | Um canteiro de sebes em que o jardineiro deixou alguns pedaços crescerem: deduzir o que está por baixo. |
+| contour.parterre.2 | 5×5 | well + Placa | 1 | 6 | O jardim seco: os pedaços estão riscados a ancinho no cascalho. |
+| contour.parterre.3 | 5×5 | well + Placa | 1 | 6 | Dois canteiros nas duas pontas da alameda; um está girado de um quarto de volta. |
+| contour.parterre.4 | 5×5 | well + Placa | 1 | 6 | O jardim de nós: fitas de sebe se cruzam; o caminho é a fita que sai de um chafariz e chega no outro. |
+| contour.parterre.5 | 5×5 | well + Placa | 1 | 7 | Os canteiros gêmeos com vasos de pedra por cima de alguns — vasos diferentes em cada um. |
+| contour.parterre.6 | 6×6 | well + Placa | 1 | 7 | Um canteiro de sebes maior, com pontas soltas e muita coisa crescida. |
 
-### mastery
+### mirante
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| contour.mastery.1 | 7×7 | Contorno | 1 | 5 | seq G1/4 — correntes longas de deduções. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.mastery.2 | 7×7 | Contorno | 1 | 5 | seq G2/4 — correntes longas de deduções. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.mastery.3 | 7×7 | Contorno | 1 | 6 | seq G3/4 — correntes longas de deduções. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.mastery.4 | 7×7 | Contorno | 1 | 7 | seq G4/4 — correntes longas de deduções. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.mastery.5 | 8×7 | Contorno | 1 | 5 | seq H1/4 — o jardim inteiro com poucas placas. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.mastery.6 | 8×7 | Contorno | 1 | 6 | seq H2/4 — o jardim inteiro com poucas placas. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.mastery.7 | 8×7 | Contorno | 1 | 6 | seq H3/4 — o jardim inteiro com poucas placas. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.mastery.8 | 8×7 | Contorno | 1 | 6 | seq H4/4 — o jardim inteiro com poucas placas. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
+| contour.mirante.1 | 6×6 | well + Placa | 1 | 8 | Um jardim de nós grande, que só se lê do alto do mirante. |
+| contour.mirante.2 | 6×6 | well + Placa | 1 | 8 | Um canteiro no jardim afundado, o gêmeo longe dele, espelhado. |
+| contour.mirante.3 | 6×6 | well + Placa | 1 | 8 | O jardim seco grande: o ancinho desvia das pedras, e por baixo delas é preciso deduzir. |
+| contour.mirante.4 | 6×6 | well + Placa | 1 | 9 | Um jardim de nós com bolas de buxo podadas por cima de alguns cruzamentos. |
+| contour.mirante.5 | 6×6 | well + Placa | 1 | 9 | Canteiros gêmeos de quatro cores, um de cabeça para baixo do outro, com vasos. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| contour.heart.1 | 8×8 | Contorno | 1 | 7 | Obra-prima 1/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.heart.2 | 8×8 | Contorno | 1 | 6 | Obra-prima 2/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.heart.3 | 8×8 | Contorno | 1 | 6 | Obra-prima 3/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.heart.4 | 8×8 | Contorno | 1 | 6 | Obra-prima 4/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.heart.5 | 8×8 | Contorno | 1 | 6 | Obra-prima 5/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
-| contour.heart.6 | 8×8 | Contorno | 1 | 6 | Obra-prima 6/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais. |
+| contour.heart.1 | 7×7 | well + Placa | 1 | 10 | Coração: dois canteiros de sebes gêmeos, cada um crescido num lugar — o que um esconde o outro mostra. |
+| contour.heart.2 | 7×7 | well + Placa | 1 | 10 | Coração: um jardim de nós riscado no cascalho do jardim seco. |
+| contour.heart.3 | 7×7 | well + Placa | 1 | 10 | Coração: canteiros gêmeos grandes, girados, longe um do outro, cheios de vasos. |
+| contour.heart.4 | 7×7 | well + Placa | 1 | 10 | Coração: o maior jardim de nós, com muitas bolas de buxo por cima. |
+| contour.heart.5 | 7×7 | well + Placa | 1 | 10 | Coração: sebes gêmeas, uma delas só vista do mirante, as duas muito crescidas. |
 
 ### secret
 

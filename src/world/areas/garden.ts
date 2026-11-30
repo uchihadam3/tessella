@@ -348,7 +348,7 @@ export function mirante(a: AreaCtx, C: V2, back: V2, H: number, size = 4.6) {
   // the balustrade (not on the stairs' side)
   for (const [dx, dz, along] of [[0, -1, true], [1, 0, false], [-1, 0, false]] as [number, number, boolean][]) {
     const cx = C.x + (u.x * dx + v.x * dz) * (size / 2 - 0.12), cz = C.z + (u.z * dx + v.z * dz) * (size / 2 - 0.12);
-    a.build.batch.add(G.box(along ? size : 0.22, 0.9, along ? 0.22 : size), stone, mtx(cx, y + H + 0.2 + 0.45, cz, rot));
+    a.build.batch.add(G.box(along ? size : 0.22, 0.55, along ? 0.22 : size), stone, mtx(cx, y + H + 0.2 + 0.275, cz, rot));
     a.world.collision.addBlocker({ x: cx, z: cz, hw: along ? size / 2 : 0.11, hd: along ? 0.11 : size / 2, rot, y0: y + H, y1: y + H + 1.2 });
   }
   const steps = Math.ceil(H / 0.22);

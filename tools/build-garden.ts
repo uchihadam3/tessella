@@ -203,7 +203,7 @@ const G: Record<string, Spec[]> = {
   // hidden: on the ground of the garden
   parterre: [
     { path: 'W0111/10W01/10011/11010/01110', difficulty: 5, floor: true, ...P('W0111/10W01/10011/11010/01110', 21, 1, 5), note: 'Um canteiro de sebes em que o jardineiro deixou alguns pedaços crescerem: deduzir o que está por baixo.' },
-    { path: '0011W/11100/1001W/10110/11100', difficulty: 6, floor: true, ...P('0011W/11100/1001W/10110/11100', 22, 1, 0, 0.2), note: 'O jardim seco: os pedaços estão riscados com ancinho no cascalho, quase invisíveis de cima.' },
+    { path: '0011W/11100/1001W/10110/11100', difficulty: 6, floor: true, ...P('0011W/11100/1001W/10110/11100', 22, 1, 0, 0.2), note: 'O jardim seco: os pedaços estão riscados a ancinho no cascalho.' },
     { path: '00W11/0W001/11001/10011/11110', difficulty: 6, floor: true, ...T('00W11/0W001/11001/10011/11110', 23, 3), note: 'Dois canteiros nas duas pontas da alameda; um está girado de um quarto de volta.' },
     { path: '01111/11001/10001/100W1/11W00', difficulty: 6, floor: true, ...K('01111/11001/10001/100W1/11W00', 24, 5, 9), note: 'O jardim de nós: fitas de sebe se cruzam; o caminho é a fita que sai de um chafariz e chega no outro.' },
     { path: '01110/01011/1100W/101W0/11100', difficulty: 7, floor: true, ...T('01110/01011/1100W/101W0/11100', 25, 3, 4), note: 'Os canteiros gêmeos com vasos de pedra por cima de alguns — vasos diferentes em cada um.' },

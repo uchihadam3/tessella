@@ -70,7 +70,7 @@ const P: AreaPuzzles = {
       target: '00111/11100/10011/10110/11100',
       targetDisplay: 'world',
       difficulty: 6,
-      note: 'O jardim seco: os pedaços estão riscados com ancinho no cascalho, quase invisíveis de cima.',
+      note: 'O jardim seco: os pedaços estão riscados a ancinho no cascalho.',
     }),
     puzzle('contour.parterre.3', {
       grid: `

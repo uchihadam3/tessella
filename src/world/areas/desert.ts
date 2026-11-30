@@ -817,10 +817,9 @@ export function mirrorHalfStation(a: AreaCtx, def: PuzzleDef, group: string, P: 
 // ───────────────────────── the red glass ─────────────────────────
 
 /**
- * The wall's paint: a patchwork of many colours over every cell, all of about the same brightness.
- * The colours of the path's cells have little red in them (blues, greens, slate), the others a lot
- * (lilac, rose, sand) — to the eye just a jumble, with red scribbles over it all. Through a red
- * glass only the red in each colour comes through: the path goes dark, everything else stays light.
+ * The wall's paint: a patchwork of many colours with red and blue-green scribbles over it — nothing
+ * else, nothing of the path in it. (What the red glass shows is drawn by the wall's own shader, and
+ * only where you look at it through the glass: see `revealThrough`.)
  */
 function scribbleTexture(def: PuzzleDef, seed: number): THREE.CanvasTexture {
   const px = 96, w = def.w, h = def.h, sub = 6;
@@ -828,24 +827,13 @@ function scribbleTexture(def: PuzzleDef, seed: number): THREE.CanvasTexture {
   cv.width = (w + 1) * px;
   cv.height = (h + 1) * px;
   const g = cv.getContext('2d')!;
-  const { on } = cellsOf(def);
   const rnd = rand(seed);
-  // (sRGB colours of near equal brightness; low red for the path, high red for the rest)
-  const low = ['#4f8fd0', '#3f9a8a', '#5a86c4', '#46a070', '#6a7fd8', '#3d94a8'];
-  const high = ['#b273bc', '#bc6ca0', '#ad7989', '#b773cb', '#b07c6c', '#bc6fb3'];
-  const cell = (cx: number, cy: number) => {
-    const c = Math.floor((cx / px) - 0.5), r = Math.floor((cy / px) - 0.5);
-    return r >= 0 && r < h && c >= 0 && c < w ? r * w + c : -1;
-  };
+  const pal = ['#4f8fd0', '#3f9a8a', '#5a86c4', '#46a070', '#6a7fd8', '#3d94a8', '#b273bc', '#bc6ca0', '#ad7989', '#b773cb', '#b07c6c', '#bc6fb3'];
   const step = px / sub;
   for (let y = 0; y < cv.height; y += step) for (let x = 0; x < cv.width; x += step) {
-    const i = cell(x + step / 2, y + step / 2);
-    const pal = i >= 0 && on(i) && !(isWell(def, i) && Math.hypot(x + step / 2 - (Math.floor(x / px) + 0.5) * px, y + step / 2 - (Math.floor(y / px) + 0.5) * px) < px * 0.22) ? low : high;
     g.fillStyle = pal[Math.floor(rnd() * pal.length)];
     g.fillRect(x, y, step + 0.5, step + 0.5);
   }
-  // scribbles over it all, red and blue-green alike (to the eye they bury the patchwork; through
-  // the glass the red ones vanish and the blue-green ones are only thin dark threads)
   g.lineCap = 'round';
   const ink = ['#e0402e', '#ea5a3e', '#d0453a', '#2f8a9a', '#3f7fd0', '#3a9a5a'];
   for (let k = 0; k < 760; k++) {
@@ -862,6 +850,60 @@ function scribbleTexture(def: PuzzleDef, seed: number): THREE.CanvasTexture {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   return tex;
+}
+
+/** white on the path's cells (a round hole in each well), on the same layout as the paint */
+function pathMask(def: PuzzleDef): THREE.CanvasTexture {
+  const px = 64, w = def.w, h = def.h;
+  const cv = document.createElement('canvas');
+  cv.width = (w + 1) * px;
+  cv.height = (h + 1) * px;
+  const g = cv.getContext('2d')!;
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, cv.width, cv.height);
+  const { on } = cellsOf(def);
+  for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
+    const i = r * w + c;
+    if (!on(i)) continue;
+    const x = (c + 0.5) * px, y = (r + 0.5) * px;
+    g.fillStyle = '#fff';
+    g.fillRect(x + 4, y + 4, px - 8, px - 8);
+    if (isWell(def, i)) {
+      g.fillStyle = '#000';
+      g.beginPath();
+      g.arc(x + px / 2, y + px / 2, px * 0.22, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  return new THREE.CanvasTexture(cv);
+}
+
+/**
+ * Makes a material show `mask` (darkening its colour there) only on the parts of it seen through
+ * the rectangle of a pane (centre c, normal n, axes u and v, half sizes hu and hv) — the ink that
+ * only red light shows.
+ */
+function revealThrough(m: THREE.MeshStandardMaterial, mask: THREE.Texture, c: THREE.Vector3, n: THREE.Vector3, u: THREE.Vector3, v: THREE.Vector3, hu: number, hv: number) {
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, { uMask: { value: mask }, uPC: { value: c }, uPN: { value: n }, uPU: { value: u }, uPV: { value: v }, uHalf: { value: new THREE.Vector2(hu, hv) } });
+    sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = 'varying vec3 vWPos;\nuniform sampler2D uMask;\nuniform vec3 uPC, uPN, uPU, uPV;\nuniform vec2 uHalf;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  {
+    vec3 rd = vWPos - cameraPosition;
+    float den = dot(rd, uPN);
+    float seen = 0.0;
+    if (abs(den) > 1e-5) {
+      float t = dot(uPC - cameraPosition, uPN) / den;
+      if (t > 0.0 && t < 1.0) {
+        vec3 hit = cameraPosition + rd * t - uPC;
+        if (abs(dot(hit, uPU)) < uHalf.x && abs(dot(hit, uPV)) < uHalf.y) seen = 1.0;
+      }
+    }
+    float ink = texture2D(uMask, vMapUv).r;
+    diffuseColor.rgb *= mix(1.0, 0.1, ink * seen);
+  }`);
+  };
+  m.customProgramCacheKey = () => 'reveal' + mask.uuid;
 }
 
 /** a glass that lets through only red light (it multiplies what is behind it) */
@@ -886,12 +928,13 @@ function glassWindow(a: AreaCtx, stone: THREE.Material, G0: V2, n: V2, y: number
   pane.rotation.y = rot;
   pane.renderOrder = 50;
   a.dynamic.add(pane);
+  return { c: pane.position.clone(), n: new THREE.Vector3(n.x, 0, n.z), u: new THREE.Vector3(right.x, 0, right.z), v: new THREE.Vector3(0, 1, 0), half: size / 2 };
 }
 
 /**
- * A white wall covered in red scribbles, with a few pale blue flecks among them. A few steps away
- * stands a bit of ruined wall with a red glass in its window: through it the red goes, the blue
- * stays — and the path comes out of the mess.
+ * A wall painted in a jumble of colours and scribbles. A few steps away stands a bit of ruined wall
+ * with a red glass in its window: looked at through it (and only so), an ink that only red light
+ * shows comes out of the jumble — the path. Without the glass there is nothing of it to see.
  */
 export function redGlassStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, Wc: V2, toward: V2, Gw: V2, stone: THREE.Material, y: number): Panel {
   const n = unit(toward);
@@ -900,12 +943,14 @@ export function redGlassStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2
   const size = (def.w + 1) * cs;
   a.build.batch.add(G.box(size + 1.2, 3.4, 0.45, 0.03), stone, mtx(Wc.x - n.x * 0.23, y + 1.7, Wc.z - n.z * 0.23, rot));
   a.world.collision.addBlocker({ x: Wc.x - n.x * 0.23, z: Wc.z - n.z * 0.23, hw: (size + 1.2) / 2, hd: 0.23, rot, y0: y, y1: y + 3.4 });
-  const paint = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshStandardMaterial({ map: scribbleTexture(def, 4242), roughness: 0.9 }));
+  const gn = unit({ x: Wc.x - Gw.x, z: Wc.z - Gw.z });
+  const pane = glassWindow(a, stone, Gw, gn, y);
+  const pm = new THREE.MeshStandardMaterial({ map: scribbleTexture(def, 4242), roughness: 0.9 });
+  revealThrough(pm, pathMask(def), pane.c, pane.n, pane.u, pane.v, pane.half, pane.half);
+  const paint = new THREE.Mesh(new THREE.PlaneGeometry(size, size), pm);
   paint.position.set(Wc.x + n.x * 0.01, y + 1.75, Wc.z + n.z * 0.01);
   paint.rotation.y = rot;
   a.dynamic.add(paint);
-  const gn = unit({ x: Wc.x - Gw.x, z: Wc.z - Gw.z });
-  glassWindow(a, stone, Gw, gn, y);
   const panel = lonePanel(a, def, group, P, face, y);
   panel.view.root.userData.clue = { x: Gw.x - gn.x * 0.45, z: Gw.z - gn.z * 0.45, tx: Wc.x, tz: Wc.z, up: y + 1.75 };
   return panel;

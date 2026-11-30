@@ -46,8 +46,8 @@ lugar tem as suas próprias ideias, que fazem sentido com ele e nunca repetem as
 8. **O Vale dos Moinhos** — tema: *o vento e o tear* (cartões perfurados, o avesso do pano, engrenagens). *(feito)*
 9. **O Lago Espelhado** — tema: *a água parada guarda* (o fundo visto do alto, o gelo, as redes). *(feito)*
 10. **A Caverna Ressonante (10ª)** — *a caverna responde* (o eco das tentativas); final normal. *(feito)*
-11. **A Cidadela (9ª)** — junta tudo, inclusive o da Caverna.
-12. **A Torre do Céu (11ª, secreta)** — a mais difícil; final verdadeiro.
+11. **A Cidadela (9ª)** — junta tudo, inclusive o da Caverna. *(feito)*
+12. **A Torre do Céu (11ª, secreta)** — a mais difícil; final verdadeiro. *(feito)*
 13. *(feito)* Ajustar o avanço no código: hoje a Caverna abre com sete totens (certo), mas o final está na Torre
     e a Torre abre com a Cidadela — mudar para: Caverna = final normal; Cidadela abre a Torre; Torre =
     final verdadeiro.
@@ -210,3 +210,25 @@ caminho vira, ou contando os erros; às vezes espelhado (o eco bate na parede), 
 atrasado, ou com metade dos cristais quebrados. Terminar a Caverna é o final normal (a luz sobe da
 cratera ao amanhecer, a Torre ainda escura). Terminar a Cidadela abre a Torre; terminar a Torre é o final
 verdadeiro (a coroa acende e a onda de luz corre a ilha).
+
+## A Cidadela — "todas as linguagens" (9ª)
+
+Não ensina nada. Cada painel junta dois jeitos da ilha (três ou quatro na coroa), cada um mostrando só
+uma parte do desenho: o sol no chão com areia por cima, as folhas com montes, o arrozal com arrozais
+alagados, os encaixes da muralha com entulho, os canteiros gêmeos com vasos, o lampejo do farol (fora da
+muralha norte) com névoa no muro, o avesso do pano com dobras, o gelo com rachaduras. Nenhum sozinho
+decide; juntos, sim (conferido em `tools/build-citadel.ts`). Onde há cristais, a caverna responde o
+resto. Os jeitos se espalham pelo pátio, pelos dois salões e, os da coroa, em volta da muralha.
+
+## A Torre do Céu — secreta, a mais difícil (11ª)
+
+Um patamar por painel, subindo a torre por degraus de luz; em volta de cada patamar, três a seis jeitos
+da ilha (agora também os cartões perfurados e o rastro das lâmpadas, com fileiras faltando), nas
+maiores grades do jogo (7×7 e 8×8). Nenhum par de jeitos decide — só todos juntos; nos últimos, a caverna
+responde o que nenhum mostra. No alto, a lente gira. Terminar a Torre é o final verdadeiro.
+
+## O Cofre Escondido (as constelações)
+
+O painel do cofre também virou um caminho (9×9): o mapa de estrelas sob a cúpula mostra parte dele —
+estrela onde o caminho passa, anel apagado onde não passa, nuvem onde não se sabe — e os cristais da
+caverna contam o resto.

@@ -43,7 +43,7 @@ lugar tem as suas próprias ideias, que fazem sentido com ele e nunca repetem as
 5. **O Jardim de Sebes** — tema: *o jardim* (sebes, flores, ancinho, chafarizes). *(feito)*
 6. **O Templo das Areias** — pronto (o sol); é o nível fácil de referência.
 7. **Os Penhascos dos Faróis** — tema: *o tempo e a luz que gira* (feixes, marés, sinais). *(feito)*
-8. **O Vale dos Moinhos** — tema: *o vento* (pás paradas, cata-ventos, pipas, trigo).
+8. **O Vale dos Moinhos** — tema: *o vento e o tear* (cartões perfurados, o avesso do pano, engrenagens). *(feito)*
 9. **O Lago Espelhado** — tema: *a água parada* (sem repetir o reflexo do deserto).
 10. **A Caverna Ressonante (10ª)** — o seu conceito próprio; final normal.
 11. **A Cidadela (9ª)** — junta tudo, inclusive o da Caverna.
@@ -167,3 +167,21 @@ Aqui o caminho só aparece **no tempo**: é preciso esperar, olhar na hora certa
 
 **Coração:** o facho apontando os trechos retos; maré e onda grande; a lente e a barra de lâmpadas;
 trechos retos com lâmpada queimada; névoa no muro e o facho — só os dois juntos decidem.
+
+## O Vale dos Moinhos — "o vento e o tear" (mais difícil que os penhascos)
+
+Os moinhos movem uma tecelagem, e o caminho está na tecelagem:
+
+- *Cartões perfurados*: cada cartão do tear é uma fileira; cada furo, uma casa do caminho; um ilhós de
+  latão, um poço. O canto cortado fica em cima à esquerda quando o cartão está do lado certo (um
+  cartão caído de bruços mostra o canto à direita e os furos espelhados); os entalhes na borda contam a
+  fileira. Pendurados em ordem; passando um a um no tear; espalhados pelo vento; faltando (deduzir).
+- *O avesso do pano*: a frente do pano no varal tem um bordado de enfeite — às vezes um caminho errado;
+  o fio do caminho aparece no avesso, espelhado; dobras cobrem partes (deduzir).
+- *As engrenagens*: no trem de engrenagens do moinho, as de latão estão na frente, as de ferro atrás, as
+  duplas nos dois planos; lado a lado no mesmo plano, engatam. O caminho é o trem do eixo das velas
+  até a mó (conferido para ter uma resposta só); com vento, giram todas as engatadas — inclusive
+  soltas; tiradas (deduzir).
+
+**Coração:** cartões pelo vale inteiro faltando dois; o maior trem; o maior pano mentiroso e dobrado;
+o tear com as fileiras pares e as engrenagens com as ímpares; o avesso coberto e as engrenagens.

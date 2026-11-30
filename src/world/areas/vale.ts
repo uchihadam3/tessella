@@ -24,9 +24,9 @@ import { type V2, unit, lonePanel, cellsOf, rand } from './desert';
 
 const cardM = () => mat('vCard', { color: '#d9c08f', roughness: 0.85, detail: 0.15, scale: 3 });
 const holeM = () => new THREE.MeshBasicMaterial({ color: '#17110b' });
-const brassM = () => mat('vBrass', { color: '#c9a04a', roughness: 0.35, metalness: 0.75, detail: 0.1, scale: 2 });
-const ironM = () => mat('vIron', { color: '#55595e', roughness: 0.5, metalness: 0.7, detail: 0.15, scale: 2 });
-const timberM = () => mat('vTimber', { color: '#7a5a3a', roughness: 0.85, detail: 0.25, scale: 1.2, pattern: 'grain' });
+const brassM = () => mat('vBrass', { color: '#e0b04a', roughness: 0.35, metalness: 0.6, detail: 0.1, scale: 2 });
+const ironM = () => mat('vIron', { color: '#8e9aa6', roughness: 0.45, metalness: 0.55, detail: 0.15, scale: 2 });
+const timberM = () => mat('vTimber', { color: '#5a4029', roughness: 0.85, detail: 0.25, scale: 1.2, pattern: 'grain' });
 
 // ───────────────────────── a punched card ─────────────────────────
 
@@ -184,13 +184,16 @@ export function clothLine(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: Clot
   const top = y0 + H + 0.6;
   for (const s of [-1, 1]) a.build.batch.add(G.box(0.12, top - y0 + 0.2, 0.12), timberM(), mtx(C.x + Math.cos(rot) * s * (W / 2 + 0.4), y0 + (top - y0 + 0.2) / 2, C.z - Math.sin(rot) * s * (W / 2 + 0.4)));
   a.build.batch.add(G.box(W + 0.9, 0.025, 0.025), M.iron(), mtx(C.x, top, C.z, rot));
-  const truth = (def.target ?? '').split('/').map((r, ri) => [...r].map((ch, ci) => (def.cells[ri * w + ci].glyph?.kind === 'well' ? 'W' : ch)).join(''));
+  const flatT = (def.target ?? '').replace(/\//g, '');
+  const truth = Array.from({ length: h }, (_, ri) => [...flatT.slice(ri * w, ri * w + w)].map((ch, ci) => (def.cells[ri * w + ci].glyph?.kind === 'well' ? 'W' : ch)).join(''));
   const front = o.front.split('/');
   const geo = new THREE.PlaneGeometry(W, H, 6, 6);
   const fm = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: weaveTexture(front, false), roughness: 0.95, side: THREE.FrontSide }));
   // the back: the path's thread, mirrored as seen from behind
   const bm = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: weaveTexture(truth, true, (o.seen ?? '').replace(/\//g, ''), '#ddd0b4', '#6b1a25'), roughness: 0.95, side: THREE.FrontSide }));
   bm.rotation.y = Math.PI;
+  bm.position.z = -0.012;
+  for (const m of [fm, bm]) { m.castShadow = false; m.receiveShadow = false; }
   const cloth = new THREE.Group();
   cloth.add(fm, bm);
   cloth.position.set(C.x, top - H / 2 - 0.02, C.z);
@@ -248,6 +251,9 @@ export function gearWall(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: GearO
   const right = { x: Math.cos(rot), z: -Math.sin(rot) };
   const at = (r: number, c: number, d: number) => ({ x: C.x + right.x * (c - (w - 1) / 2) * cs + t.x * d, y: y0 + 1.0 + (h - 0.5 - r) * cs, z: C.z + right.z * (c - (w - 1) / 2) * cs + t.z * d });
   const R = cs * 0.585;
+  // (own geometries: the shared ones must not be turned)
+  const axleGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.5, 8).rotateX(Math.PI / 2);
+  const hubGeo = new THREE.CylinderGeometry(cs * 0.22, cs * 0.22, 0.2, 16).rotateX(Math.PI / 2);
   const geo = gearGeo(R, 10, 0.09);
   const spinning: { m: THREE.Object3D; dir: number }[] = [];
   // the gears meshed with the sails' shaft (for the motion)
@@ -270,7 +276,7 @@ export function gearWall(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: GearO
     const i = r * w + c, ch = rows[r][c];
     // the axle
     const ax = at(r, c, 0.12);
-    a.build.batch.add(G.cyl(0.05, 0.05, 0.5, 8).rotateX(Math.PI / 2), ironM(), mtx(ax.x, ax.y, ax.z, rot));
+    a.build.batch.add(axleGeo, ironM(), mtx(ax.x, ax.y, ax.z, rot));
     if (ch === '.' || ch === '?') continue;
     const dir = (r + c) % 2 ? 1 : -1;
     const ps = planes(ch);
@@ -290,7 +296,7 @@ export function gearWall(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: GearO
     if ('ABX'.includes(ch)) {
       // a well: the sails' shaft or the millstone's — a big hub
       const q = at(r, c, 0.46);
-      const hub = new THREE.Mesh(G.cyl(cs * 0.22, cs * 0.22, 0.2, 16).rotateX(Math.PI / 2), mat('vHub', { color: '#2b2f33', roughness: 0.4, metalness: 0.8 }));
+      const hub = new THREE.Mesh(hubGeo, mat('vHub', { color: '#2b2f33', roughness: 0.4, metalness: 0.8 }));
       hub.position.set(q.x, q.y, q.z);
       hub.rotation.y = rot;
       a.dynamic.add(hub);

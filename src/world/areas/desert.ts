@@ -816,39 +816,43 @@ export function mirrorHalfStation(a: AreaCtx, def: PuzzleDef, group: string, P: 
 
 // ───────────────────────── the red glass ─────────────────────────
 
-/** the wall's paint: the path in a pale blue, drowned under red scribbles everywhere */
+/**
+ * The wall's paint: a patchwork of many colours over every cell, all of about the same brightness.
+ * The colours of the path's cells have little red in them (blues, greens, slate), the others a lot
+ * (lilac, rose, sand) — to the eye just a jumble, with red scribbles over it all. Through a red
+ * glass only the red in each colour comes through: the path goes dark, everything else stays light.
+ */
 function scribbleTexture(def: PuzzleDef, seed: number): THREE.CanvasTexture {
-  const px = 96, w = def.w, h = def.h;
+  const px = 96, w = def.w, h = def.h, sub = 6;
   const cv = document.createElement('canvas');
   cv.width = (w + 1) * px;
   cv.height = (h + 1) * px;
   const g = cv.getContext('2d')!;
-  g.fillStyle = '#efe6d6';
-  g.fillRect(0, 0, cv.width, cv.height);
   const { on } = cellsOf(def);
   const rnd = rand(seed);
-  // the message
-  g.fillStyle = '#7fa9d6';
-  for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
-    const i = r * w + c;
-    const x = (c + 0.5) * px, y = (r + 0.5) * px;
-    if (on(i)) g.fillRect(x + 6, y + 6, px - 12, px - 12);
-    if (isWell(def, i)) {
-      g.fillStyle = '#efe6d6';
-      g.beginPath();
-      g.arc(x + px / 2, y + px / 2, px * 0.22, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = '#7fa9d6';
-    }
+  // (sRGB colours of near equal brightness; low red for the path, high red for the rest)
+  const low = ['#4f8fd0', '#3f9a8a', '#5a86c4', '#46a070', '#6a7fd8', '#3d94a8'];
+  const high = ['#b273bc', '#bc6ca0', '#ad7989', '#b773cb', '#b07c6c', '#bc6fb3'];
+  const cell = (cx: number, cy: number) => {
+    const c = Math.floor((cx / px) - 0.5), r = Math.floor((cy / px) - 0.5);
+    return r >= 0 && r < h && c >= 0 && c < w ? r * w + c : -1;
+  };
+  const step = px / sub;
+  for (let y = 0; y < cv.height; y += step) for (let x = 0; x < cv.width; x += step) {
+    const i = cell(x + step / 2, y + step / 2);
+    const pal = i >= 0 && on(i) && !(isWell(def, i) && Math.hypot(x + step / 2 - (Math.floor(x / px) + 0.5) * px, y + step / 2 - (Math.floor(y / px) + 0.5) * px) < px * 0.22) ? low : high;
+    g.fillStyle = pal[Math.floor(rnd() * pal.length)];
+    g.fillRect(x, y, step + 0.5, step + 0.5);
   }
-  // decoy blue flecks of the same pale blue everywhere, small enough to read as noise
-  for (let k = 0; k < 260; k++) g.fillRect(rnd() * cv.width, rnd() * cv.height, 2 + rnd() * 4, 2 + rnd() * 3);
-  // the red scribbles over it all
+  // scribbles over it all, red and blue-green alike (to the eye they bury the patchwork; through
+  // the glass the red ones vanish and the blue-green ones are only thin dark threads)
   g.lineCap = 'round';
-  for (let k = 0; k < 520; k++) {
+  const ink = ['#e0402e', '#ea5a3e', '#d0453a', '#2f8a9a', '#3f7fd0', '#3a9a5a'];
+  for (let k = 0; k < 760; k++) {
     const x = rnd() * cv.width, y = rnd() * cv.height;
-    g.strokeStyle = rnd() < 0.5 ? '#e0402e' : '#ea5a3e';
-    g.lineWidth = 2 + rnd() * 4;
+    const blue = rnd() < 0.45;
+    g.strokeStyle = ink[(blue ? 3 : 0) + Math.floor(rnd() * 3)];
+    g.lineWidth = blue ? 1.5 + rnd() * 2 : 2 + rnd() * 4;
     g.beginPath();
     g.moveTo(x, y);
     g.quadraticCurveTo(x + (rnd() - 0.5) * 80, y + (rnd() - 0.5) * 80, x + (rnd() - 0.5) * 120, y + (rnd() - 0.5) * 120);
@@ -936,6 +940,7 @@ export function shadowStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
   for (const lx of two ? [-1.3, 1.3] : [0]) {
     const q = at(lx, D / 2 - 0.7);
     a.build.batch.add(G.cyl(0.18, 0.24, 1.25, 10), stone, mtx(q.x, y + 0.625, q.z));
+    a.world.collision.addBlocker({ x: q.x, z: q.z, r: 0.28, y0: y, y1: y + 1.3 });
     const flame = new THREE.Mesh(G.cone(0.06, 0.2, 8), new THREE.MeshBasicMaterial({ color: '#ffcc66', toneMapped: false }));
     flame.position.set(q.x, y + 1.42, q.z);
     a.dynamic.add(flame);
@@ -970,6 +975,7 @@ export function shadowStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
     // a rod down to the stand
     const len = Math.max(0.05, p.y - y);
     a.build.batch.add(G.cyl(0.012, 0.012, len, 4), ironM, mtx(p.x, y + len / 2, p.z));
+    a.world.collision.addBlocker({ x: p.x, z: p.z, r: 0.12, y0: y, y1: p.y });
   };
   for (let i = 0; i < def.w * def.h; i++) {
     const Q = cellAt(Math.floor(i / def.w), i % def.w);
@@ -1109,6 +1115,9 @@ export function pierceStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
   const rot = Math.atan2(n.x, n.z);
   const centreB = new THREE.Vector3(E.x + d.x * dB, E.y + Math.tan(tilt) * dB, E.z + d.z * dB);
   const { on } = cellsOf(def);
+  // (in a reflection everything is upside down: then the holes are cut upside down, so that the
+  // water shows the path the right way up)
+  const pathAt = (rr: number, cc: number) => on((o.pool ? def.h - 1 - rr : rr) * def.w + cc);
   const rnd = rand(def.id.length * 71);
   const pad = 2;
   const W = def.w + pad * 2, H = def.h + pad * 2;
@@ -1117,7 +1126,7 @@ export function pierceStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
     while (s.size < count) {
       const r = Math.floor(rnd() * H), c = Math.floor(rnd() * W);
       const rr = r - pad, cc = c - pad;
-      if (rr >= 0 && rr < def.h && cc >= 0 && cc < def.w && on(rr * def.w + cc)) continue;
+      if (rr >= 0 && rr < def.h && cc >= 0 && cc < def.w && pathAt(rr, cc)) continue;
       s.add(r * W + c);
     }
     return s;
@@ -1138,7 +1147,7 @@ export function pierceStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
     for (let r = 0; r < H; r++) {
       let runStart = -1;
       for (let col = 0; col <= W; col++) {
-        const hole = col < W && (holes.has(r * W + col) || (r >= pad && r < pad + def.h && col >= pad && col < pad + def.w && on((r - pad) * def.w + col - pad)));
+        const hole = col < W && (holes.has(r * W + col) || (r >= pad && r < pad + def.h && col >= pad && col < pad + def.w && pathAt(r - pad, col - pad)));
         const solid = col < W && !hole;
         if (solid && runStart < 0) runStart = col;
         if (!solid && runStart >= 0) {

@@ -4,7 +4,7 @@
  */
 import type { AreaId } from '../data/areas';
 
-export const SAVE_VERSION = 14;
+export const SAVE_VERSION = 15;
 export const SLOT_COUNT = 3;
 const KEY = (slot: number) => `tessella.save.${slot}`;
 const LAST = 'tessella.lastSlot';
@@ -211,6 +211,15 @@ function gardenV14(d: SaveData): SaveData {
   return { ...d, panels };
 }
 
+/** version 15: the Lighthouse Cliffs became "time and the turning light" (keeper 3, cliff 6, sea 5, heart 5); a finished one stays finished. */
+function cliffsV15(d: SaveData): SaveData {
+  const finished = !!d.panels['beacon.heart.6']?.done || !!d.panels['beacon.heart.5']?.done;
+  const panels: SaveData['panels'] = {};
+  for (const [id, v] of Object.entries(d.panels)) if (!id.startsWith('beacon.')) panels[id] = v;
+  if (finished) for (const [g, n] of Object.entries({ keeper: 3, cliff: 6, sea: 5, heart: 5 })) for (let i = 1; i <= n; i++) panels[`beacon.${g}.${i}`] = { done: 1 };
+  return { ...d, panels };
+}
+
 function migrate(d: SaveData): SaveData {
   if (d.version < 2) d = { ...migrateV2(d), version: 2 };
   if (d.version < 3) d = { ...remap(d, INTRO_V3), version: 3 };
@@ -225,6 +234,7 @@ function migrate(d: SaveData): SaveData {
   if (d.version < 12) d = { ...terracesV12(d), version: 12 };
   if (d.version < 13) d = { ...quarryV13(d), version: 13 };
   if (d.version < 14) d = { ...gardenV14(d), version: 14 };
+  if (d.version < 15) d = { ...cliffsV15(d), version: 15 };
   return d;
 }
 

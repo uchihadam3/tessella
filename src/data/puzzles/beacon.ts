@@ -1,633 +1,286 @@
-/** Os Penhascos dos Faróis — Farol: enxerga N luzes em linha; toda luz precisa ser vista. */
+/**
+ * Os Penhascos dos Faróis — o tempo e a luz que gira. Cada painel é um caminho de luz entre os seus dois
+ * poços; aqui ele só aparece no tempo: lampejos de cores, o facho que aponta, a maré, a onda grande, o
+ * lampejo da lente num muro, o rastro de uma barra de lâmpadas. (gerado por tools/build-beacon.ts)
+ */
 import { puzzle } from '../../puzzle/board';
 import type { AreaPuzzles } from './types';
 
 const P: AreaPuzzles = {
-  // <hand>
-  intro: [
-    puzzle('beacon.intro.1', {
-      grid: `
-        . b2
-      `,
-      difficulty: 1,
-      note: 'Dois: o farol e mais uma luz ao lado.',
-    }),
-    puzzle('beacon.intro.2', {
-      grid: `
-        b2 . .
-      `,
-      difficulty: 1,
-      note: 'Dois: a luz do fim faria o farol ver três.',
-    }),
-    puzzle('beacon.intro.3', {
-      grid: `
-        b3 . .
-      `,
-      difficulty: 1,
-      note: 'O farol enxerga em linha: três luzes, ele incluído.',
-    }),
-    puzzle('beacon.intro.4', {
-      grid: `
-        . b3 .
-      `,
-      difficulty: 1,
-      note: 'O farol enxerga para os dois lados.',
-    }),
-    puzzle('beacon.intro.5', {
-      grid: `
-        b4 .  .  .
-      `,
-      difficulty: 1,
-      note: 'Quatro: a fileira inteira.',
-    }),
-    puzzle('beacon.intro.6', {
-      grid: `
-        .  .  b4 .
-      `,
-      difficulty: 1,
-      note: 'Quatro, olhando para os dois lados.',
-    }),
-    puzzle('beacon.intro.7', {
-      grid: `
-        D b2 .
-      `,
-      difficulty: 1,
-      note: 'O escuro interrompe o feixe: a luz vai para o outro lado.',
-    }),
-    puzzle('beacon.intro.8', {
-      grid: `
-        D  .  b3 .
-      `,
-      difficulty: 1,
-      note: 'O escuro corta o feixe: três sem ele.',
-    }),
-    puzzle('beacon.intro.9', {
-      grid: `
-        b2 .  .  b1
-      `,
-      difficulty: 1,
-      note: 'Dois faróis: o de um fica sozinho.',
-    }),
-    puzzle('beacon.intro.10', {
-      grid: `
-        b3 . b3
-      `,
-      difficulty: 1,
-      note: 'Faróis também são luz: um enxerga o outro.',
-    }),
-    puzzle('beacon.intro.11', {
-      grid: `
-        b3 . L
-      `,
-      difficulty: 1,
-      note: 'Toda luz precisa ser vista por um farol: o rebite exige o caminho aceso.',
-    }),
-    puzzle('beacon.intro.12', {
-      grid: `
-        L  .  b3
-      `,
-      difficulty: 1,
-      note: 'O rebite precisa ser visto: o caminho até ele acende.',
-    }),
-    puzzle('beacon.intro.13', {
-      grid: `
-        b3
-        .
-        .
-      `,
-      difficulty: 1,
-      note: 'Também para cima e para baixo.',
-    }),
-    puzzle('beacon.intro.14', {
-      grid: `
-        b3 .
-        .  .
-      `,
-      difficulty: 1,
-      note: 'No quadrado: para o lado e para baixo.',
-    }),
-    puzzle('beacon.intro.15', {
-      grid: `
-        .  b3
-        .  .
-      `,
-      difficulty: 1,
-      note: 'Do outro canto.',
-    }),
-    puzzle('beacon.intro.16', {
-      grid: `
-        b3 .  .
-        .  .  b1
-      `,
-      difficulty: 1,
-      note: 'Um farol que se vê sozinho no canto.',
-    }),
-    puzzle('beacon.intro.17', {
-      grid: `
-        .  b2 #  .
-      `,
-      difficulty: 1,
-      note: 'A rocha corta o feixe: depois dela fica escuro.',
-    }),
-    puzzle('beacon.intro.18', {
-      grid: `
-        . .  .
-        . b5 .
-        . .  .
-      `,
-      difficulty: 1,
-      note: 'O farol enxerga nas quatro direções retas: a cruz. Os cantos ficam no escuro.',
-    }),
-    puzzle('beacon.intro.19', {
-      grid: `
-        . .  .
-        . b4 .
-        . #  .
-      `,
-      difficulty: 1,
-      note: 'Uma rocha bloqueia o feixe.',
-    }),
-    puzzle('beacon.intro.20', {
+  keeper: [
+    puzzle('beacon.keeper.1', {
       grid: `
         .  .  .  .
-        .  .  b7 .
         .  .  .  .
-        b5 .  .  .
+        .  wa .  .
+        .  .  wa .
       `,
-      difficulty: 1,
-      note: 'Portão: dois faróis dividem a costa; os feixes se cruzam e contam para os dois.',
+      target: '1110/1011/1101/0011',
+      targetDisplay: 'world',
+      difficulty: 3,
+      note: 'O farolete pisca uma cor a cada passo; a rosa dos ventos pintada no chão diz para onde vai cada cor (o norte é o alto do painel).',
+    }),
+    puzzle('beacon.keeper.2', {
+      grid: `
+        .  .  .  wa
+        .  .  .  .
+        .  .  .  wa
+        .  .  .  .
+      `,
+      target: '1111/1000/1011/1110',
+      targetDisplay: 'world',
+      difficulty: 4,
+      note: 'Na piscina natural a maré sobe e desce; na maré cheia só as pedras do caminho ficam de fora.',
+    }),
+    puzzle('beacon.keeper.3', {
+      grid: `
+        .  .  .  .
+        .  .  .  wa
+        .  .  .  .
+        .  .  .  wa
+      `,
+      target: '0111/1101/1000/1111',
+      targetDisplay: 'world',
+      difficulty: 4,
+      note: 'A lente do farol, girando, joga o desenho num muro caiado — só por um instante a cada volta.',
     }),
   ],
-  // </hand>
-  // <gen> (generated by tools/gen-content.ts — do not edit by hand)
-  practice: [
-    puzzle('beacon.practice.1', {
+  cliff: [
+    puzzle('beacon.cliff.1', {
       grid: `
-        . .  .  .  .
-        . #  b1 .  .
-        # b2 .  .  .
-        . .  .  .  .
-        . #  .  b5 .
+        wa .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 2,
-      note: "seq A1/4 — toda luz precisa de uma fonte. Três faróis e três rochas. .",
-    }),
-    puzzle('beacon.practice.2', {
-      grid: `
-        . . . .  .
-        . . . .  .
-        # . . b5 .
-        . . . .  .
-        . . . b9 .
-      `,
-      difficulty: 2,
-      note: "seq A2/4 — toda luz precisa de uma fonte. Faróis que se enxergam. .",
-    }),
-    puzzle('beacon.practice.3', {
-      grid: `
-        #  . b7 . b4
-        .  . .  . .
-        .  . .  . .
-        .  . .  . .
-        b1 . #  . .
-      `,
-      difficulty: 2,
-      note: "seq A3/4 — toda luz precisa de uma fonte. Faróis que se enxergam. .",
-    }),
-    puzzle('beacon.practice.4', {
-      grid: `
-        . .  . . b8
-        . b9 . . .
-        . .  . . .
-        . .  . . b6
-        . .  . . .
-      `,
-      difficulty: 3,
-      note: "seq A4/4 — toda luz precisa de uma fonte. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.practice.5', {
-      grid: `
-        b4 . . . .
-        .  . . . b4
-        b7 . . . #
-        .  . . . .
-        .  . . . #
-      `,
-      difficulty: 3,
-      note: "seq B1/4 — faróis que se enxergam. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.practice.6', {
-      grid: `
-        . . .  .  .
-        . . #  #  .
-        # . b6 .  b8
-        . . .  .  .
-        # . .  b4 .
-      `,
-      difficulty: 3,
-      note: "seq B2/4 — faróis que se enxergam. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.practice.7', {
-      grid: `
-        .  .  . . .
-        b7 .  . . .
-        .  .  . . .
-        .  .  . . .
-        b7 b6 . . .
-      `,
-      difficulty: 3,
-      note: "seq B3/4 — faróis que se enxergam. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.practice.8', {
-      grid: `
-        . b5 . b8 .
-        . .  . .  .
-        . .  . .  .
-        . b7 . .  .
-        . .  . .  .
-      `,
-      difficulty: 4,
-      note: "seq B4/4 — faróis que se enxergam. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.practice.9', {
-      grid: `
-        . #  .  . .
-        . .  b6 . b9
-        # .  .  . .
-        . b8 .  . .
-        . .  #  . .
-      `,
-      difficulty: 3,
-      note: "seq C1/4 — as rochas cortam o feixe. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.practice.10', {
-      grid: `
-        . #  .  . .
-        . .  b6 # .
-        . .  .  . .
-        . b6 b8 . .
-        . .  #  . .
-      `,
-      difficulty: 3,
-      note: "seq C2/4 — as rochas cortam o feixe. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.practice.11', {
-      grid: `
-        . . .  b8 .
-        . . .  .  b5
-        . # .  .  .
-        # . b8 .  .
-        . # .  #  .
-      `,
-      difficulty: 3,
-      note: "seq C3/4 — as rochas cortam o feixe. Três faróis e quatro rochas. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.practice.12', {
-      grid: `
-        .  . . b4 .
-        b9 . . .  .
-        .  # . #  .
-        .  . . .  b4
-        .  . . .  #
-      `,
-      difficulty: 4,
-      note: "seq C4/4 — as rochas cortam o feixe. Três faróis e três rochas. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-  ],
-  trial: [
-    puzzle('beacon.trial.1', {
-      grid: `
-        L  . b9  . . .
-        .  . .   . . .
-        .  . .   . . .
-        #  . .   . . .
-        b6 . b11 . . .
-        .  . .   . . .
-      `,
-      difficulty: 3,
-      note: "seq D1/4 — só um farol alcança aquela luz. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende.",
-    }),
-    puzzle('beacon.trial.2', {
-      grid: `
-        . . L  .   #  .
-        . . .  .   .  .
-        . . b8 .   b9 #
-        . . .  b10 .  .
-        # . .  .   .  .
-        . . .  #   b6 .
-      `,
-      difficulty: 3,
-      note: "seq D2/4 — só um farol alcança aquela luz. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende.",
-    }),
-    puzzle('beacon.trial.3', {
-      grid: `
-        .  # .  .   . .
-        .  . .  .   # .
-        b8 . .  b11 . .
-        #  . L  .   . .
-        .  . .  .   . #
-        .  . b5 .   . .
-      `,
-      difficulty: 3,
-      note: "seq D3/4 — só um farol alcança aquela luz. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende.",
-    }),
-    puzzle('beacon.trial.4', {
-      grid: `
-        .  . . b6 . .
-        .  . . #  . .
-        .  . . b2 . .
-        b6 . . .  # .
-        #  . . #  . .
-        .  # # L  . b6
-      `,
-      difficulty: 4,
-      note: "seq D4/4 — só um farol alcança aquela luz. Quatro faróis e seis rochas. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (um \"e se?\" no caminho).",
-    }),
-    puzzle('beacon.trial.5', {
-      grid: `
-        .  b7 . b8 . .
-        b6 .  . .  . .
-        .  .  . .  . .
-        D  .  . #  . b7
-        .  .  . .  . .
-        .  .  . .  . .
-      `,
-      difficulty: 3,
-      note: "seq E1/4 — feixes que se cruzam contam para os dois. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.trial.6', {
-      grid: `
-        .  . .   #  . .
-        .  . b10 .  . b9
-        .  . .   .  . .
-        #  . .   .  . .
-        .  . .   .  # .
-        b1 . #   b7 . .
-      `,
-      difficulty: 3,
-      note: "seq E2/4 — feixes que se cruzam contam para os dois. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.trial.7', {
-      grid: `
-        . . b9 .  . b4
-        . . .  L  . #
-        . . .  .  # #
-        . . .  b6 . .
-        . # b8 .  . .
-        # . .  .  . .
-      `,
-      difficulty: 3,
-      note: "seq E3/4 — feixes que se cruzam contam para os dois. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende.",
-    }),
-    puzzle('beacon.trial.8', {
-      grid: `
-        . .  .  . . .
-        . .  b7 . . b4
-        . b3 .  . . .
-        . .  .  . . b7
-        . .  D  # . #
-        # .  .  . . .
-      `,
-      difficulty: 4,
-      note: "seq E4/4 — feixes que se cruzam contam para os dois. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.trial.9', {
-      grid: `
-        . .   # . . .
-        . .   . . # .
-        . b10 . . . b11
-        . .   . . . .
-        . .   . . . b8
-        . b8  . . . .
-      `,
-      difficulty: 3,
-      note: "seq F1/4 — \"e se?\": um farol veria demais. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.trial.10', {
-      grid: `
-        .  . .  . # b6
-        .  . .  . . .
-        .  . .  . # .
-        #  L b9 . . .
-        .  . .  . . b7
-        b5 . .  . . .
-      `,
-      difficulty: 3,
-      note: "seq F2/4 — \"e se?\": um farol veria demais. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.trial.11', {
-      grid: `
-        . . . .  . .
-        . # L b7 . .
-        . # # .  . .
-        . . . .  . .
-        . . . b7 . b7
-        . . . #  # #
-      `,
-      difficulty: 3,
-      note: "seq F3/4 — \"e se?\": um farol veria demais. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.trial.12', {
-      grid: `
-        . . . .  L  .
-        . . . .  .  .
-        # . . .  b6 .
-        . . . .  .  .
-        . . . .  b3 b6
-        # . # b3 .  .
-      `,
-      difficulty: 4,
-      note: "seq F4/4 — \"e se?\": um farol veria demais. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-  ],
-  mastery: [
-    puzzle('beacon.mastery.1', {
-      grid: `
-        D .   . . b12 .  .
-        . .   . . .   .  .
-        . .   . . .   .  .
-        . b9  . . .   .  .
-        . .   . . b12 .  L
-        D b10 . . .   b8 .
-        . .   . # b8  .  .
-      `,
+      target: '10111/11101/00011/11010/01110',
+      targetDisplay: 'world',
       difficulty: 5,
-      note: "seq G1/4 — a costa inteira: fontes, cruzamentos e rochas. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
+      note: 'Outro farolete, as mesmas cores, sem rosa dos ventos: é preciso lembrar.',
     }),
-    puzzle('beacon.mastery.2', {
+    puzzle('beacon.cliff.2', {
       grid: `
-        . .  . .  .  .   .
-        D .  . .  b8 #   b6
-        . .  . .  .  .   .
-        . .  # #  .  .   .
-        . .  . .  .  b10 b11
-        . b9 . b6 .  .   .
-        . L  . .  .  .   D
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  wa .  .
+        wa .  .  .  .
       `,
-      difficulty: 5,
-      note: "seq G2/4 — a costa inteira: fontes, cruzamentos e rochas. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.mastery.3', {
-      grid: `
-        .  .  . .  .   . .
-        .  D  . #  #   . .
-        b8 .  . .  .   . .
-        .  .  . b8 b10 . .
-        .  b9 . .  .   D .
-        b5 .  . .  .   . .
-        #  .  . b4 .   . D
-      `,
-      difficulty: 5,
-      note: "seq G3/4 — a costa inteira: fontes, cruzamentos e rochas. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.mastery.4', {
-      grid: `
-        . . . . .  b8 b6
-        . . . . .  .  .
-        . # . . .  .  b7
-        . . D . b7 .  .
-        # . . . b5 .  .
-        . . . # .  .  b3
-        . . . . .  #  .
-      `,
-      difficulty: 7,
-      note: "seq G4/4 — a costa inteira: fontes, cruzamentos e rochas. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.mastery.5', {
-      grid: `
-        . .  . .   . .  .
-        . .  . .   . .  .
-        . #  . .   . .  .
-        . .  . b10 . .  b8
-        # b9 . .   . b9 .
-        # .  . b11 . .  .
-        . .  . .   . b9 L
-      `,
-      difficulty: 5,
-      note: "seq H1/4 — faróis que dependem uns dos outros. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.mastery.6', {
-      grid: `
-        .   . # L   .  b7 L
-        .   . . .   .  .  .
-        .   . # .   .  .  .
-        b12 . . b12 .  .  b12
-        .   . . .   .  .  .
-        .   . # .   b3 .  .
-        L   . . .   .  .  .
-      `,
-      difficulty: 5,
-      note: "seq H2/4 — faróis que dependem uns dos outros. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.mastery.7', {
-      grid: `
-        .  b4 # .  .  . .
-        .  .  . .  .  . .
-        .  .  . .  .  . #
-        .  .  . .  .  . .
-        .  .  . b9 .  . b10
-        b8 .  L L  .  . .
-        .  b7 . .  b7 # .
-      `,
-      difficulty: 5,
-      note: "seq H3/4 — faróis que dependem uns dos outros. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
-    }),
-    puzzle('beacon.mastery.8', {
-      grid: `
-        .  .  . .  # .  .
-        .  .  . .  . .  .
-        .  .  . .  # b7 .
-        .  #  . .  . .  .
-        .  .  . b9 . b9 L
-        .  b7 . .  . .  .
-        b7 .  L L  . .  b2
-      `,
+      target: '00111/01101/11001/10101/10111',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq H4/4 — faróis que dependem uns dos outros. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais.",
+      note: 'Pedras logo abaixo do mar: só quando vem a onda grande ela quebra branca em cima delas.',
+    }),
+    puzzle('beacon.cliff.3', {
+      grid: `
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  wa .  .
+        .  .  .  wa .
+      `,
+      target: '11111/10001/11001/01101/00011',
+      targetDisplay: 'world',
+      difficulty: 6,
+      note: 'Uma barra de lâmpadas que gira desenha o caminho com o rastro que deixa.',
+    }),
+    puzzle('beacon.cliff.4', {
+      grid: `
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  .  .
+      `,
+      target: '11101/10111/11000/01101/00111',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'Este farolete pisca uma vez a cada trecho reto: diz para onde vira, não quanto anda.',
+    }),
+    puzzle('beacon.cliff.5', {
+      grid: `
+        wa .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
+        .  .  .  .  .
+      `,
+      target: '10000/11100/00111/11001/01111',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'A maré cheia, mas a ressaca joga espuma em cima de algumas pedras: deduzir as que não se veem.',
+    }),
+    puzzle('beacon.cliff.6', {
+      grid: `
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  wa .
+      `,
+      target: '11100/10111/11001/01001/11011',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'A lente joga metade do desenho num muro e a outra metade noutro.',
+    }),
+  ],
+  sea: [
+    puzzle('beacon.sea.1', {
+      grid: `
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+      `,
+      target: '111000/101001/101111/100000/101111/111001',
+      targetDisplay: 'world',
+      difficulty: 8,
+      note: 'O facho do farol para e aponta cada direção, um passo de cada vez.',
+    }),
+    puzzle('beacon.sea.2', {
+      grid: `
+        .  .  .  wa .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+      `,
+      target: '000111/111001/101011/101010/100110/111100',
+      targetDisplay: 'world',
+      difficulty: 8,
+      note: 'Um farolete com a lâmpada verde queimada: os passos para leste não aparecem.',
+    }),
+    puzzle('beacon.sea.3', {
+      grid: `
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  wa .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+      `,
+      target: '011110/010011/010101/110101/100101/111101',
+      targetDisplay: 'world',
+      difficulty: 8,
+      note: 'As ondas grandes quebram nas pedras escondidas, mas a névoa cobre parte da enseada.',
+    }),
+    puzzle('beacon.sea.4', {
+      grid: `
+        .  .  .  .  .  .
+        wa .  .  .  .  .
+        .  wa .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+      `,
+      target: '111100/100111/010001/110111/101100/111000',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'Duas barras de lâmpadas girando, uma em cima da outra, cada uma com uma parte do desenho.',
+    }),
+    puzzle('beacon.sea.5', {
+      grid: `
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+      `,
+      target: '111000/101100/100101/101101/100001/111111',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'Um farolete que pisca a cada trecho reto, com a lâmpada do sul queimada.',
     }),
   ],
   heart: [
     puzzle('beacon.heart.1', {
       grid: `
-        .  . .  .  # .  .
-        .  . #  .  . .  .
-        b6 L .  .  . .  .
-        .  . .  b9 . .  L
-        b7 . .  .  . .  #
-        L  . .  .  . b4 .
-        #  . b6 .  . .  b7
+        .  .  .  .  .  .  .
+        wa .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  wa .  .  .  .
       `,
-      difficulty: 6,
-      note: "Obra-prima 1/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (3 \"e se?\" no caminho).",
+      target: '1110000/1011000/0001100/1110110/1011011/1001101/1110111',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: o facho do farol aponta para onde cada trecho reto vai — e não quanto anda.',
     }),
     puzzle('beacon.heart.2', {
       grid: `
-        .  .  b5 .  . L D
-        .  .  .  .  . # .
-        .  .  b9 .  . . .
-        b2 .  .  .  . . .
-        .  D  .  .  . . .
-        .  .  b6 #  # . .
-        .  b3 .  b2 . . .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        wa .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  wa .
       `,
-      difficulty: 6,
-      note: "Obra-prima 2/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (4 \"e se?\" no caminho).",
+      target: '0111100/1100100/1001100/0111000/1100111/1011101/1110011',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: parte das pedras do caminho aparece na maré cheia, a outra parte só com a onda grande.',
     }),
     puzzle('beacon.heart.3', {
       grid: `
-        .  . #  .  b6 .  .
-        .  . .  b8 .  .  #
-        .  . .  .  .  .  .
-        .  . .  .  .  .  .
-        .  . b7 .  .  b9 D
-        #  . #  .  .  D  .
-        b2 . .  b5 .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        wa .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  wa
       `,
-      difficulty: 7,
-      note: "Obra-prima 3/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (5 \"e se?\" no caminho).",
+      target: '1111100/1000100/1100111/0111001/1001011/1011010/1110011',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: a lente joga a parte de cima do desenho; a barra de lâmpadas desenha a de baixo.',
     }),
     puzzle('beacon.heart.4', {
       grid: `
-        .  D  L   . .   b8 .
-        .  #  .   . .   .  .
-        .  .  .   # .   .  .
-        .  .  .   . .   .  .
-        .  b9 .   . .   .  .
-        .  .  b10 . b10 .  .
-        b7 .  .   . b8  #  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  wa .
       `,
-      difficulty: 7,
-      note: "Obra-prima 4/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (5 \"e se?\" no caminho).",
+      target: '011110/110011/101101/110101/011101/000011',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: um farolete que pisca a cada trecho reto, com a lâmpada do oeste queimada.',
     }),
     puzzle('beacon.heart.5', {
       grid: `
-        # L  . # .  b6 .
-        . b5 . . .  .  b6
-        . .  . . .  b8 .
-        . .  . . b5 .  .
-        . L  . . #  .  b4
-        . D  . . #  .  .
-        . .  . . .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  wa .  .  wa
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
       `,
-      difficulty: 7,
-      note: "Obra-prima 5/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (5 \"e se?\" no caminho).",
-    }),
-    puzzle('beacon.heart.6', {
-      grid: `
-        . . b8 . b10 . .
-        . . b6 . .   . b8
-        . . .  . .   . .
-        . . L  . .   . .
-        . . .  . .   . .
-        . . .  . .   . .
-        L . b8 . .   . .
-      `,
-      difficulty: 8,
-      note: "Obra-prima 6/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (8 \"e se?\" no caminho).",
+      target: '0001111/0011001/1110011/1001110/1001001/1110001/0011111',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: a névoa cobre parte do lampejo no muro; o facho aponta os trechos retos. Só os dois juntos.',
     }),
   ],
   secret: [],
-  // </gen>
 };
 
 export default P;
+
+/** What each panel lets you see (for the world builder): '.' visible, '?' hidden. */
+export const BEACON_SEEN: Record<string, string> = {
+  "beacon.cliff.5": "...../?.?.?/...../.??../.....",
+  "beacon.sea.3": "??..?./...?../....../.??..?/....../......",
+  "beacon.heart.5": "?....../...?.??/..?.?.?/?.....?/??..??./?....../....??."
+};

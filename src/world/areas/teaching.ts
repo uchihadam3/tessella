@@ -13,12 +13,15 @@ import type { PuzzleDef } from '../../puzzle/types';
 import type { AreaId } from '../../data/areas';
 import { rng } from '../noise';
 import { audio } from '../../audio';
+import { lonePanel, pathOrder } from './desert';
 import { hoodStation, pergolaStation, cableStation, mirageStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, glintStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
 import { DESERT_SEEN } from '../../data/puzzles/mosaic';
 import { fieldStation } from './terraces';
 import { socketStation, piecesStation, placePieces, railsStation, crane, pit } from './quarry';
 import { TERRACES_SEEN } from '../../data/puzzles/measure';
 import { bedStation, twinStation, mirante } from './garden';
+import { lampStation, beamStation, tideStation, foamStation, flashWall, lensTower, trailStation, trailRotor } from './cliffs';
+import { BEACON_SEEN } from '../../data/puzzles/beacon';
 import { GARDEN_SEEN_LAYOUT } from '../../data/puzzles/contour';
 import { leavesStation, mushroomStation, birdsStation, stonesStation, antsStation, shedStation, leanStation, squirrelStation, firefliesStation, frogsStation, flockStation, flock, barkStation, dripsStation, dripsAndFliesStation, fogStation } from './grove';
 
@@ -690,50 +693,89 @@ export function buildBeacon(world: World, pm: PanelManager): AreaCtx {
   const stone = mat('beaStone', { color: '#b5b3ac', roughness: 0.92, detail: 0.28, scale: 1.2, pattern: 'blocks' });
   a.frame = mat('beaFrame', { color: '#c9c6bd', roughness: 0.85, detail: 0.2, scale: 1.4 });
   const ax = axes('beacon');
+  const L = (fw: number, side: number) => ax.at(fw, side);
+  const F = { x: ax.f.x, z: ax.f.z }, nF = { x: -ax.f.x, z: -ax.f.z }, R = { x: ax.r.x, z: ax.r.z }, nR = { x: -ax.r.x, z: -ax.r.z };
   const gp = ax.at(-30, 0);
-  const gate = gateway(a, gp.x, gp.z, ax.ang, 4.2, 6.2, stone, M.woodDark());
-  const ip = ax.at(-38, 0);
-  const intro = introRows(a, ax, ip);
-  // the main lighthouse on the cliff edge + two small ones on sea stacks
-  const L1 = ax.at(24, 6);
-  const lamps = [lighthouse(a, L1.x, L1.z, 22, a.y(L1.x, L1.z) - 0.5)];
-  for (const [fw, sd] of [[58, -30], [52, 34]] as [number, number][]) {
-    const p = ax.at(fw, sd);
-    // sea stack
-    b.batch.add(G.cyl(4, 6, 20, 9), stone, mtx(p.x, -6, p.z));
-    lamps.push(lighthouse(a, p.x, p.z, 9, 4));
-  }
-  a.onUpdate((dt, t) => lamps.forEach((l, i) => ((l.material as THREE.MeshStandardMaterial).emissiveIntensity = 2.2 + 0.8 * Math.sin(t * 1.5 + i * 2))));
+  gateway(a, gp.x, gp.z, ax.ang, 4.2, 6.2, stone, M.woodDark(), false);
+  // the great lighthouse on the cliff's edge: its lens turns once every 9 s
+  const lens = lensTower(a, L(27, 0), 22, 9);
   {
     const sp = ax.at(44, 0);
     audio.addSource('surf', sp.x, 1, sp.z, 90);
   }
-  // cliff-edge railing
-  for (let i = 0; i < 20; i++) {
-    const p = ax.at(12 + (i % 2) * 0.1, -30 + i * 3.2);
+  // a railing along the cliff's edge
+  for (let i = 0; i < 34; i++) {
+    const p = ax.at(31.5, -54 + i * 3.2), q = ax.at(31.5, -54 + (i + 1) * 3.2);
     const y = a.y(p.x, p.z);
+    if (Math.abs(-54 + i * 3.2) < 4) continue;
     b.batch.add(G.box(0.18, 1.1, 0.18), M.woodDark(), mtx(p.x, y + 0.55, p.z));
-    if (i < 19) {
-      const q = ax.at(12, -30 + (i + 1) * 3.2);
+    if (i < 33) {
       const len = Math.hypot(q.x - p.x, q.z - p.z);
       b.batch.add(G.box(0.1, 0.1, len), M.woodDark(), mtx((p.x + q.x) / 2, (y + a.y(q.x, q.z)) / 2 + 1.0, (p.z + q.z) / 2, Math.atan2(q.x - p.x, q.z - p.z)));
       a.world.collision.addBlocker({ x: (p.x + q.x) / 2, z: (p.z + q.z) / 2, hw: 0.08, hd: len / 2, rot: Math.atan2(q.x - p.x, q.z - p.z), y0: y - 1, y1: y + 1.2 });
     }
   }
-  const pr = ax.at(-16, -18);
-  const practice = arc(a, a.group('practice'), 'practice', pr.x, pr.z, 7.5, ax.ang + Math.PI * 0.2, ax.ang + Math.PI * 0.85, true);
-  const tr = ax.at(-6, 20);
-  const trial = arc(a, a.group('trial'), 'trial', tr.x, tr.z, 7, ax.ang - Math.PI * 0.85, ax.ang - Math.PI * 0.2, true);
-  // heart: a round terrace at the lighthouse foot
-  const hp = ax.at(14, 6);
+  // ── shown openly: how the cliffs tell the path ──
+  const kp = a.group('keeper');
+  const keeper = [
+    lampStation(a, kp[0], 'keeper', L(-22, -8), nF, L(-16, -8), { kind: 'steps', rose: L(-24.5, -11.5) }),
+    tideStation(a, kp[1], 'keeper', L(-21, 7.5), nF, L(-16, 12), F),
+    (() => { flashWall(a, kp[2], lens, L(-8, -18)); return lonePanel(a, kp[2], 'keeper', L(-11.5, -13), nF); })(),
+  ];
+  // ── hidden: about the cliff top ──
+  const cl = a.group('cliff');
+  const cliff = [
+    lampStation(a, cl[0], 'cliff', L(-3, 20), nF, L(2, 26), { kind: 'steps' }),
+    foamStation(a, cl[1], 'cliff', L(29.5, -16), nF, L(47, -20), F),
+    trailStation(a, cl[2], 'cliff', L(4, -21), nF, L(8, -27), nF),
+    lampStation(a, cl[3], 'cliff', L(7, 28), nF, L(12, 33), { kind: 'runs' }),
+    tideStation(a, cl[4], 'cliff', L(-9, 31), nF, L(-4, 37), F, { seen: BEACON_SEEN[cl[4].id] }),
+    (() => {
+      flashWall(a, cl[5], lens, L(-14, -32), { rows: [0, 3] });
+      flashWall(a, cl[5], lens, L(10, -44), { rows: [3, 5] });
+      return lonePanel(a, cl[5], 'cliff', L(-10, -36), nF);
+    })(),
+  ];
+  // ── the sea ──
+  const se = a.group('sea');
+  const sea = [
+    beamStation(a, se[0], 'sea', L(19, -30), nF, L(24, -36), { kind: 'steps' }),
+    lampStation(a, se[1], 'sea', L(19, 34), nF, L(24, 40), { kind: 'steps', broken: 'E' }),
+    foamStation(a, se[2], 'sea', L(29.5, 14), nF, L(49, 18), F, { cs: 2.0, seen: BEACON_SEEN[se[2].id] }),
+    trailStation(a, se[3], 'sea', L(11, 9), nF, L(15, 15), nF, 3),
+    lampStation(a, se[4], 'sea', L(-14, 44), nF, L(-9, 49), { kind: 'runs', broken: 'S' }),
+  ];
+  // ── heart: a round terrace by the lighthouse, two ways at once ──
+  const hp = ax.at(18, -4);
   const hy = a.y(hp.x, hp.z) + 0.4;
-  b.batch.add(G.cyl(8.5, 9, 1.2, 40), stone, mtx(hp.x, hy - 0.6, hp.z));
-  b.col.addFloor({ x: hp.x, z: hp.z, r: 8.5, top: hy, bottom: hy - 2 });
-  a.exclude(hp.x, hp.z, 11);
-  const heart = arc(a, a.group('heart'), 'heart', hp.x, hp.z, 5, ax.ang + Math.PI * 0.6, ax.ang + Math.PI * 1.4, true, undefined, () => hy, 6);
-  a.addTotem(hp.x - ax.r.x * 4.5, hp.z - ax.r.z * 4.5, hy);
-  const mastery = masteryArc(a, ax, -28, 4);
-  finishChain(a, [intro, practice, trial, mastery, heart], gate);
+  b.batch.add(G.cyl(6.5, 7, 1.2, 40), stone, mtx(hp.x, hy - 0.6, hp.z));
+  b.col.addFloor({ x: hp.x, z: hp.z, r: 6.5, top: hy, bottom: hy - 2 });
+  a.exclude(hp.x, hp.z, 9);
+  a.addTotem(hp.x, hp.z, hy);
+  const on = (fw: number, side: number) => L(18 + fw, -4 + side);
+  const ht = a.group('heart');
+  // (heart 2: half the path's rocks stay under water — every other one along it)
+  const h2 = ht[1];
+  const h2foam = pathOrder(h2).slice(1, -1).filter((_, k) => k % 2 === 1);
+  // the old sea stacks carry the beams of the heart
+  const stackA = L(52, -34), stackB = L(54, 30);
+  for (const p of [stackA, stackB]) b.batch.add(G.cyl(4, 6, 20, 9), stone, mtx(p.x, -12, p.z));
+  const heart = [
+    beamStation(a, ht[0], 'heart', on(-4.6, -2), nF, stackA, { kind: 'runs', y: 8, tower: 6 }),
+    tideStation(a, h2, 'heart', on(-4.6, 2.2), nF, L(2, 6), F, { cs: 1.2, foam: h2foam }),
+    (() => {
+      flashWall(a, ht[2], lens, L(-24, 26), { rows: [0, 3] });
+      trailRotor(a, ht[2], L(-2, -34), nF, { rows: [3, 7] });
+      return lonePanel(a, ht[2], 'heart', on(0, -4.8), R);
+    })(),
+    lampStation(a, ht[3], 'heart', on(0, 4.8), nR, on(3.2, 9.5), { kind: 'runs', broken: 'W' }),
+    (() => {
+      flashWall(a, ht[4], lens, L(-26, -40), { seen: BEACON_SEEN[ht[4].id] });
+      return beamStation(a, ht[4], 'heart', on(4.4, 0), F, stackB, { kind: 'runs', y: 8, tower: 6 });
+    })(),
+  ];
+  finishChain(a, [keeper, cliff, sea, heart]);
+  void M;
   return a;
 }
 

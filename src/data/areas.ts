@@ -126,9 +126,14 @@ export const AREAS: AreaSpec[] = [
   },
   {
     id: 'beacon', number: 6, name: { pt: 'Os Penhascos dos Faróis', en: 'The Lighthouse Cliffs' },
-    rule: { pt: 'Farol', en: 'Beacon' }, glyph: 'beacon',
+    rule: { pt: 'O tempo e a luz', en: 'Time and the turning light' }, glyph: 'beacon',
     lit: '#ffd66b', accent: '#f0f0f0', anchor: [286, 50], totem: true,
-    groups: OPEN_GROUPS('beacons see in lines; all light needs a source', 'beacons see each other', 'rocks and crossing beams', 'mastery'),
+    groups: [
+      { key: 'keeper', count: 3, role: 'shown openly: a lamp flashing a colour a step (a compass rose of the colours); the tide pool at high water; the lens throwing the drawing on a wall' },
+      { key: 'cliff', count: 6, role: 'a lamp with no rose; the big wave over rocks under the sea; a turning bar of lamps drawing with its trail; a lamp flashing a stretch at a time; surf over some rocks of a tide pool; the lens on two walls' },
+      { key: 'sea', count: 5, role: 'a beam pointing each way; a lamp with a broken colour; the big wave and mist; two bars of lamps; stretches and a broken colour' },
+      { key: 'heart', count: 5, role: 'two at once: the beam pointing stretches; tide and the big wave; the lens and the bar of lamps; stretches with a broken colour; mist on the wall and the beam' },
+    ],
   },
   {
     id: 'weave', number: 7, name: { pt: 'O Vale dos Moinhos', en: 'The Windmill Vale' },

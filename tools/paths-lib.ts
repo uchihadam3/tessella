@@ -10,7 +10,7 @@ import { solve } from '../src/puzzle/solver';
 import { solvePaths } from '../src/puzzle/pathsolver';
 
 /** path: W = well, 1 = path, 0 = dark. floor: read from any side. seen: '.' visible, '?' hidden */
-export type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean; measure?: Measure[]; /** the path cut into pieces: how many cells each piece has, in order from the first well */ pieces?: number[]; /** which of the pieces is missing from the place (deduce it) */ missing?: number; /** what the visible cells show: whether they are on the path (default), or only the measures */ seenShows?: 'path' | 'measure'; /** what the place shows at every cell, for the world builder (exported as <seenName>_LAYOUT) */ layout?: string; /** the layout is pieces of a way (see `layoutPaths`): checked to leave one path */ pieceLayout?: boolean };
+export type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean; measure?: Measure[]; /** the path cut into pieces: how many cells each piece has, in order from the first well */ pieces?: number[]; /** which of the pieces is missing from the place (deduce it) */ missing?: number; /** what the visible cells show: whether they are on the path (default), or only the measures */ seenShows?: 'path' | 'measure'; /** what the place shows at every cell, for the world builder (exported as <seenName>_LAYOUT) */ layout?: string; /** the layout is pieces of a way (see `layoutPaths`): checked to leave one path */ pieceLayout?: boolean; /** false: what can be seen is not meant to decide alone (checked together with something else) */ seenAlone?: boolean };
 
 /**
  * What the place gives instead of a drawing (checked to leave one answer, with `seen` if any):
@@ -84,7 +84,7 @@ for (const [group, list] of Object.entries(G)) {
         if (mw.every((k) => wells.has(k)) && !ml.every((k) => lit.has(k))) throw new Error(`${id}: the drawing can be read turned around`);
       }
     }
-    if (sp.seen && !sp.measure) {
+    if (sp.seen && !sp.measure && sp.seenAlone !== false) {
       const m = sp.seen.replace(/\//g, '');
       const partial = target.replace(/\//g, '').split('').map((c, j) => (m[j] === '?' ? '?' : c));
       const pp = Array.from({ length: def.h }, (_, y) => partial.slice(y * w, y * w + w).join('')).join('/');
@@ -261,4 +261,62 @@ export function layoutPaths(w: number, h: number, wells: [number, number], lay: 
   };
   go(-1, A);
   return count;
+}
+
+/**
+ * Signals in time (the Lighthouse Cliffs): the path told as moves from a well — N E S W, north being
+ * row 0. 'steps': one flash a step; 'runs': one flash a straight stretch (where it goes, not how
+ * far). `broken`: the moves that way are never shown.
+ */
+export type SignalKind = 'steps' | 'runs';
+export function signalOf(order: number[], w: number, kind: SignalKind, broken = ''): string {
+  let out = '', prev = '';
+  for (let k = 1; k < order.length; k++) {
+    const d = order[k] === order[k - 1] - w ? 'N' : order[k] === order[k - 1] + w ? 'S' : order[k] === order[k - 1] + 1 ? 'E' : 'W';
+    if (!(kind === 'runs' && d === prev) && d !== broken) out += d;
+    prev = d;
+  }
+  return out;
+}
+/** how many paths (up to max) give this signal read from either well; `known`: '1' on, '0' off, '?' */
+export function signalPaths(w: number, h: number, wells: [number, number], seq: string, kind: SignalKind, broken = '', known?: string, max = 2): number {
+  const found = new Set<string>();
+  const step: Record<string, number> = { N: -w, S: w, E: 1, W: -1 };
+  const nb = (i: number) => { const r = Math.floor(i / w), c = i % w; const o: number[] = []; if (r > 0) o.push(i - w); if (r < h - 1) o.push(i + w); if (c > 0) o.push(i - 1); if (c < w - 1) o.push(i + 1); return o; };
+  for (const [A, B] of [[wells[0], wells[1]], [wells[1], wells[0]]]) {
+    const on = new Uint8Array(w * h);
+    on[A] = 1;
+    const path = [A];
+    const go = (cur: number, prev: string, idx: number) => {
+      if (found.size >= max) return;
+      // next to the end: the only way on is into it
+      const mustEnd = cur !== A && nb(cur).includes(B);
+      for (const d of 'NESW') {
+        const r = Math.floor(cur / w), c = cur % w;
+        if ((d === 'N' && r === 0) || (d === 'S' && r === h - 1) || (d === 'W' && c === 0) || (d === 'E' && c === w - 1)) continue;
+        const j = cur + step[d];
+        if (on[j]) continue;
+        if (mustEnd && j !== B) continue;
+        if (known && known[j] === '0') continue;
+        const emit = (kind === 'runs' && d === prev) || d === broken ? '' : d;
+        if (emit && seq[idx] !== emit) continue;
+        const ni = idx + (emit ? 1 : 0);
+        if (j === B) {
+          if (ni !== seq.length) continue;
+          if (nb(B).some((k) => k !== cur && on[k])) continue;
+          path.push(B);
+          if (!known || [...known].every((ch, i) => ch !== '1' || path.includes(i))) found.add([...path].sort((x, y) => x - y).join(','));
+          path.pop();
+          continue;
+        }
+        if (j === wells[0] || j === wells[1]) continue;
+        if (nb(j).some((k) => k !== cur && on[k])) continue;
+        on[j] = 1; path.push(j);
+        go(j, d, ni);
+        on[j] = 0; path.pop();
+      }
+    };
+    go(A, '', 0);
+  }
+  return found.size;
 }

@@ -293,90 +293,46 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## Os Penhascos dos Faróis — Farol (58)
+## Os Penhascos dos Faróis — O tempo e a luz (19)
 
-### intro
-
-| id | tamanho | linguagens | soluções | dif. | percepção |
-|---|---|---|---|---|---|
-| beacon.intro.1 | 2×1 | Farol | 1 | 1 | Dois: o farol e mais uma luz ao lado. |
-| beacon.intro.2 | 3×1 | Farol | 1 | 1 | Dois: a luz do fim faria o farol ver três. |
-| beacon.intro.3 | 3×1 | Farol | 1 | 1 | O farol enxerga em linha: três luzes, ele incluído. |
-| beacon.intro.4 | 3×1 | Farol | 1 | 1 | O farol enxerga para os dois lados. |
-| beacon.intro.5 | 4×1 | Farol | 1 | 1 | Quatro: a fileira inteira. |
-| beacon.intro.6 | 4×1 | Farol | 1 | 1 | Quatro, olhando para os dois lados. |
-| beacon.intro.7 | 3×1 | Farol | 1 | 1 | O escuro interrompe o feixe: a luz vai para o outro lado. |
-| beacon.intro.8 | 4×1 | Farol | 1 | 1 | O escuro corta o feixe: três sem ele. |
-| beacon.intro.9 | 4×1 | Farol | 1 | 1 | Dois faróis: o de um fica sozinho. |
-| beacon.intro.10 | 3×1 | Farol | 1 | 1 | Faróis também são luz: um enxerga o outro. |
-| beacon.intro.11 | 3×1 | Farol | 1 | 1 | Toda luz precisa ser vista por um farol: o rebite exige o caminho aceso. |
-| beacon.intro.12 | 3×1 | Farol | 1 | 1 | O rebite precisa ser visto: o caminho até ele acende. |
-| beacon.intro.13 | 1×3 | Farol | 1 | 1 | Também para cima e para baixo. |
-| beacon.intro.14 | 2×2 | Farol | 1 | 1 | No quadrado: para o lado e para baixo. |
-| beacon.intro.15 | 2×2 | Farol | 1 | 1 | Do outro canto. |
-| beacon.intro.16 | 3×2 | Farol | 1 | 1 | Um farol que se vê sozinho no canto. |
-| beacon.intro.17 | 4×1 | Farol | 1 | 1 | A rocha corta o feixe: depois dela fica escuro. |
-| beacon.intro.18 | 3×3 | Farol | 1 | 1 | O farol enxerga nas quatro direções retas: a cruz. Os cantos ficam no escuro. |
-| beacon.intro.19 | 3×3 | Farol | 1 | 1 | Uma rocha bloqueia o feixe. |
-| beacon.intro.20 | 4×4 | Farol | 1 | 1 | Portão: dois faróis dividem a costa; os feixes se cruzam e contam para os dois. |
-
-### practice
+### keeper
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| beacon.practice.1 | 5×5 | Farol | 1 | 2 | seq A1/4 — toda luz precisa de uma fonte. Três faróis e três rochas. . |
-| beacon.practice.2 | 5×5 | Farol | 1 | 2 | seq A2/4 — toda luz precisa de uma fonte. Faróis que se enxergam. . |
-| beacon.practice.3 | 5×5 | Farol | 1 | 2 | seq A3/4 — toda luz precisa de uma fonte. Faróis que se enxergam. . |
-| beacon.practice.4 | 5×5 | Farol | 1 | 3 | seq A4/4 — toda luz precisa de uma fonte. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.practice.5 | 5×5 | Farol | 1 | 3 | seq B1/4 — faróis que se enxergam. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.practice.6 | 5×5 | Farol | 1 | 3 | seq B2/4 — faróis que se enxergam. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.practice.7 | 5×5 | Farol | 1 | 3 | seq B3/4 — faróis que se enxergam. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.practice.8 | 5×5 | Farol | 1 | 4 | seq B4/4 — faróis que se enxergam. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.practice.9 | 5×5 | Farol | 1 | 3 | seq C1/4 — as rochas cortam o feixe. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.practice.10 | 5×5 | Farol | 1 | 3 | seq C2/4 — as rochas cortam o feixe. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.practice.11 | 5×5 | Farol | 1 | 3 | seq C3/4 — as rochas cortam o feixe. Três faróis e quatro rochas. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.practice.12 | 5×5 | Farol | 1 | 4 | seq C4/4 — as rochas cortam o feixe. Três faróis e três rochas. Ahá: imagine uma luz ali — algum farol veria demais. |
+| beacon.keeper.1 | 4×4 | well + Placa | 1 | 3 | O farolete pisca uma cor a cada passo; a rosa dos ventos pintada no chão diz para onde vai cada cor (o norte é o alto do painel). |
+| beacon.keeper.2 | 4×4 | well + Placa | 1 | 4 | Na piscina natural a maré sobe e desce; na maré cheia só as pedras do caminho ficam de fora. |
+| beacon.keeper.3 | 4×4 | well + Placa | 1 | 4 | A lente do farol, girando, joga o desenho num muro caiado — só por um instante a cada volta. |
 
-### trial
+### cliff
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| beacon.trial.1 | 6×6 | Farol | 1 | 3 | seq D1/4 — só um farol alcança aquela luz. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende. |
-| beacon.trial.2 | 6×6 | Farol | 1 | 3 | seq D2/4 — só um farol alcança aquela luz. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende. |
-| beacon.trial.3 | 6×6 | Farol | 1 | 3 | seq D3/4 — só um farol alcança aquela luz. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende. |
-| beacon.trial.4 | 6×6 | Farol | 1 | 4 | seq D4/4 — só um farol alcança aquela luz. Quatro faróis e seis rochas. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (um "e se?" no caminho). |
-| beacon.trial.5 | 6×6 | Farol | 1 | 3 | seq E1/4 — feixes que se cruzam contam para os dois. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.trial.6 | 6×6 | Farol | 1 | 3 | seq E2/4 — feixes que se cruzam contam para os dois. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.trial.7 | 6×6 | Farol | 1 | 3 | seq E3/4 — feixes que se cruzam contam para os dois. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende. |
-| beacon.trial.8 | 6×6 | Farol | 1 | 4 | seq E4/4 — feixes que se cruzam contam para os dois. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.trial.9 | 6×6 | Farol | 1 | 3 | seq F1/4 — "e se?": um farol veria demais. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.trial.10 | 6×6 | Farol | 1 | 3 | seq F2/4 — "e se?": um farol veria demais. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.trial.11 | 6×6 | Farol | 1 | 3 | seq F3/4 — "e se?": um farol veria demais. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.trial.12 | 6×6 | Farol | 1 | 4 | seq F4/4 — "e se?": um farol veria demais. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
+| beacon.cliff.1 | 5×5 | well + Placa | 1 | 5 | Outro farolete, as mesmas cores, sem rosa dos ventos: é preciso lembrar. |
+| beacon.cliff.2 | 5×5 | well + Placa | 1 | 6 | Pedras logo abaixo do mar: só quando vem a onda grande ela quebra branca em cima delas. |
+| beacon.cliff.3 | 5×5 | well + Placa | 1 | 6 | Uma barra de lâmpadas que gira desenha o caminho com o rastro que deixa. |
+| beacon.cliff.4 | 5×5 | well + Placa | 1 | 7 | Este farolete pisca uma vez a cada trecho reto: diz para onde vira, não quanto anda. |
+| beacon.cliff.5 | 5×5 | well + Placa | 1 | 7 | A maré cheia, mas a ressaca joga espuma em cima de algumas pedras: deduzir as que não se veem. |
+| beacon.cliff.6 | 5×5 | well + Placa | 1 | 7 | A lente joga metade do desenho num muro e a outra metade noutro. |
 
-### mastery
+### sea
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| beacon.mastery.1 | 7×7 | Farol | 1 | 5 | seq G1/4 — a costa inteira: fontes, cruzamentos e rochas. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.mastery.2 | 7×7 | Farol | 1 | 5 | seq G2/4 — a costa inteira: fontes, cruzamentos e rochas. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.mastery.3 | 7×7 | Farol | 1 | 5 | seq G3/4 — a costa inteira: fontes, cruzamentos e rochas. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.mastery.4 | 7×7 | Farol | 1 | 7 | seq G4/4 — a costa inteira: fontes, cruzamentos e rochas. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.mastery.5 | 7×7 | Farol | 1 | 5 | seq H1/4 — faróis que dependem uns dos outros. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.mastery.6 | 7×7 | Farol | 1 | 5 | seq H2/4 — faróis que dependem uns dos outros. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.mastery.7 | 7×7 | Farol | 1 | 5 | seq H3/4 — faróis que dependem uns dos outros. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
-| beacon.mastery.8 | 7×7 | Farol | 1 | 6 | seq H4/4 — faróis que dependem uns dos outros. Faróis que se enxergam. Ahá: imagine uma luz ali — algum farol veria demais. |
+| beacon.sea.1 | 6×6 | well + Placa | 1 | 8 | O facho do farol para e aponta cada direção, um passo de cada vez. |
+| beacon.sea.2 | 6×6 | well + Placa | 1 | 8 | Um farolete com a lâmpada verde queimada: os passos para leste não aparecem. |
+| beacon.sea.3 | 6×6 | well + Placa | 1 | 8 | As ondas grandes quebram nas pedras escondidas, mas a névoa cobre parte da enseada. |
+| beacon.sea.4 | 6×6 | well + Placa | 1 | 9 | Duas barras de lâmpadas girando, uma em cima da outra, cada uma com uma parte do desenho. |
+| beacon.sea.5 | 6×6 | well + Placa | 1 | 9 | Um farolete que pisca a cada trecho reto, com a lâmpada do sul queimada. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| beacon.heart.1 | 7×7 | Farol | 1 | 6 | Obra-prima 1/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (3 "e se?" no caminho). |
-| beacon.heart.2 | 7×7 | Farol | 1 | 6 | Obra-prima 2/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (4 "e se?" no caminho). |
-| beacon.heart.3 | 7×7 | Farol | 1 | 7 | Obra-prima 3/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (5 "e se?" no caminho). |
-| beacon.heart.4 | 7×7 | Farol | 1 | 7 | Obra-prima 4/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (5 "e se?" no caminho). |
-| beacon.heart.5 | 7×7 | Farol | 1 | 7 | Obra-prima 5/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (5 "e se?" no caminho). |
-| beacon.heart.6 | 7×7 | Farol | 1 | 8 | Obra-prima 6/6. Faróis que se enxergam. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (8 "e se?" no caminho). |
+| beacon.heart.1 | 7×7 | well + Placa | 1 | 10 | Coração: o facho do farol aponta para onde cada trecho reto vai — e não quanto anda. |
+| beacon.heart.2 | 7×7 | well + Placa | 1 | 10 | Coração: parte das pedras do caminho aparece na maré cheia, a outra parte só com a onda grande. |
+| beacon.heart.3 | 7×7 | well + Placa | 1 | 10 | Coração: a lente joga a parte de cima do desenho; a barra de lâmpadas desenha a de baixo. |
+| beacon.heart.4 | 6×6 | well + Placa | 1 | 10 | Coração: um farolete que pisca a cada trecho reto, com a lâmpada do oeste queimada. |
+| beacon.heart.5 | 7×7 | well + Placa | 1 | 10 | Coração: a névoa cobre parte do lampejo no muro; o facho aponta os trechos retos. Só os dois juntos. |
 
 ### secret
 

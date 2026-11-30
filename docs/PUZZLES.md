@@ -402,9 +402,9 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mosaic.court.1 | 5×6 | well + Placa | 1 | 4 | Pedras saltadas num muro à beira do tanque: uma figura que para na linha d'água. O reflexo completa o caminho. |
+| mosaic.court.1 | 5×6 | well + Placa | 1 | 4 | Um muro liso à beira do tanque. Pedras quase rentes, da cor do muro, que ninguém vê de frente: só os fundos escuros delas, e só no reflexo da água. |
 | mosaic.court.2 | 5×5 | well + Placa | 1 | 5 | Uma parede rabiscada de vermelho, com pontinhos azuis. Olhando por um vidro vermelho, o vermelho some e o caminho aparece. |
-| mosaic.court.3 | 5×5 | well + Placa | 1 | 5 | Um nicho com uma lamparina e uma escultura de pedras sem forma: a sombra dela na parede é o caminho. |
+| mosaic.court.3 | 5×5 | well + Placa | 1 | 5 | Um canteiro de areia clara. Nas casas do caminho há mica: cada lasca só brilha para quem está do lado oposto ao sol, na altura certa. |
 | mosaic.court.4 | 6×6 | well + Placa | 1 | 6 | Canais d'água com comportas: a água sobe num poço e corre pelos canais abertos, até em becos sem saída. O caminho é por onde ela chega ao outro poço. |
 | mosaic.court.5 | 5×5 | well + Placa | 1 | 6 | Dois muros cheios de furos, um atrás do outro. De um único ponto, os furos do caminho se alinham e o céu aparece através deles. |
 | mosaic.court.6 | 5×5 | well + Placa | 1 | 6 | Tocos de coluna com blocos em cima, espalhados. De um único ponto, os blocos se encaixam no caminho e os tambores caídos são os poços. |

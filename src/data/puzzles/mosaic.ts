@@ -136,7 +136,7 @@ const P: AreaPuzzles = {
       target: '11000/01110/00010/00010/01110/11000',
       targetDisplay: 'world',
       difficulty: 4,
-      note: 'Pedras saltadas num muro à beira do tanque: uma figura que para na linha d\'água. O reflexo completa o caminho.',
+      note: 'Um muro liso à beira do tanque. Pedras quase rentes, da cor do muro, que ninguém vê de frente: só os fundos escuros delas, e só no reflexo da água.',
     }),
     puzzle('mosaic.court.2', {
       grid: `
@@ -162,7 +162,7 @@ const P: AreaPuzzles = {
       target: '11110/10010/10001/11001/01111',
       targetDisplay: 'world',
       difficulty: 5,
-      note: 'Um nicho com uma lamparina e uma escultura de pedras sem forma: a sombra dela na parede é o caminho.',
+      note: 'Um canteiro de areia clara. Nas casas do caminho há mica: cada lasca só brilha para quem está do lado oposto ao sol, na altura certa.',
     }),
     puzzle('mosaic.court.4', {
       grid: `

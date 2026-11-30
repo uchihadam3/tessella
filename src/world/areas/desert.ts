@@ -787,12 +787,36 @@ export function tracksStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
   return panel;
 }
 
+// ───────────────────────── still water that reflects ─────────────────────────
+
+/**
+ * A reflecting water surface that stays light: a small reflection texture, redrawn only every third
+ * frame and only while someone is near (each redraw renders the whole scene once more).
+ */
+export function lightReflector(a: AreaCtx, w: number, d: number, color: string, near = 22) {
+  const water = new Reflector(new THREE.PlaneGeometry(w, d), { textureWidth: 320, textureHeight: 320, color: new THREE.Color(color) });
+  const draw = water.onBeforeRender;
+  let frame = 0;
+  water.onBeforeRender = function (...args: Parameters<typeof draw>) {
+    if (frame++ % 3 === 0) draw.apply(this, args);
+  };
+  const cam = a.world.engine.camera;
+  let pos: THREE.Vector3 | null = null;
+  a.onUpdate(() => {
+    pos ??= water.getWorldPosition(new THREE.Vector3());
+    water.visible = Math.hypot(cam.position.x - pos.x, cam.position.z - pos.z) < near;
+  });
+  return water;
+}
+
 // ───────────────────────── half in the stone, half in the water ─────────────────────────
 
 /**
- * A pool, and rising from its far side a wall with stones jutting out of it: a figure that starts
- * at a well and stops at the waterline, meaning nothing. The water completes it — the path is the
- * stones and their reflection together (its lower half is the upper half, mirrored).
+ * A pool, and rising from its far side a plain wall. In it, over the path's cells, stones jut out a
+ * hand's breadth — sloped on top, the wall's own colour, throwing no shadow: looking at the wall
+ * there is nothing to see. Only from below can their flat dark undersides be seen — and the only
+ * place that looks at them from below is the water. (Laid out upside down, so that the reflection
+ * reads the right way up.)
  */
 export function mirrorHalfStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, toward: V2, stone: THREE.Material, y: number): Panel {
   const n = unit(toward); // the wall faces this way (towards the viewer)
@@ -807,35 +831,47 @@ export function mirrorHalfStation(a: AreaCtx, def: PuzzleDef, group: string, P: 
     a.build.batch.add(G.box(PW + 0.5, 0.4, 0.25, 0.02), stone, mtx(pc.x + n.x * s * (PD / 2 + 0.12), y + 0.2, pc.z + n.z * s * (PD / 2 + 0.12), rot));
     a.build.batch.add(G.box(0.25, 0.4, PD, 0.02), stone, mtx(pc.x + right.x * s * (PW / 2 + 0.12), y + 0.2, pc.z + right.z * s * (PW / 2 + 0.12), rot));
   }
-  const water = new Reflector(new THREE.PlaneGeometry(PW, PD), { textureWidth: 512, textureHeight: 512, color: new THREE.Color('#9fb9b6') });
+  const water = lightReflector(a, PW, PD, '#9fb9b6');
   water.rotation.order = 'YXZ';
   water.rotation.y = rot;
   water.rotation.x = -Math.PI / 2;
   water.position.set(pc.x, wy, pc.z);
   a.dynamic.add(water);
-  const cam = a.world.engine.camera;
-  a.onUpdate(() => { water.visible = Math.hypot(cam.position.x - pc.x, cam.position.z - pc.z) < 26; });
   a.world.collision.addBlocker({ x: pc.x, z: pc.z, hw: PW / 2 + 0.25, hd: PD / 2 + 0.25, rot, y0: y, y1: y + 0.4 });
   // the wall, from the water up
-  const half = Math.floor(def.h / 2);
-  const WH = half * cs + 1.0;
+  const WH = def.h * cs + 0.9;
   a.build.batch.add(G.box(PW + 0.6, WH + 0.5, 0.6, 0.02), stone, mtx(A.x - n.x * 0.3, wy - 0.5 + (WH + 0.5) / 2, A.z - n.z * 0.3, rot));
   a.world.collision.addBlocker({ x: A.x - n.x * 0.3, z: A.z - n.z * 0.3, hw: (PW + 0.6) / 2, hd: 0.3, rot, y0: y, y1: wy + WH });
   const { on } = cellsOf(def);
-  for (let r = 0; r < half; r++) for (let c = 0; c < def.w; c++) {
+  const depth = 0.24, sz = cs * 0.9;
+  // (dark only for an eye below the water — i.e. in the reflection; seen from above, wall-coloured)
+  const under = new THREE.MeshStandardMaterial({ color: '#c49a62', roughness: 1 });
+  under.onBeforeCompile = (sh) => {
+    sh.uniforms.uWater = { value: wy };
+    sh.fragmentShader = 'uniform float uWater;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.06, 0.04, 0.03), step(cameraPosition.y, uWater));');
+  };
+  under.customProgramCacheKey = () => 'underside' + wy.toFixed(2);
+  const slopeG = new THREE.PlaneGeometry(sz, Math.hypot(depth, sz)).rotateX(-Math.atan2(depth, sz));
+  for (let r = 0; r < def.h; r++) for (let c = 0; c < def.w; c++) {
     const i = r * def.w + c;
     if (!on(i)) continue;
-    const hy = wy + (half - r - 0.5) * cs;
+    // (row 0 lowest: in the water it is the one nearest the far edge — on top, as on the panel)
+    const bottom = wy + 0.15 + r * cs;
     const q = { x: A.x + right.x * (c - (def.w - 1) / 2) * cs, z: A.z + right.z * (c - (def.w - 1) / 2) * cs };
+    const u = new THREE.Mesh(flat(new THREE.PlaneGeometry(sz, depth)).rotateX(Math.PI), isWell(def, i) ? stone : under);
+    u.position.set(q.x + n.x * depth / 2, bottom, q.z + n.z * depth / 2);
+    u.rotation.y = rot;
+    a.dynamic.add(u);
     if (isWell(def, i)) {
-      const d = new THREE.Mesh(G.cyl(cs * 0.4, cs * 0.4, 0.3, 18), stone);
-      d.rotation.order = 'YXZ';
-      d.rotation.y = rot;
-      d.rotation.x = Math.PI / 2;
-      d.position.set(q.x + n.x * 0.15, hy, q.z + n.z * 0.15);
-      d.castShadow = true;
-      a.dynamic.add(d);
-    } else a.build.batch.add(G.box(cs * 0.94, cs * 0.94, 0.32, 0.03), stone, mtx(q.x + n.x * 0.15, hy, q.z + n.z * 0.15, rot));
+      const ring = new THREE.Mesh(flat(new THREE.RingGeometry(sz * 0.18, sz * 0.38, 18)).rotateX(Math.PI), under);
+      ring.position.set(q.x + n.x * depth / 2, bottom - 0.002, q.z + n.z * depth / 2);
+      ring.rotation.y = rot;
+      a.dynamic.add(ring);
+    }
+    const sl = new THREE.Mesh(slopeG, stone);
+    sl.position.set(q.x + n.x * depth / 2, bottom + sz / 2, q.z + n.z * depth / 2);
+    sl.rotation.y = rot;
+    a.dynamic.add(sl);
   }
   const panel = lonePanel(a, def, group, P, face, y);
   panel.view.root.userData.clue = { x: pc.x + n.x * (PD / 2 + 1.2), z: pc.z + n.z * (PD / 2 + 1.2), tx: A.x, tz: A.z, up: wy };
@@ -981,6 +1017,73 @@ export function redGlassStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2
   a.dynamic.add(paint);
   const panel = lonePanel(a, def, group, P, face, y);
   panel.view.root.userData.clue = { x: Gw.x - gn.x * 0.45, z: Gw.z - gn.z * 0.45, tx: Wc.x, tz: Wc.z, up: y + 1.75 };
+  return panel;
+}
+
+// ───────────────────────── the glint of mica ─────────────────────────
+
+const glintVert = /* glsl */ `
+attribute vec3 aN;
+attribute float aSeed;
+uniform vec3 uSun;
+varying float vI;
+void main() {
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vec3 V = normalize(cameraPosition - w.xyz);
+  // a flat flake throws the sun into your eye only when it lies just so between the two
+  vec3 r = reflect(-uSun, normalize(aN));
+  vI = pow(max(dot(r, V), 0.0), 260.0) * step(0.0, uSun.y);
+  vec4 mv = viewMatrix * w;
+  gl_PointSize = (1.5 + 2.5 * vI) * (30.0 / max(1.0, -mv.z));
+  gl_Position = projectionMatrix * mv;
+}`;
+const glintFrag = /* glsl */ `
+varying float vI;
+void main() {
+  vec2 c = gl_PointCoord - 0.5;
+  float d = max(0.0, 1.0 - length(c) * 2.0);
+  if (vI < 0.02) discard;
+  gl_FragColor = vec4(vec3(1.0, 0.95, 0.8) * min(vI, 1.0), d * min(1.0, vI * 1.5));
+}`;
+
+/**
+ * A bed of pale sand with two well-mouths. On the path's cells the sand is full of tiny flakes of
+ * mica (and a few elsewhere, astray): each flake throws the sun into your eye only when you stand
+ * opposite the sun, looking at it at the sun's own height. From anywhere else: plain sand.
+ */
+export function glintStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, plate: THREE.Material, y: number): Panel {
+  const v = unit(far);
+  const cs = 1.15, n = Math.max(def.w, def.h);
+  const rot = Math.atan2(-v.x, -v.z);
+  floorSlab(a.build, plate, A.x, y + 0.05, A.z, n * cs + 1, n * cs + 1, rot, 0.2, 'sand');
+  const at = frame(def.w, def.h, A, v, cs);
+  const { on, wells } = cellsOf(def);
+  for (const i of wells) wellMouth(a, stone, at(Math.floor(i / def.w), i % def.w), y + 0.05);
+  const rnd = rand(def.id.length * 61 + 3);
+  const pos: number[] = [], nor: number[] = [], seed: number[] = [];
+  const flake = (q: V2) => {
+    pos.push(q.x + (rnd() - 0.5) * cs * 0.9, y + 0.056, q.z + (rnd() - 0.5) * cs * 0.9);
+    const t = rnd() * 0.22, ph = rnd() * 6.3;
+    nor.push(Math.sin(t) * Math.cos(ph), Math.cos(t), Math.sin(t) * Math.sin(ph));
+    seed.push(rnd());
+  };
+  for (let i = 0; i < def.w * def.h; i++) {
+    const q = at(Math.floor(i / def.w), i % def.w);
+    const k = on(i) && !wells.includes(i) ? 420 : rnd() < 0.3 ? 14 : 0;
+    for (let j = 0; j < k; j++) flake(q);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('aN', new THREE.Float32BufferAttribute(nor, 3));
+  geo.setAttribute('aSeed', new THREE.Float32BufferAttribute(seed, 1));
+  const u = { uSun: { value: new THREE.Vector3(0, 1, 0) } };
+  const pts = new THREE.Points(geo, new THREE.ShaderMaterial({ uniforms: u, vertexShader: glintVert, fragmentShader: glintFrag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  pts.frustumCulled = false;
+  a.dynamic.add(pts);
+  a.onUpdate(() => u.uSun.value.copy(a.world.sky.lightDir).normalize());
+  a.exclude(A.x, A.z, (n * cs) / 2 + 1.5);
+  const panel = lonePanel(a, def, group, P, face, y);
+  panel.view.root.userData.clue = { x: A.x, z: A.z, tx: A.x, tz: A.z, sun: true };
   return panel;
 }
 
@@ -1241,14 +1344,12 @@ export function pierceStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
     const p = o.pool;
     const pc = { x: E.x + d.x * (p.from + p.to) / 2, z: E.z + d.z * (p.from + p.to) / 2 };
     const PD = p.to - p.from;
-    const water = new Reflector(new THREE.PlaneGeometry(p.width, PD), { textureWidth: 512, textureHeight: 512, color: new THREE.Color('#a3bcbc') });
+    const water = lightReflector(a, p.width, PD, '#a3bcbc');
     water.rotation.order = 'YXZ';
     water.rotation.y = rot;
     water.rotation.x = -Math.PI / 2;
     water.position.set(pc.x, p.y, pc.z);
     a.dynamic.add(water);
-    const cam = a.world.engine.camera;
-    a.onUpdate(() => { water.visible = Math.hypot(cam.position.x - pc.x, cam.position.z - pc.z) < 26; });
     for (const s of [-1, 1]) a.build.batch.add(G.box(0.3, p.y - y + 0.15, PD + 0.6), stone, mtx(pc.x + right.x * s * (p.width / 2 + 0.15), y + (p.y - y + 0.15) / 2, pc.z + right.z * s * (p.width / 2 + 0.15), rot));
     a.build.batch.add(G.box(p.width + 0.6, p.y - y + 0.15, 0.3), stone, mtx(pc.x - d.x * (PD / 2 + 0.15), y + (p.y - y + 0.15) / 2, pc.z - d.z * (PD / 2 + 0.15), rot));
     a.world.collision.addBlocker({ x: pc.x, z: pc.z, hw: p.width / 2 + 0.3, hd: PD / 2 + 0.3, rot, y0: y, y1: p.y + 0.15 });

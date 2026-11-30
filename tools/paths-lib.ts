@@ -10,7 +10,7 @@ import { solve } from '../src/puzzle/solver';
 import { solvePaths } from '../src/puzzle/pathsolver';
 
 /** path: W = well, 1 = path, 0 = dark. floor: read from any side. seen: '.' visible, '?' hidden */
-export type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean; measure?: Measure[]; /** what the visible cells show: whether they are on the path (default), or only the measures */ seenShows?: 'path' | 'measure' };
+export type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean; measure?: Measure[]; /** the path cut into pieces: how many cells each piece has, in order from the first well */ pieces?: number[]; /** which of the pieces is missing from the place (deduce it) */ missing?: number; /** what the visible cells show: whether they are on the path (default), or only the measures */ seenShows?: 'path' | 'measure' };
 
 /**
  * What the place gives instead of a drawing (checked to leave one answer, with `seen` if any):
@@ -108,6 +108,21 @@ for (const [group, list] of Object.entries(G)) {
       const same = all.solutions.filter((sol) => sig(sol) === want).length;
       if (same !== 1) throw new Error(`${id}: the measures (${sp.measure.join('+')}) allow ${same} answers among ${all.solutions.length} paths`);
     }
+    if (sp.pieces) {
+      // every path the panel allows: only one may be cut into these same pieces
+      if (sp.pieces.reduce((x, y) => x + y, 0) !== [...target].filter((c) => c === '1').length) throw new Error(`${id}: the pieces do not add up to the path`);
+      const firstWell = def.cells.findIndex((c) => c.glyph?.kind === 'well');
+      const allPieces = piecesOf(orderOf(st, w, def.h, firstWell), w, sp.pieces);
+      // (the missing piece's shape)
+      const gone = sp.missing !== undefined ? (() => { const o = orderOf(st, w, def.h, firstWell); const k0 = sp.pieces!.slice(0, sp.missing).reduce((x, y) => x + y, 0); return piecesOf(o.slice(k0, k0 + sp.pieces![sp.missing!]), w, [sp.pieces![sp.missing!]])[0]; })() : null;
+      const want = gone ? (() => { const l = [...allPieces]; l.splice(l.indexOf(gone), 1); return l; })() : allPieces;
+      const wild = sp.missing !== undefined ? sp.pieces[sp.missing] : 0;
+      const free = puzzle(id + '.free', { grid: tok.map((r) => r.join(' ')).join('\n'), difficulty: 1 });
+      const all = solvePaths(free, 400000, 60_000_000, 120_000);
+      if (!all.complete) throw new Error(`${id}: too many paths to check the pieces`);
+      const same = all.solutions.filter((sol) => sol.reduce((x, y) => x + y, 0) === st.reduce((x, y) => x + y, 0) && cutsInto(orderOf(sol, w, def.h, firstWell), w, want, wild)).length;
+      if (same !== 1) throw new Error(`${id}: the pieces fit ${same} paths among ${all.solutions.length}`);
+    }
     out += `    puzzle('${id}', {\n      grid: \`\n${grid}\n      \`,\n      target: '${target}',\n      targetDisplay: 'world',\n      difficulty: ${sp.difficulty},\n      note: '${sp.note.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}',\n    }),\n`;
   });
   out += '  ],\n';
@@ -115,4 +130,75 @@ for (const [group, list] of Object.entries(G)) {
 out += '  secret: [],\n};\n\nexport default P;\n\n/** What each panel lets you see (for the world builder): \'.\' visible, \'?\' hidden. */\nexport const ' + seenName + ': Record<string, string> = ' + JSON.stringify(Object.fromEntries(Object.entries(G).flatMap(([g, l]) => l.map((s, i) => [`${area}.${g}.${i + 1}`, s.seen ?? ''])).filter(([, v]) => v)), null, 2) + ';\n';
   writeFileSync(file, out);
   console.log('written', file);
+}
+
+/** a piece's shape, the same however it is turned or flipped */
+export function shapeKey(cells: [number, number][]): string {
+  const forms: string[] = [];
+  for (let t = 0; t < 8; t++) {
+    const pts = cells.map(([r, c]) => {
+      let [a, b] = [r, c];
+      if (t & 1) [a, b] = [b, a];
+      if (t & 2) a = -a;
+      if (t & 4) b = -b;
+      return [a, b] as [number, number];
+    });
+    const mr = Math.min(...pts.map((p) => p[0])), mc = Math.min(...pts.map((p) => p[1]));
+    forms.push(pts.map(([a, b]) => `${a - mr}.${b - mc}`).sort().join(' '));
+  }
+  return forms.sort()[0];
+}
+
+/** the cells of a path in order from a well */
+export function orderOf(lit: Uint8Array | number[], w: number, h: number, from: number): number[] {
+  const on = (r: number, c: number) => r >= 0 && r < h && c >= 0 && c < w && !!lit[r * w + c];
+  const order = [from];
+  const seen = new Set(order);
+  for (;;) {
+    const i = order[order.length - 1], r = Math.floor(i / w), c = i % w;
+    const nx = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, b]) => on(a, b)).map(([a, b]) => a * w + b).find((j) => !seen.has(j));
+    if (nx === undefined) return order;
+    order.push(nx);
+    seen.add(nx);
+  }
+}
+
+/** the multiset of piece shapes the path is cut into (sizes in order from `from`) */
+export function piecesOf(order: number[], w: number, sizes: number[]): string[] {
+  const out: string[] = [];
+  let k = 0;
+  for (const n of sizes) {
+    out.push(shapeKey(order.slice(k, k + n).map((i) => [Math.floor(i / w), i % w])));
+    k += n;
+  }
+  return out.sort();
+}
+
+/** can this path be cut, from either end, into exactly these pieces (in some order)? */
+export function cutsInto(order: number[], w: number, want: string[], wild = 0): boolean {
+  const sizes = new Map<string, number>();
+  for (const key of want) sizes.set(key, key.split(' ').length);
+  // (a missing piece: any shape of `wild` cells)
+  if (wild > 0) { want = [...want, '*']; sizes.set('*', wild); }
+  const tryFrom = (ord: number[]) => {
+    const left = [...want];
+    const rec = (k: number): boolean => {
+      if (k === ord.length) return left.length === 0;
+      const tried = new Set<string>();
+      for (let j = 0; j < left.length; j++) {
+        const key = left[j];
+        if (tried.has(key)) continue;
+        tried.add(key);
+        const n = sizes.get(key)!;
+        if (k + n > ord.length) continue;
+        if (key !== '*' && shapeKey(ord.slice(k, k + n).map((i) => [Math.floor(i / w), i % w])) !== key) continue;
+        left.splice(j, 1);
+        if (rec(k + n)) return true;
+        left.splice(j, 0, key);
+      }
+      return false;
+    };
+    return rec(0);
+  };
+  return tryFrom(order) || tryFrom([...order].reverse());
 }

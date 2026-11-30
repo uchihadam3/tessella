@@ -38,7 +38,7 @@ lugar tem as suas próprias ideias, que fazem sentido com ele e nunca repetem as
 1. **O Despertar (prólogo)** — ensina o caminho: poços, um de largura, buracos, pares de cores; e a
    primeira leitura do mundo (a luz da janela, as pedras da praia). *(feito)*
 2. **O Bosque Outonal** — tema: *a vida do bosque mostra o caminho* (folhas, bichos, árvores). *(feito)*
-3. **Os Terraços** — tema: *a medida* (números, alturas, comprimentos — deduzir).
+3. **Os Terraços** — tema: *a medida* (números, alturas, comprimentos — deduzir). *(feito)*
 4. **A Pedreira** — tema: *a pedra* (cortes, camadas, poeira, guindastes).
 5. **O Jardim de Sebes** — tema: *o jardim* (sebes, flores, ancinho, chafarizes).
 6. **O Templo das Areias** — pronto (o sol); é o nível fácil de referência.
@@ -105,3 +105,19 @@ vizinhos do caminho cada casa tem); as marcas da cheia nos muros (quantas casas 
 coluna); o arroz que cresce passo a passo (a altura conta a distância desde o poço).
 
 **Coração:** duas medidas que só juntas decidem.
+
+## A Pedreira — "as peças" (mais difícil que os terraços)
+
+O tema da Pedreira é o corte da pedra: **o caminho foi cortado em pedaços**, e cada pedaço é uma
+peça de pedra com a forma de um trecho do caminho (um reto de três, uma curva, um zigue-zague...).
+Nada desenha o caminho inteiro: é preciso achar as peças pela pedreira e montá-las na cabeça, com os
+poços e as regras do caminho — e a montagem é conferida para dar uma resposta só.
+
+**Ensino:** os encaixes vazios na parede de onde os blocos saíram (o desenho, às claras); as peças
+deitadas ao lado da moldura; os trilhos do vagonete e as agulhas (por onde o vagonete passa).
+
+**Escondidos:** peças espalhadas pela pedreira; peças empilhadas que só se separam vistas de cima;
+uma peça que falta (deduzir a última); trilhos com mais agulhas e voltas; peças de duas cores
+misturadas de dois painéis; peças no fundo do poço de água; peças penduradas no guindaste.
+
+**Coração:** peças e trilhos juntos; peças faltando e trilhos.

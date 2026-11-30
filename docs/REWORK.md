@@ -19,22 +19,38 @@ lugar tem as suas próprias ideias, que fazem sentido com ele e nunca repetem as
 - Testar cada um: foto de quem chega (não se vê) e de quem achou (dá para ler); dá para chegar a pé;
   a resposta bate com o painel.
 
-## Ordem
+## Estrutura do jogo (como o jogador avança)
+
+- **Abertas desde o começo: nove áreas.** As **oito áreas de ensino** (Bosque, Terraços, Pedreira,
+  Jardim, Templo das Areias, Penhascos, Vale dos Moinhos, Lago) — cada uma com alguns painéis que
+  ensinam o seu conceito e depois cada vez mais difícil — e **a Cidadela (9ª)**, que não ensina
+  nada: mistura os conceitos das oito **e o da 10ª**. Dá para entrar nela cedo, mas sem saber tudo
+  não se resolve.
+- **Com pelo menos sete das oito áreas acesas, abre a 10ª — a Caverna Ressonante.** Ela ensina o
+  seu próprio conceito e é o **final normal**: terminá-la fecha o jogo (o encerramento).
+- **Com o que se aprendeu na 10ª, volta-se à Cidadela** e se termina tudo lá.
+- **Terminar a Cidadela abre a 11ª, o lugar secreto — a Torre do Céu**: a mais difícil do jogo, com o
+  **final verdadeiro**.
+- Tudo muito difícil, subindo de área em área.
+
+## Ordem de trabalho
 
 1. **O Despertar (prólogo)** — ensina o caminho: poços, um de largura, buracos, pares de cores; e a
-   primeira leitura do mundo (a luz da janela, as pedras da praia).
-2. **O Bosque Outonal** — tema: *a vida do bosque mostra o caminho* (folhas, bichos, árvores).
-3. **Os Terraços** — tema: *a água dos terraços* (níveis, irrigação, névoa, colheita).
-4. **A Pedreira** — tema: *a pedra* (cortes, camadas, poeira, guindastes, ecos no poço).
-5. **O Jardim de Sebes** — tema: *o jardim* (sebes, flores, abelhas, ancinho, chafarizes).
-6. **O Templo das Areias** — pronto (o sol).
+   primeira leitura do mundo (a luz da janela, as pedras da praia). *(feito)*
+2. **O Bosque Outonal** — tema: *a vida do bosque mostra o caminho* (folhas, bichos, árvores). *(feito)*
+3. **Os Terraços** — tema: *a medida* (números, alturas, comprimentos — deduzir).
+4. **A Pedreira** — tema: *a pedra* (cortes, camadas, poeira, guindastes).
+5. **O Jardim de Sebes** — tema: *o jardim* (sebes, flores, ancinho, chafarizes).
+6. **O Templo das Areias** — pronto (o sol); é o nível fácil de referência.
 7. **Os Penhascos dos Faróis** — tema: *o tempo e a luz que gira* (feixes, marés, sinais).
 8. **O Vale dos Moinhos** — tema: *o vento* (pás paradas, cata-ventos, pipas, trigo).
-9. **O Lago Espelhado** — tema: *a água parada* (sem repetir o reflexo do deserto: refração,
-   o fundo, a névoa, as ondas).
-10. **A Cidadela** — junta as ideias de todas as áreas, duas ou três de uma vez.
-11. **A Caverna Ressonante** — o lugar secreto, o mais difícil: escuro e som.
-12. **A Torre do Céu** — o fim.
+9. **O Lago Espelhado** — tema: *a água parada* (sem repetir o reflexo do deserto).
+10. **A Caverna Ressonante (10ª)** — o seu conceito próprio; final normal.
+11. **A Cidadela (9ª)** — junta tudo, inclusive o da Caverna.
+12. **A Torre do Céu (11ª, secreta)** — a mais difícil; final verdadeiro.
+13. Ajustar o avanço no código: hoje a Caverna abre com sete totens (certo), mas o final está na Torre
+    e a Torre abre com a Cidadela — mudar para: Caverna = final normal; Cidadela abre a Torre; Torre =
+    final verdadeiro.
 
 A técnica de cada área segue a do deserto: `tools/build-<área>.ts` escreve os painéis (e confere que
 cada desenho é um caminho e, onde se vê só parte, que há uma resposta só), e as estações ficam num
@@ -71,3 +87,21 @@ de um jeito diferente.
 **Coração (dois de uma vez):** formigas sobre as pedras firmes; o esquilo que só corre se os
 pássaros estão calmos (de longe); sapos na neblina; vaga-lumes sobre as poças com gotas; o bando e as
 árvores inclinadas.
+
+## Os Terraços — "a medida" (mais difícil que o bosque)
+
+O bosque mostra o caminho; os terraços só dão **medidas**. Nada aqui desenha o caminho: o mundo dá
+números, alturas, comprimentos — e o caminho se deduz deles com as regras do caminho (um de largura,
+sem encostar, de poço a poço). Cada painel tem a sua medida, e é conferido que ela leva a uma resposta só.
+
+**Ensino:** o arrozal colhido (o desenho, às claras); os feixes nas varas (quantas casas do caminho
+em cada fileira, com metade do desenho à vista); o nível da água (as casas do caminho com a água na
+altura da marca dos poços).
+
+**Escondidos:** feixes por fileira e por coluna (sem desenho nenhum); níveis da água que diferem
+por dois dedos; os bambus do aqueduto (o comprimento de cada trecho do caminho, em ordem); os
+degraus das escadas entre os terraços (cada lance, um trecho); as mudas em cada canteiro (quantos
+vizinhos do caminho cada casa tem); as marcas da cheia nos muros (quantas casas do caminho em cada
+coluna); o arroz que cresce passo a passo (a altura conta a distância desde o poço).
+
+**Coração:** duas medidas que só juntas decidem.

@@ -7,9 +7,43 @@ import { writeFileSync } from 'node:fs';
 import { puzzle } from '../src/puzzle/board';
 import { check } from '../src/puzzle/rules';
 import { solve } from '../src/puzzle/solver';
+import { solvePaths } from '../src/puzzle/pathsolver';
 
 /** path: W = well, 1 = path, 0 = dark. floor: read from any side. seen: '.' visible, '?' hidden */
-export type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean };
+export type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean; measure?: Measure[] };
+
+/**
+ * What the place gives instead of a drawing (checked to leave one answer, with `seen` if any):
+ *   rows / cols   how many cells of the path in each row / column
+ *   runs          the lengths of the path's straight runs, in order from the first well
+ *   neighbours    for every cell, how many of its four neighbours are on the path
+ */
+export type Measure = 'rows' | 'cols' | 'runs' | 'neighbours';
+
+export function measureOf(lit: Uint8Array | number[], w: number, h: number, m: Measure, firstWell: number): string {
+  const on = (r: number, c: number) => r >= 0 && r < h && c >= 0 && c < w && !!lit[r * w + c];
+  if (m === 'rows') return Array.from({ length: h }, (_, r) => Array.from({ length: w }, (_, c) => +on(r, c)).reduce((a, b) => a + b, 0)).join(',');
+  if (m === 'cols') return Array.from({ length: w }, (_, c) => Array.from({ length: h }, (_, r) => +on(r, c)).reduce((a, b) => a + b, 0)).join(',');
+  if (m === 'neighbours') return Array.from({ length: w * h }, (_, i) => { const r = Math.floor(i / w), c = i % w; return +on(r - 1, c) + +on(r + 1, c) + +on(r, c - 1) + +on(r, c + 1); }).join('');
+  // runs: walk from the first well
+  const order = [firstWell];
+  const seen = new Set(order);
+  for (;;) {
+    const i = order[order.length - 1], r = Math.floor(i / w), c = i % w;
+    const nx = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, b]) => on(a, b)).map(([a, b]) => a * w + b).find((j) => !seen.has(j));
+    if (nx === undefined) break;
+    order.push(nx);
+    seen.add(nx);
+  }
+  const runs: number[] = [];
+  let len = 1;
+  for (let k = 2; k <= order.length; k++) {
+    const turn = k === order.length || order[k] - order[k - 1] !== order[k - 1] - order[k - 2];
+    len++;
+    if (turn) { runs.push(len); len = 1; }
+  }
+  return runs.join(',');
+}
 
 export function writeArea(area: string, header: string, G: Record<string, Spec[]>, seenName: string, file = `src/data/puzzles/${area}.ts`) {
 let out = `/**
@@ -57,6 +91,20 @@ for (const [group, list] of Object.entries(G)) {
       const p2 = puzzle(id + '.seen', { grid: tok.map((r) => r.join(' ')).join('\n'), target: pp, targetDisplay: 'world', difficulty: 1 });
       const r2 = solve(p2, { maxSolutions: 2 });
       if (r2.solutions.length !== 1) throw new Error(`${id}: what can be seen allows ${r2.solutions.length} answers`);
+    }
+    if (sp.measure) {
+      // every path the panel allows (with what can be seen fixed): only one may give these measures
+      const m = (sp.seen ?? '').replace(/\//g, '');
+      const partial = sp.seen ? target.replace(/\//g, '').split('').map((c, j) => (m[j] === '?' ? '?' : c)) : null;
+      const pp = partial ? Array.from({ length: def.h }, (_, y) => partial.slice(y * w, y * w + w).join('')).join('/') : undefined;
+      const free = puzzle(id + '.free', { grid: tok.map((r) => r.join(' ')).join('\n'), ...(pp ? { target: pp, targetDisplay: 'world' as const } : {}), difficulty: 1 });
+      const all = solvePaths(free, 400000, 60_000_000, 120_000);
+      if (!all.complete) throw new Error(`${id}: too many paths to check the measures`);
+      const firstWell = def.cells.findIndex((c) => c.glyph?.kind === 'well');
+      const sig = (lit: Uint8Array | number[]) => sp.measure!.map((ms) => measureOf(lit, w, def.h, ms, firstWell)).join('|');
+      const want = sig(st);
+      const same = all.solutions.filter((sol) => sig(sol) === want).length;
+      if (same !== 1) throw new Error(`${id}: the measures (${sp.measure.join('+')}) allow ${same} answers among ${all.solutions.length} paths`);
     }
     out += `    puzzle('${id}', {\n      grid: \`\n${grid}\n      \`,\n      target: '${target}',\n      targetDisplay: 'world',\n      difficulty: ${sp.difficulty},\n      note: '${sp.note.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}',\n    }),\n`;
   });

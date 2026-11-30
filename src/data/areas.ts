@@ -93,9 +93,14 @@ export const AREAS: AreaSpec[] = [
   },
   {
     id: 'mold', number: 3, name: { pt: 'A Pedreira', en: 'The Quarry' },
-    rule: { pt: 'Forma', en: 'Mold' }, glyph: 'mold',
+    rule: { pt: 'As peças', en: 'The pieces' }, glyph: 'mold',
     lit: '#f5ecd7', accent: '#c9a46b', anchor: [75, -207], totem: true,
-    groups: OPEN_GROUPS('regions have shape; orientation; dark molds; free molds', 'interlocking', 'pentominoes', 'mastery'),
+    groups: [
+      { key: 'face', count: 3, role: 'shown openly: the sockets the blocks left in the face; pieces lying by an empty tray; the mine cart\'s rails and switches' },
+      { key: 'floor', count: 6, role: 'find the pieces: scattered; giant among the quarry\'s blocks; rails with dead ends; flush in a floor; leaning against a face; hanging from a crane' },
+      { key: 'pit', count: 5, role: 'under the pit\'s water; one missing; a big rail net; giant and one missing; hanging over a pit' },
+      { key: 'heart', count: 5, role: 'far apart and one missing; some sunk, some hanging; the biggest rails; giant and flush; all over the quarry and one missing' },
+    ],
   },
   {
     id: 'contour', number: 4, name: { pt: 'O Jardim de Sebes', en: 'The Hedge Garden' },

@@ -434,7 +434,13 @@ export const groundY = (a: AreaCtx, x: number, z: number) => a.world.collision.g
 
 /** a lone panel (its drawing is somewhere around it), turned towards `face` */
 export function lonePanel(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, y?: number): Panel {
-  return a.panel(def, { x: P.x, z: P.z, ...(y !== undefined ? { y } : {}), yaw: yawToward(P.x, P.z, P.x + face.x, P.z + face.z) }, group);
+  // (on a slope: stand on the highest ground under the pedestal, so no edge sinks into it)
+  if (y === undefined) {
+    y = -Infinity;
+    for (const dx of [-0.7, 0, 0.7]) for (const dz of [-0.7, 0, 0.7]) y = Math.max(y, a.world.collision.groundAt(P.x + dx, P.z + dz, 9999)[0]);
+    y += 0.02;
+  }
+  return a.panel(def, { x: P.x, z: P.z, y, yaw: yawToward(P.x, P.z, P.x + face.x, P.z + face.z) }, group);
 }
 
 /** the cells of the path in order, from one well to the other (the first well found is the start) */

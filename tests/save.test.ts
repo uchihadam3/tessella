@@ -51,10 +51,10 @@ test('an old save keeps its progress when the introductions grow to 20 panels', 
 test('a finished desert stays finished when its series become scenery puzzles', () => {
   const old = newSave(0) as unknown as { version: number; panels: Record<string, { s?: string; done?: number }> };
   old.version = 3;
-  old.panels = { 'mosaic.practice.1': { s: '0101', done: 1 }, 'mosaic.heart.6': { done: 1 }, 'mold.practice.2': { done: 1 } };
+  old.panels = { 'mosaic.practice.1': { s: '0101', done: 1 }, 'mosaic.heart.6': { done: 1 }, 'contour.practice.2': { done: 1 } };
   const back = saveFromCode(JSON.stringify(old))!;
   assert(back.version >= 4, 'v4');
   assert(!back.panels['mosaic.practice.1'] && !back.panels['mosaic.heart.6'], 'old desert series gone');
   assert(back.panels['mosaic.court.4']?.done && back.panels['mosaic.heart.3']?.done, 'new desert puzzles solved');
-  assert(back.panels['mold.practice.2']?.done, 'other places untouched');
+  assert(back.panels['contour.practice.2']?.done, 'other places untouched');
 });

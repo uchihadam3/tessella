@@ -1,680 +1,276 @@
-/** A Pedreira — Forma: a região do molde tem exatamente aquela forma (anel = pode girar). */
+/**
+ * A Pedreira — as peças. Cada painel é um caminho de luz entre os seus dois poços; aqui o caminho foi
+ * cortado em peças de pedra, espalhadas pela pedreira, que é preciso achar e montar na cabeça.
+ * (gerado por tools/build-quarry.ts)
+ */
 import { puzzle } from '../../puzzle/board';
 import type { AreaPuzzles } from './types';
 
 const P: AreaPuzzles = {
-  // <hand>
-  intro: [
-    puzzle('mold.intro.1', {
+  face: [
+    puzzle('mold.face.1', {
       grid: `
-        fA .
-      `,
-      shapes: { A: 'x' },
-      difficulty: 1,
-      note: 'A forma é um quadradinho só: o vizinho fica do outro lado.',
-    }),
-    puzzle('mold.intro.2', {
-      grid: `
-        fA . .
-      `,
-      shapes: { A: 'xx' },
-      difficulty: 3,
-      note: 'A região do molde tem a forma desenhada: um dominó.',
-    }),
-    puzzle('mold.intro.3', {
-      grid: `
-        fA .  .  fA
-      `,
-      shapes: { A: 'xx' },
-      difficulty: 1,
-      note: 'Dois moldes iguais: dois dominós, um na luz, outro na sombra.',
-    }),
-    puzzle('mold.intro.4', {
-      grid: `
-        fI . . .
-      `,
-      shapes: { I: 'xxx' },
-      difficulty: 1,
-      note: 'Uma barra de três: o quarto ladrilho não faz parte dela.',
-    }),
-    puzzle('mold.intro.5', {
-      grid: `
-        fV .
-        .  .
-      `,
-      shapes: { V: 'x/x' },
-      difficulty: 1,
-      note: 'Em pé: o dominó desenhado na vertical.',
-    }),
-    puzzle('mold.intro.6', {
-      grid: `
-        .  fV .
-        .  .  .
-      `,
-      shapes: { V: 'x/x' },
-      difficulty: 1,
-      note: 'O dominó em pé no meio; os lados do outro lado.',
-    }),
-    puzzle('mold.intro.7', {
-      grid: `
-        fB .
-        .  .
-      `,
-      shapes: { B: 'x./xx' },
-      difficulty: 3,
-      note: 'Um L de três.',
-    }),
-    puzzle('mold.intro.8', {
-      grid: `
-        fB .
-        .  .
-      `,
-      shapes: { B: 'xx/x.' },
-      difficulty: 1,
-      note: 'O mesmo L, virado de outro jeito: a forma desenhada manda.',
-    }),
-    puzzle('mold.intro.9', {
-      grid: `
-        . fT .
-        . .  .
-      `,
-      shapes: { T: 'xxx/.x.' },
-      difficulty: 3,
-      note: 'A orientação importa: o T de cabeça para baixo não serve.',
-    }),
-    puzzle('mold.intro.10', {
-      grid: `
-        fA .
-        .  fA
-      `,
-      shapes: { A: 'x' },
-      difficulty: 1,
-      note: 'Dois quadradinhos sozinhos, em cantos opostos.',
-    }),
-    puzzle('mold.intro.11', {
-      grid: `
-        fA .  .
-        .  .  .
-      `,
-      shapes: { A: 'xx/xx' },
-      difficulty: 1,
-      note: 'Um quadrado de quatro; a coluna que sobra fica do outro lado.',
-    }),
-    puzzle('mold.intro.12', {
-      grid: `
-        L fA . L
-      `,
-      shapes: { A: 'x' },
-      difficulty: 1,
-      note: 'Entre rebites acesos, o molde de um fica na sombra — e o vizinho acende para deixá-lo sozinho.',
-    }),
-    puzzle('mold.intro.13', {
-      grid: `
-        L . L
-        . fO .
-        . . L
-      `,
-      shapes: { O: 'xx/xx' },
-      difficulty: 4,
-      note: 'Os rebites acesos não deixam o quadrado ser luz: o molde se esculpe na sombra.',
-    }),
-    puzzle('mold.intro.14', {
-      grid: `
-        fA #  fA
-        L  .  L
-      `,
-      shapes: { A: 'x/x' },
-      difficulty: 1,
-      note: 'O buraco separa: cada dominó em pé do seu lado.',
-    }),
-    puzzle('mold.intro.15', {
-      grid: `
-        fA .  #
-        .  .  .
-      `,
-      shapes: { A: 'xx/.x' },
-      difficulty: 1,
-      note: 'O gancho dobra junto ao buraco.',
-    }),
-    puzzle('mold.intro.16', {
-      grid: `
-        fA .  fB
-        .  .  .
-      `,
-      shapes: { A: 'x/x', B: 'xx/x.' },
-      difficulty: 1,
-      note: 'Duas formas diferentes dividem o painel.',
-    }),
-    puzzle('mold.intro.17', {
-      grid: `
-        fL . .
-        .  . .
-        .  . fI
-      `,
-      shapes: { L: 'x../xxx', I: 'xxx' },
-      difficulty: 3,
-      note: 'Duas peças que se encaixam: uma na luz, outra na sombra.',
-    }),
-    puzzle('mold.intro.18', {
-      grid: `
-        fA* .
-        D   L
-      `,
-      shapes: { A: 'xx' },
-      difficulty: 1,
-      note: 'O anel em volta deixa girar: o dominó deitado cabe em pé.',
-    }),
-    puzzle('mold.intro.19', {
-      grid: `
-        #  . .
-        fS* . .
-        .  . #
-      `,
-      shapes: { S: 'xx./.xx' },
-      difficulty: 3,
-      note: 'O anel em volta do molde deixa girar: a forma desenhada não cabe, a girada sim.',
-    }),
-    puzzle('mold.intro.20', {
-      grid: `
-        fI .  .  .
+        .  wa .  .
+        .  .  wa .
         .  .  .  .
-        fT .  .  .
-        .  .  fO .
+        .  .  .  .
       `,
-      shapes: { I: 'xxxx', T: 'xxx/.x.', O: 'x' },
+      target: '1100/1010/1010/1110',
+      targetDisplay: 'world',
+      difficulty: 3,
+      note: 'Na parede da pedreira, os encaixes vazios de onde os blocos saíram: o desenho, às claras (os poços são furos de broca).',
+    }),
+    puzzle('mold.face.2', {
+      grid: `
+        .  .  .  .
+        .  .  .  wa
+        .  .  wa .
+        .  .  .  .
+      `,
+      target: '0111/1101/1010/1110',
+      targetDisplay: 'world',
       difficulty: 4,
-      note: 'Portão: a barra só deita no topo; o T, preso na beira, só cabe de um jeito — e a pedra sozinha fica cercada por ele.',
+      note: 'Ao lado de uma moldura vazia, as peças cortadas do caminho, deitadas: montar (os poços estão furados nelas).',
+    }),
+    puzzle('mold.face.3', {
+      grid: `
+        .  .  wa .
+        .  wa .  .
+        .  .  .  .
+        .  .  .  .
+      `,
+      target: '0011/1101/1011/1110',
+      targetDisplay: 'world',
+      difficulty: 4,
+      note: 'Os trilhos do vagonete e as agulhas: do poço onde está o vagonete, seguir por onde as agulhas mandam até o outro.',
     }),
   ],
-  // </hand>
-  // <gen> (generated by tools/gen-content.ts — do not edit by hand)
-  practice: [
-    puzzle('mold.practice.1', {
+  floor: [
+    puzzle('mold.floor.1', {
       grid: `
-        .  fA .  .
-        .  #  .  .
-        fA .  .  fB
-        fA .  fA fA
+        wa .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
+        .  .  .  .  .
       `,
-      shapes: {A: 'x',B: 'x./xx/.x'},
-      difficulty: 4,
-      note: "seq A1/4 — só existe um encaixe. Três moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: só existe um encaixe para o molde.",
+      target: '10000/11110/00011/11101/00111',
+      targetDisplay: 'world',
+      difficulty: 5,
+      note: 'As peças espalhadas pelo chão da pedreira, longe umas das outras.',
     }),
-    puzzle('mold.practice.2', {
+    puzzle('mold.floor.2', {
       grid: `
-        .  .  fA fB .
-        .  .  fB .  .
-        fB .  .  .  fB
-        .  .  .  fC .
-        .  fD .  .  .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      shapes: {A: 'xx/x.',B: 'x',C: '.x/xx',D: 'xx'},
+      target: '00111/00100/01101/01001/01111',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq A2/4 — só existe um encaixe. Quatro moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: só existe um encaixe para o molde; (um \"e se?\" no caminho).",
+      note: 'Os blocos gigantes do chão da pedreira, que pareciam enfeite, são as peças — em tamanho grande.',
     }),
-    puzzle('mold.practice.3', {
-      grid: `
-        .  .  fA .  fA
-        fA .  .  .  .
-        .  .  .  fB .
-        .  .  .  .  fC
-        .  fD .  .  .
-      `,
-      shapes: {A: 'x',B: 'xx',C: 'xx/xx',D: 'x./x./xx'},
-      difficulty: 6,
-      note: "seq A3/4 — só existe um encaixe. Dois moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde.",
-    }),
-    puzzle('mold.practice.4', {
-      grid: `
-        .  .  . . fA
-        .  .  . . .
-        .  .  . . fB
-        .  fC . . .
-        fD .  . . fE
-      `,
-      shapes: {A: 'xxxx',B: 'x/x',C: 'xx/xx',D: 'xx',E: 'x'},
-      difficulty: 6,
-      note: "seq A4/4 — só existe um encaixe. Dois moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); (um \"e se?\" no caminho).",
-    }),
-    puzzle('mold.practice.5', {
+    puzzle('mold.floor.3', {
       grid: `
         .  .  .  .  .
-        .  fA fB .  fB
-        fC .  .  .  .
-        .  .  .  fB fB
-        .  fB .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  wa .  .
+        .  wa .  .  .
       `,
-      shapes: {A: 'xxx/.x.',B: 'x',C: 'x/x'},
-      difficulty: 4,
-      note: "seq B1/4 — a forma esculpida na sombra. Três moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída.",
-    }),
-    puzzle('mold.practice.6', {
-      grid: `
-        fA .  . .  fB
-        .  fB . .  fB
-        #  fB . .  fB
-        fC .  . fD .
-        .  .  . .  #
-      `,
-      shapes: {A: 'xx/x.',B: 'x',C: 'x/x',D: 'xx/xx'},
+      target: '00000/01110/11010/10110/11000',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq B2/4 — a forma esculpida na sombra. Seis moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída.",
+      note: 'Mais trilhos e mais agulhas, com voltas que não levam a lugar nenhum.',
     }),
-    puzzle('mold.practice.7', {
+    puzzle('mold.floor.4', {
       grid: `
-        .  fA . .  .
-        .  .  . .  .
-        .  #  . .  fB
-        fC .  . fD .
-        .  fC . .  fC
+        .  .  .  .  .
+        .  .  .  wa .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  wa
       `,
-      shapes: {A: 'xx/x./x.',B: 'xx/.x/.x',C: 'x',D: '.x/xx'},
+      target: '01110/01010/11000/10111/11101',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq B3/4 — a forma esculpida na sombra. Quatro moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; (2 \"e se?\" no caminho).",
+      note: 'As peças estão no piso, rentes, de um mármore quase igual: só os contornos as separam.',
     }),
-    puzzle('mold.practice.8', {
+    puzzle('mold.floor.5', {
       grid: `
-        .  . .  fA .
-        .  . fB .  .
-        .  . .  fC #
-        fD . .  .  fE
-        .  . fC .  .
+        .  .  .  .  .
+        .  .  .  wa .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      shapes: {A: 'xx./.xx',B: 'x./xx',C: 'x',D: 'xx',E: 'x/x'},
-      difficulty: 6,
-      note: "seq B4/4 — a forma esculpida na sombra. Cinco moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário).",
+      target: '11100/10110/10001/11011/01110',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'As peças encostadas em pé num paredão, uma atrás da outra, quase escondidas.',
     }),
-    puzzle('mold.practice.9', {
+    puzzle('mold.floor.6', {
       grid: `
-        .  .  fA fB
-        fA .  .  .
-        #  .  .  .
-        .  fC .  fA
+        wa .  .  .  .
+        .  .  .  wa .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      shapes: {A: 'x',B: '.x/xx',C: 'xx'},
-      difficulty: 4,
-      note: "seq C1/4 — a peça incompleta só tem uma saída. Quatro moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: só existe um encaixe para o molde.",
-    }),
-    puzzle('mold.practice.10', {
-      grid: `
-        .  fA . .  fA
-        .  fB . fA .
-        fC .  . #  .
-        .  .  # .  .
-        .  fA . .  fD
-      `,
-      shapes: {A: 'x',B: 'x./xx/.x',C: 'x./xx/x.',D: 'x/x/x'},
-      difficulty: 6,
-      note: "seq C2/4 — a peça incompleta só tem uma saída. Cinco moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário).",
-    }),
-    puzzle('mold.practice.11', {
-      grid: `
-        fA .  .  .  fB
-        .  .  .  #  fC
-        .  fD .  .  .
-        fD .  .  fD fC
-        .  .  fD #  .
-      `,
-      shapes: {A: 'xxx',B: 'xx',C: 'x/x',D: 'x'},
-      difficulty: 6,
-      note: "seq C3/4 — a peça incompleta só tem uma saída. Seis moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário).",
-    }),
-    puzzle('mold.practice.12', {
-      grid: `
-        .  .  .  . .
-        fA .  .  . fB
-        .  .  .  . .
-        .  .  fC . fD
-        .  fA .  . .
-      `,
-      shapes: {A: 'xx',B: 'xxx/..x',C: 'x',D: 'x/x/x'},
-      difficulty: 6,
-      note: "seq C4/4 — a peça incompleta só tem uma saída. Três moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída; (um \"e se?\" no caminho).",
+      target: '10000/11010/01011/01101/00111',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'As peças penduradas nos guindastes, girando devagar no alto.',
     }),
   ],
-  trial: [
-    puzzle('mold.trial.1', {
+  pit: [
+    puzzle('mold.pit.1', {
       grid: `
-        .  fA  .  fA .  fA
-        .  .   fA .  .  .
-        .  fB* .  .  fA .
-        .  .   fA #  .  .
-        fA .   .  .  fC .
+        .  wa .  .  .
+        .  .  wa .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      shapes: {A: 'x',B: 'xx',C: '..x/xxx'},
-      difficulty: 5,
-      note: "seq D1/4 — o anel deixa girar — mas só um giro cabe. Um molde que gira. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde.",
-    }),
-    puzzle('mold.trial.2', {
-      grid: `
-        .  fA .  fB* fA .
-        .  .  .  .   .  .
-        .  .  .  fA  #  fA
-        fA fC #  .   .  fD
-        .  .  fA .   .  .
-      `,
-      shapes: {A: 'x',B: 'xx',C: '.x/xx/.x',D: 'xx/.x'},
-      difficulty: 6,
-      note: "seq D2/4 — o anel deixa girar — mas só um giro cabe. Um molde que gira e quatro moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde.",
-    }),
-    puzzle('mold.trial.3', {
-      grid: `
-        .  # .   fA . fB*
-        fC . fA  .  . .
-        .  . .   .  . .
-        fA . .   .  . fD*
-        #  . fE* .  . .
-      `,
-      shapes: {A: 'x',B: 'xx/.x/.x',C: 'x../xx./.xx',D: '.x/xx',E: '.xx/xx.'},
-      difficulty: 8,
-      note: "seq D3/4 — o anel deixa girar — mas só um giro cabe. Três moldes que giram e quatro moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); (2 \"e se?\" no caminho).",
-    }),
-    puzzle('mold.trial.4', {
-      grid: `
-        .   .  .  . .  .
-        fA* .  .  . .  fB
-        .   .  .  . fC .
-        .   fD fE # fE .
-        .   #  .  . fC .
-      `,
-      shapes: {A: 'xx/x.',B: 'xx/.x',C: 'x',D: 'x./xx/x.',E: '.x/xx/.x'},
-      difficulty: 8,
-      note: "seq D4/4 — o anel deixa girar — mas só um giro cabe. Um molde que gira e cinco moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde.",
-    }),
-    puzzle('mold.trial.5', {
-      grid: `
-        fA . . fA fA .
-        fA . . fA #  #
-        .  . . .  fA .
-        .  . . .  fA .
-        fB . . .  fC .
-      `,
-      shapes: {A: 'x',B: '.x/.x/xx',C: 'x./xx'},
-      difficulty: 5,
-      note: "seq E1/4 — na luz o molde não cabe. Seis moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário).",
-    }),
-    puzzle('mold.trial.6', {
-      grid: `
-        .  .  fA .  . #
-        .  .  .  .  . fB
-        fC .  .  fD . .
-        fD #  .  #  . .
-        .  fD fD .  . .
-      `,
-      shapes: {A: 'xx',B: '.x/xx/xx',C: 'x/x/x',D: 'x'},
-      difficulty: 6,
-      note: "seq E2/4 — na luz o molde não cabe. Três moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída.",
-    }),
-    puzzle('mold.trial.7', {
-      grid: `
-        .  . .   . . .
-        fA . fB* . . .
-        .  . .   . # fC
-        .  . fD  . . .
-        fE . .   . . .
-      `,
-      shapes: {A: 'x./x./xx',B: 'xxxx/.x..',C: '..x/xxx/.x.',D: 'x./xx',E: 'x'},
+      target: '11000/10100/10110/11010/01110',
+      targetDisplay: 'world',
       difficulty: 7,
-      note: "seq E3/4 — na luz o molde não cabe. Um molde que gira e um molde esculpido na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); (um \"e se?\" no caminho).",
+      note: 'As peças no fundo do poço alagado da pedreira, vistas através da água.',
     }),
-    puzzle('mold.trial.8', {
+    puzzle('mold.pit.2', {
       grid: `
-        fA .  . .  fB .
-        .  .  . .  .  fC
-        .  .  . .  .  .
-        .  .  . fD .  .
-        .  fE . .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
+        .  .  .  .  wa
       `,
-      shapes: {A: 'x./xx/xx',B: 'xx/.x/.x',C: '.x/.x/.x/xx',D: 'xx../.xxx',E: 'xx./xxx'},
+      target: '11111/10001/10111/10100/00111',
+      targetDisplay: 'world',
       difficulty: 8,
-      note: "seq E4/4 — na luz o molde não cabe. Dois moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída.",
+      note: 'Falta uma peça: as outras estão ali, e a que falta se deduz.',
     }),
-    puzzle('mold.trial.9', {
+    puzzle('mold.pit.3', {
       grid: `
-        fA . .  .  .
-        .  . .  .  .
-        .  . .  .  fB
-        fC . .  fC #
-        .  . fC .  fC
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  wa .  .  .  .
+        .  .  .  .  .  wa
+        .  .  .  .  .  .
       `,
-      shapes: {A: 'xx/xx/.x',B: 'xx/.x/.x',C: 'x'},
-      difficulty: 5,
-      note: "seq F1/4 — um encaixe decide o outro. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário).",
-    }),
-    puzzle('mold.trial.10', {
-      grid: `
-        .   . .  fA . fB
-        .   . .  .  . .
-        .   . fB fB . .
-        fC* . .  .  # fB
-        .   . fB .  . fB
-        fB  . fB fD . .
-      `,
-      shapes: {A: 'xx/.x',B: 'x',C: 'x/x/x/x',D: 'xx'},
-      difficulty: 6,
-      note: "seq F2/4 — um encaixe decide o outro. Um molde que gira e sete moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde; (um \"e se?\" no caminho).",
-    }),
-    puzzle('mold.trial.11', {
-      grid: `
-        fA .  . fB . .
-        #  .  . .  . fA
-        .  .  . .  . .
-        #  .  . .  . fC
-        fD .  # .  . .
-        .  fA . fA . .
-      `,
-      shapes: {A: 'x',B: 'xx/xx',C: '.x/xx/.x',D: '.x/.x/xx/x.'},
+      target: '000111/001101/011011/010110/000101/000111',
+      targetDisplay: 'world',
       difficulty: 8,
-      note: "seq F3/4 — um encaixe decide o outro. Três moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); (2 \"e se?\" no caminho).",
+      note: 'Uma rede grande de trilhos, muitas agulhas, voltas.',
     }),
-    puzzle('mold.trial.12', {
+    puzzle('mold.pit.4', {
       grid: `
-        .  fA* .  .  fB .
-        .  .   .  .  .  #
-        .  .   .  .  .  .
-        .  .   .  .  .  fC
-        .  .   .  fD .  .
-        fE .   fC .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  wa .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      shapes: {A: 'x../x../xxx',B: 'xxx/xx.',C: 'x',D: 'xx/.x',E: 'x/x'},
-      difficulty: 8,
-      note: "seq F4/4 — um encaixe decide o outro. Um molde que gira e um molde esculpido na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; (3 \"e se?\" no caminho).",
-    }),
-  ],
-  mastery: [
-    puzzle('mold.mastery.1', {
-      grid: `
-        .   .   fA .  fB .
-        fC* .   fA .  fA .
-        #   fD* .  .  .  fA
-        .   .   .  fA .  .
-        .   .   .  #  fA .
-        .   fE* .  .  fA .
-      `,
-      shapes: {A: 'x',B: 'xx/.x',C: 'xx',D: 'x/x/x',E: 'x./x./xx'},
-      difficulty: 6,
-      note: "seq G1/4 — pentominós que giram, na luz e na sombra. Três moldes que giram e seis moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde.",
-    }),
-    puzzle('mold.mastery.2', {
-      grid: `
-        .  .  .  .   fA .
-        .  .  fB .   .  .
-        .  fC .  .   fA fA
-        #  .  fA .   .  .
-        .  fA .  .   .  fA
-        fA .  .  fD* .  fA
-      `,
-      shapes: {A: 'x',B: 'xx/x.',C: 'x./xx',D: 'xx'},
-      difficulty: 7,
-      note: "seq G2/4 — pentominós que giram, na luz e na sombra. Um molde que gira e oito moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída; (um \"e se?\" no caminho).",
-    }),
-    puzzle('mold.mastery.3', {
-      grid: `
-        .  .   fA .  . fA
-        .  .   .  .  . .
-        fB .   fC .  . fD
-        .  .   .  .  . .
-        .  .   .  fA . .
-        .  fE* .  .  . fA
-      `,
-      shapes: {A: 'x',B: 'x/x/x',C: 'xx./.xx/..x',D: '.x/.x/xx',E: 'xx'},
-      difficulty: 8,
-      note: "seq G3/4 — pentominós que giram, na luz e na sombra. Um molde que gira e seis moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída; (3 \"e se?\" no caminho).",
-    }),
-    puzzle('mold.mastery.4', {
-      grid: `
-        .  .  . .  . fA*
-        fB .  . .  . #
-        #  fC . .  . fA
-        .  .  # fD . .
-        fC .  # .  . .
-        .  fA . .  . fE
-      `,
-      shapes: {A: 'xx',B: 'xxx/..x',C: 'x',D: 'x/x/x',E: 'x/x'},
-      difficulty: 8,
-      note: "seq G4/4 — pentominós que giram, na luz e na sombra. Um molde que gira e três moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde; (um \"e se?\" no caminho).",
-    }),
-    puzzle('mold.mastery.5', {
-      grid: `
-        fA . fB* .  .  . fA
-        fA . .   .  .  . fA
-        fC . fA  .  .  . fA
-        .  . #   fD .  . .
-        .  . .   .  .  . .
-        .  . fA  .  fB . fA
-      `,
-      shapes: {A: 'x',B: 'xx',C: 'x./x./xx',D: '.x/xx'},
-      difficulty: 6,
-      note: "seq H1/4 — a pedreira inteira: encaixe por exclusão. Um molde que gira e nove moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída.",
-    }),
-    puzzle('mold.mastery.6', {
-      grid: `
-        .  . fA .  #  .  .
-        fA . .  .  .  fA fB
-        .  . fA fA .  .  fC
-        fD . .  .  fA #  .
-        fA . .  .  .  .  fE
-        .  . .  fA .  .  .
-      `,
-      shapes: {A: 'x',B: 'xx/.x',C: 'x/x',D: 'xx./.xx',E: '.x/xx'},
-      difficulty: 6,
-      note: "seq H2/4 — a pedreira inteira: encaixe por exclusão. Cinco moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: só existe um encaixe para o molde; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário).",
-    }),
-    puzzle('mold.mastery.7', {
-      grid: `
-        .  .  .  fA .   . .
-        .  .  .  .  fB  . .
-        fC .  fC .  .   . .
-        #  .  .  .  fD* . .
-        .  fE .  .  .   . .
-        .  .  .  fC .   . fC
-      `,
-      shapes: {A: 'xxx/..x',B: 'x../xxx/.x.',C: 'x',D: 'x./xx/.x',E: 'xxx'},
-      difficulty: 8,
-      note: "seq H3/4 — a pedreira inteira: encaixe por exclusão. Um molde que gira e um molde esculpido na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída; (2 \"e se?\" no caminho).",
-    }),
-    puzzle('mold.mastery.8', {
-      grid: `
-        .  fA .  . fB .   .
-        .  .  fB . .  fA* .
-        .  fB .  . .  .   .
-        #  .  .  . .  fC* .
-        fD .  fE . .  .   fF
-        .  .  .  . fB .   .
-      `,
-      shapes: {A: 'xx',B: 'x',C: 'xxx',D: 'x./xx',E: 'xx/.x',F: 'x/x'},
+      target: '000111/111101/100011/101100/100100/111100',
+      targetDisplay: 'world',
       difficulty: 9,
-      note: "seq H4/4 — a pedreira inteira: encaixe por exclusão. Dois moldes que giram e um molde esculpido na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; (6 \"e se?\" no caminho).",
+      note: 'Os blocos gigantes de novo — e falta um.',
+    }),
+    puzzle('mold.pit.5', {
+      grid: `
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  wa .  .
+      `,
+      target: '111110/100011/111001/001110/000010/000110',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'As peças penduradas sobre o poço alagado, só vistas da borda.',
     }),
   ],
   heart: [
     puzzle('mold.heart.1', {
       grid: `
-        .  .  fA .  fB .  .
-        fA .  .  .  .  .  .
-        .  #  .  fA .  fC .
-        fA fA .  .  .  .  .
-        .  .  .  fA fA .  .
-        fD .  .  .  .  .  .
-        .  .  .  fE .  fF .
+        wa .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  wa .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      shapes: {A: 'x',B: 'xx/x.',C: 'xx',D: 'x/x/x',E: '..x/xxx',F: 'xx/xx'},
-      difficulty: 8,
-      note: "Obra-prima 1/6. Oito moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída; (2 \"e se?\" no caminho).",
+      target: '100000/110111/010101/110001/100001/111111',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: poucas peças, muito longe umas das outras, e falta uma.',
     }),
     puzzle('mold.heart.2', {
       grid: `
-        .   fA . . .  .  .
-        fA  #  . . fB fC fD
-        fA  .  . . .  .  .
-        fA  .  . . .  .  .
-        .   fA . . .  .  .
-        fD* .  . . .  fE .
-        .   .  . . .  .  fD
+        .  .  .  .  wa .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      shapes: {A: 'x',B: 'x../xxx/.x.',C: '..x/.xx/xx.',D: 'x/x',E: 'x.x/xxx'},
-      difficulty: 8,
-      note: "Obra-prima 2/6. Um molde que gira e quatro moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída; (2 \"e se?\" no caminho).",
+      target: '111011/101101/100101/101101/110011/011110',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: parte das peças no fundo do poço, parte penduradas.',
     }),
     puzzle('mold.heart.3', {
       grid: `
-        fA .  .  . .   .  .
-        .  .  fB # .   fC .
-        .  fB .  . fB  .  fD
-        .  .  fE . .   .  .
-        fB .  .  . fB  .  .
-        .  .  .  . .   .  fD
-        fB .  .  . fF* .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  wa .
       `,
-      shapes: {A: 'xx/x.',B: 'x',C: 'xxx/.x.',D: 'x/x',E: 'x/x/x',F: 'xx'},
-      difficulty: 9,
-      note: "Obra-prima 3/6. Um molde que gira. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída; (2 \"e se?\" no caminho).",
+      target: '111100/100111/111001/000111/000100/000110',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: a maior rede de trilhos, agulhas por toda parte.',
     }),
     puzzle('mold.heart.4', {
       grid: `
-        #  .  fA . .   .  .
-        .  .  .  . .   .  fB
-        fC .  .  . fD* .  .
-        fE .  .  . .   .  fF
-        .  fG .  . .   .  .
-        .  .  .  . .   fH .
-        #  .  .  . fF  .  fI
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  wa .  wa
       `,
-      shapes: {A: 'xx/.x/.x',B: 'x/x',C: 'xx/x.',D: 'x/x/x',E: 'x../x../xxx',F: 'x',G: 'x./xx',H: 'x./xx/x.',I: '.x/xx'},
-      difficulty: 9,
-      note: "Obra-prima 4/6. Um molde que gira e cinco moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída; (2 \"e se?\" no caminho).",
+      target: '011100/110111/100001/100001/111001/001101',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: uma peça gigante no chão, as outras rentes no piso.',
     }),
     puzzle('mold.heart.5', {
       grid: `
-        .  .   fA* .  . .   fB
-        .  .   .   fC . fC* .
-        .  .   .   .  . .   .
-        .  fD* .   .  . .   .
-        .  .   .   .  . .   .
-        fE .   .   .  . .   .
-        fF .   .   #  . .   fG
+        .  .  .  .  wa .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  wa .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      shapes: {A: 'xx/xx/.x',B: 'x',C: 'x/x/x',D: 'x../xx./.xx',E: 'x./x./xx/x.',F: '.x/xx',G: 'xxx/.xx'},
+      target: '111010/101011/101101/110101/011011/001110',
+      targetDisplay: 'world',
       difficulty: 10,
-      note: "Obra-prima 5/6. Três moldes que giram e seis moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: o molde incompleto só tem uma saída; e por fim: só existe um encaixe para o molde; (2 \"e se?\" no caminho).",
-    }),
-    puzzle('mold.heart.6', {
-      grid: `
-        .  .  .   .   . .  #
-        .  .  .   fA* . .  .
-        .  fB .   .   . .  fC*
-        fD .  fD  .   . .  .
-        #  .  .   .   . fE .
-        .  .  .   fF* . .  .
-        fD .  fG* .   . .  fE
-      `,
-      shapes: {A: 'xxx/.xx',B: 'xx./.xx/.x.',C: '.x/xx/.x/.x',D: 'x',E: 'x/x',F: 'xxx./..xx',G: 'xx'},
-      difficulty: 10,
-      note: "Obra-prima 6/6. Quatro moldes que giram e sete moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: o molde incompleto só tem uma saída; e por fim: só existe um encaixe para o molde; (3 \"e se?\" no caminho).",
+      note: 'Coração: peças pela pedreira inteira, e falta uma.',
     }),
   ],
   secret: [],
-  // </gen>
 };
 
 export default P;
+
+/** What each panel lets you see (for the world builder): '.' visible, '?' hidden. */
+export const QUARRY_SEEN: Record<string, string> = {};

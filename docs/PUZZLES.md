@@ -153,90 +153,46 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## A Pedreira — Forma (58)
+## A Pedreira — As peças (19)
 
-### intro
-
-| id | tamanho | linguagens | soluções | dif. | percepção |
-|---|---|---|---|---|---|
-| mold.intro.1 | 2×1 | Forma | 1~ | 1 | A forma é um quadradinho só: o vizinho fica do outro lado. |
-| mold.intro.2 | 3×1 | Forma | 1~ | 3 | A região do molde tem a forma desenhada: um dominó. |
-| mold.intro.3 | 4×1 | Forma | 1~ | 1 | Dois moldes iguais: dois dominós, um na luz, outro na sombra. |
-| mold.intro.4 | 4×1 | Forma | 1~ | 1 | Uma barra de três: o quarto ladrilho não faz parte dela. |
-| mold.intro.5 | 2×2 | Forma | 1~ | 1 | Em pé: o dominó desenhado na vertical. |
-| mold.intro.6 | 3×2 | Forma | 1~ | 1 | O dominó em pé no meio; os lados do outro lado. |
-| mold.intro.7 | 2×2 | Forma | 1~ | 3 | Um L de três. |
-| mold.intro.8 | 2×2 | Forma | 1~ | 1 | O mesmo L, virado de outro jeito: a forma desenhada manda. |
-| mold.intro.9 | 3×2 | Forma | 1~ | 3 | A orientação importa: o T de cabeça para baixo não serve. |
-| mold.intro.10 | 2×2 | Forma | 1~ | 1 | Dois quadradinhos sozinhos, em cantos opostos. |
-| mold.intro.11 | 3×2 | Forma | 1~ | 1 | Um quadrado de quatro; a coluna que sobra fica do outro lado. |
-| mold.intro.12 | 4×1 | Forma | 1 | 1 | Entre rebites acesos, o molde de um fica na sombra — e o vizinho acende para deixá-lo sozinho. |
-| mold.intro.13 | 3×3 | Forma | 1 | 4 | Os rebites acesos não deixam o quadrado ser luz: o molde se esculpe na sombra. |
-| mold.intro.14 | 3×2 | Forma | 1 | 1 | O buraco separa: cada dominó em pé do seu lado. |
-| mold.intro.15 | 3×2 | Forma | 1~ | 1 | O gancho dobra junto ao buraco. |
-| mold.intro.16 | 3×2 | Forma | 1~ | 1 | Duas formas diferentes dividem o painel. |
-| mold.intro.17 | 3×3 | Forma | 1~ | 3 | Duas peças que se encaixam: uma na luz, outra na sombra. |
-| mold.intro.18 | 2×2 | Forma | 1 | 1 | O anel em volta deixa girar: o dominó deitado cabe em pé. |
-| mold.intro.19 | 3×3 | Forma | 2~ | 3 | O anel em volta do molde deixa girar: a forma desenhada não cabe, a girada sim. |
-| mold.intro.20 | 4×4 | Forma | 1~ | 4 | Portão: a barra só deita no topo; o T, preso na beira, só cabe de um jeito — e a pedra sozinha fica cercada por ele. |
-
-### practice
+### face
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mold.practice.1 | 4×4 | Forma | 1~ | 4 | seq A1/4 — só existe um encaixe. Três moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: só existe um encaixe para o molde. |
-| mold.practice.2 | 5×5 | Forma | 1~ | 6 | seq A2/4 — só existe um encaixe. Quatro moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: só existe um encaixe para o molde; (um "e se?" no caminho). |
-| mold.practice.3 | 5×5 | Forma | 1~ | 6 | seq A3/4 — só existe um encaixe. Dois moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde. |
-| mold.practice.4 | 5×5 | Forma | 1~ | 6 | seq A4/4 — só existe um encaixe. Dois moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); (um "e se?" no caminho). |
-| mold.practice.5 | 5×5 | Forma | 1~ | 4 | seq B1/4 — a forma esculpida na sombra. Três moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída. |
-| mold.practice.6 | 5×5 | Forma | 1~ | 6 | seq B2/4 — a forma esculpida na sombra. Seis moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída. |
-| mold.practice.7 | 5×5 | Forma | 1~ | 6 | seq B3/4 — a forma esculpida na sombra. Quatro moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; (2 "e se?" no caminho). |
-| mold.practice.8 | 5×5 | Forma | 1~ | 6 | seq B4/4 — a forma esculpida na sombra. Cinco moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário). |
-| mold.practice.9 | 4×4 | Forma | 1~ | 4 | seq C1/4 — a peça incompleta só tem uma saída. Quatro moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: só existe um encaixe para o molde. |
-| mold.practice.10 | 5×5 | Forma | 1~ | 6 | seq C2/4 — a peça incompleta só tem uma saída. Cinco moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário). |
-| mold.practice.11 | 5×5 | Forma | 1~ | 6 | seq C3/4 — a peça incompleta só tem uma saída. Seis moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário). |
-| mold.practice.12 | 5×5 | Forma | 1~ | 6 | seq C4/4 — a peça incompleta só tem uma saída. Três moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída; (um "e se?" no caminho). |
+| mold.face.1 | 4×4 | well + Placa | 1 | 3 | Na parede da pedreira, os encaixes vazios de onde os blocos saíram: o desenho, às claras (os poços são furos de broca). |
+| mold.face.2 | 4×4 | well + Placa | 1 | 4 | Ao lado de uma moldura vazia, as peças cortadas do caminho, deitadas: montar (os poços estão furados nelas). |
+| mold.face.3 | 4×4 | well + Placa | 1 | 4 | Os trilhos do vagonete e as agulhas: do poço onde está o vagonete, seguir por onde as agulhas mandam até o outro. |
 
-### trial
+### floor
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mold.trial.1 | 6×5 | Forma | 1~ | 5 | seq D1/4 — o anel deixa girar — mas só um giro cabe. Um molde que gira. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde. |
-| mold.trial.2 | 6×5 | Forma | 1~ | 6 | seq D2/4 — o anel deixa girar — mas só um giro cabe. Um molde que gira e quatro moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde. |
-| mold.trial.3 | 6×5 | Forma | 1~ | 8 | seq D3/4 — o anel deixa girar — mas só um giro cabe. Três moldes que giram e quatro moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); (2 "e se?" no caminho). |
-| mold.trial.4 | 6×5 | Forma | 1~ | 8 | seq D4/4 — o anel deixa girar — mas só um giro cabe. Um molde que gira e cinco moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde. |
-| mold.trial.5 | 6×5 | Forma | 1~ | 5 | seq E1/4 — na luz o molde não cabe. Seis moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário). |
-| mold.trial.6 | 6×5 | Forma | 1~ | 6 | seq E2/4 — na luz o molde não cabe. Três moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída. |
-| mold.trial.7 | 6×5 | Forma | 1~ | 7 | seq E3/4 — na luz o molde não cabe. Um molde que gira e um molde esculpido na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); (um "e se?" no caminho). |
-| mold.trial.8 | 6×5 | Forma | 1~ | 8 | seq E4/4 — na luz o molde não cabe. Dois moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída. |
-| mold.trial.9 | 5×5 | Forma | 1~ | 5 | seq F1/4 — um encaixe decide o outro. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário). |
-| mold.trial.10 | 6×6 | Forma | 1~ | 6 | seq F2/4 — um encaixe decide o outro. Um molde que gira e sete moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde; (um "e se?" no caminho). |
-| mold.trial.11 | 6×6 | Forma | 1~ | 8 | seq F3/4 — um encaixe decide o outro. Três moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); (2 "e se?" no caminho). |
-| mold.trial.12 | 6×6 | Forma | 1~ | 8 | seq F4/4 — um encaixe decide o outro. Um molde que gira e um molde esculpido na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; (3 "e se?" no caminho). |
+| mold.floor.1 | 5×5 | well + Placa | 1 | 5 | As peças espalhadas pelo chão da pedreira, longe umas das outras. |
+| mold.floor.2 | 5×5 | well + Placa | 1 | 6 | Os blocos gigantes do chão da pedreira, que pareciam enfeite, são as peças — em tamanho grande. |
+| mold.floor.3 | 5×5 | well + Placa | 1 | 6 | Mais trilhos e mais agulhas, com voltas que não levam a lugar nenhum. |
+| mold.floor.4 | 5×5 | well + Placa | 1 | 6 | As peças estão no piso, rentes, de um mármore quase igual: só os contornos as separam. |
+| mold.floor.5 | 5×5 | well + Placa | 1 | 7 | As peças encostadas em pé num paredão, uma atrás da outra, quase escondidas. |
+| mold.floor.6 | 5×5 | well + Placa | 1 | 7 | As peças penduradas nos guindastes, girando devagar no alto. |
 
-### mastery
+### pit
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mold.mastery.1 | 6×6 | Forma | 1~ | 6 | seq G1/4 — pentominós que giram, na luz e na sombra. Três moldes que giram e seis moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde. |
-| mold.mastery.2 | 6×6 | Forma | 1~ | 7 | seq G2/4 — pentominós que giram, na luz e na sombra. Um molde que gira e oito moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída; (um "e se?" no caminho). |
-| mold.mastery.3 | 6×6 | Forma | 1~ | 8 | seq G3/4 — pentominós que giram, na luz e na sombra. Um molde que gira e seis moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída; (3 "e se?" no caminho). |
-| mold.mastery.4 | 6×6 | Forma | 1~ | 8 | seq G4/4 — pentominós que giram, na luz e na sombra. Um molde que gira e três moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde; (um "e se?" no caminho). |
-| mold.mastery.5 | 7×6 | Forma | 1~ | 6 | seq H1/4 — a pedreira inteira: encaixe por exclusão. Um molde que gira e nove moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída. |
-| mold.mastery.6 | 7×6 | Forma | 1~ | 6 | seq H2/4 — a pedreira inteira: encaixe por exclusão. Cinco moldes esculpidos na sombra. Ahá: o molde incompleto só tem uma saída; depois: só existe um encaixe para o molde; e por fim: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário). |
-| mold.mastery.7 | 7×6 | Forma | 1~ | 8 | seq H3/4 — a pedreira inteira: encaixe por exclusão. Um molde que gira e um molde esculpido na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída; (2 "e se?" no caminho). |
-| mold.mastery.8 | 7×6 | Forma | 1~ | 9 | seq H4/4 — a pedreira inteira: encaixe por exclusão. Dois moldes que giram e um molde esculpido na sombra. Ahá: só existe um encaixe para o molde; depois: o molde incompleto só tem uma saída; (6 "e se?" no caminho). |
+| mold.pit.1 | 5×5 | well + Placa | 1 | 7 | As peças no fundo do poço alagado da pedreira, vistas através da água. |
+| mold.pit.2 | 5×5 | well + Placa | 1 | 8 | Falta uma peça: as outras estão ali, e a que falta se deduz. |
+| mold.pit.3 | 6×6 | well + Placa | 1 | 8 | Uma rede grande de trilhos, muitas agulhas, voltas. |
+| mold.pit.4 | 6×6 | well + Placa | 1 | 9 | Os blocos gigantes de novo — e falta um. |
+| mold.pit.5 | 6×6 | well + Placa | 1 | 9 | As peças penduradas sobre o poço alagado, só vistas da borda. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mold.heart.1 | 7×7 | Forma | 1~ | 8 | Obra-prima 1/6. Oito moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída; (2 "e se?" no caminho). |
-| mold.heart.2 | 7×7 | Forma | 1~ | 8 | Obra-prima 2/6. Um molde que gira e quatro moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída; (2 "e se?" no caminho). |
-| mold.heart.3 | 7×7 | Forma | 1~ | 9 | Obra-prima 3/6. Um molde que gira. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída; (2 "e se?" no caminho). |
-| mold.heart.4 | 7×7 | Forma | 1~ | 9 | Obra-prima 4/6. Um molde que gira e cinco moldes esculpidos na sombra. Ahá: só existe um encaixe para o molde; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: o molde incompleto só tem uma saída; (2 "e se?" no caminho). |
-| mold.heart.5 | 7×7 | Forma | 1~ | 10 | Obra-prima 5/6. Três moldes que giram e seis moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: o molde incompleto só tem uma saída; e por fim: só existe um encaixe para o molde; (2 "e se?" no caminho). |
-| mold.heart.6 | 7×7 | Forma | 1~ | 10 | Obra-prima 6/6. Quatro moldes que giram e sete moldes esculpidos na sombra. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: o molde incompleto só tem uma saída; e por fim: só existe um encaixe para o molde; (3 "e se?" no caminho). |
+| mold.heart.1 | 6×6 | well + Placa | 1 | 10 | Coração: poucas peças, muito longe umas das outras, e falta uma. |
+| mold.heart.2 | 6×6 | well + Placa | 1 | 10 | Coração: parte das peças no fundo do poço, parte penduradas. |
+| mold.heart.3 | 6×6 | well + Placa | 1 | 10 | Coração: a maior rede de trilhos, agulhas por toda parte. |
+| mold.heart.4 | 6×6 | well + Placa | 1 | 10 | Coração: uma peça gigante no chão, as outras rentes no piso. |
+| mold.heart.5 | 6×6 | well + Placa | 1 | 10 | Coração: peças pela pedreira inteira, e falta uma. |
 
 ### secret
 

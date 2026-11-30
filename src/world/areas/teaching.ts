@@ -16,6 +16,7 @@ import { audio } from '../../audio';
 import { hoodStation, pergolaStation, cableStation, mirageStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, glintStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
 import { DESERT_SEEN } from '../../data/puzzles/mosaic';
 import { fieldStation } from './terraces';
+import { socketStation, piecesStation, placePieces, railsStation, crane, pit } from './quarry';
 import { TERRACES_SEEN } from '../../data/puzzles/measure';
 import { leavesStation, mushroomStation, birdsStation, stonesStation, antsStation, shedStation, leanStation, squirrelStation, firefliesStation, frogsStation, flockStation, flock, barkStation, dripsStation, dripsAndFliesStation, fogStation } from './grove';
 
@@ -327,13 +328,66 @@ export function buildMold(world: World, pm: PanelManager): AreaCtx {
   const ax = axes('mold');
   const gp = ax.at(-40, 0);
   const gate = gateway(a, gp.x, gp.z, ax.ang, 4.6, 6.4, marble, M.woodDark());
-  const ip = ax.at(-48, 0);
-  const intro = introRows(a, ax, ip);
-  // giant polyomino blocks on the quarry floor
+  const L = (fw: number, side: number) => ax.at(fw, side);
+  const F = { x: ax.f.x, z: ax.f.z }, nF = { x: -ax.f.x, z: -ax.f.z }, R = { x: ax.r.x, z: ax.r.z }, nR = { x: -ax.r.x, z: -ax.r.z };
+  // heart: a tower of stacked blocks with stairs, totem on top
+  const hp = ax.at(24, 2);
+  const hy0 = a.y(hp.x, hp.z);
+  const H1 = 3.2;
+  solidBox(b, block, hp.x, hy0 - 0.5, hp.z, 14, H1 + 0.5, 14, -ax.ang);
+  const st = stairs(b, marble, hp.x - ax.f.x * 10.6, hy0, hp.z - ax.f.z * 10.6, Math.atan2(-ax.f.x, -ax.f.z), 3.2, H1 / 8, 0.45, 8);
+  void st;
+  a.exclude(hp.x, hp.z, 12);
+  a.addTotem(hp.x + ax.f.x * 2.2, hp.z + ax.f.z * 2.2, hy0 + H1);
+  // ── the pieces: all on the quarry's flat floor (the gate stands open) ──
+  const fc = a.group('face');
+  const face = [
+    socketStation(a, fc[0], 'face', L(-16, -9), nR, L(-19, -14), F),
+    piecesStation(a, fc[1], 'face', L(-15, 8), R, { sizes: [2, 4, 3, 2], tray: { A: L(-19, 13), far: F }, spots: [L(-22, 10.4), L(-22.4, 16), L(-16, 17), L(-15.4, 11.6)] }),
+    railsStation(a, fc[2], 'face', L(-16.5, 1), nF, L(-11, 1), F, 0),
+  ];
+  const fl = a.group('floor');
+  const floor = [
+    piecesStation(a, fl[0], 'floor', L(-2, 15), nR, { sizes: [6, 5, 3], spots: [L(-5, 21), L(3, 25), L(-1, 27)] }),
+    piecesStation(a, fl[1], 'floor', L(-6, -17), R, { how: 'giant', sizes: [5, 3, 5], spots: [L(-3, -23), L(3, -28), L(-8, -29)] }),
+    railsStation(a, fl[2], 'floor', L(-1, -1.5), nR, L(-1, 6), F, 2),
+    piecesStation(a, fl[3], 'floor', L(9, 15), nR, { how: 'flush', sizes: [3, 3, 3, 3, 3], spots: [L(9, 20), L(12.4, 22), L(10, 24), L(14, 19), L(13.6, 25)] }),
+    piecesStation(a, fl[4], 'floor', L(9, -20), R, { how: 'leaning', lean: F, sizes: [4, 4, 3, 4], spots: [L(10.8, -29), L(10.8, -27.2), L(10.8, -25.4), L(10.8, -23.6)] }),
+    piecesStation(a, fl[5], 'floor', L(-10, 24), R, { how: 'hanging', sizes: [4, 4, 5], spots: [L(-16, 21.4), L(-16, 24), L(-16, 26.6)] }),
+  ];
+  // the face the leaning pieces stand against, and the crane the pieces hang from
+  solidBox(b, marble, L(11.8, -26.3).x, a.y(L(11.8, -26.3).x, L(11.8, -26.3).z) - 0.5, L(11.8, -26.3).z, 1.2, 4.2, 8, -ax.ang, { walk: false });
+  crane(a, L(-16, 24), F);
+  const pt = a.group('pit');
+  pit(a, L(24, -17), 7);
+  pit(a, L(-21, -5), 7);
+  crane(a, L(-21, -5), R);
+  const pitG = [
+    piecesStation(a, pt[0], 'pit', L(18, -14), nF, { how: 'sunk', sizes: [4, 4, 5], spots: [L(22.4, -19), L(25.6, -15), L(25, -19.4)] }),
+    piecesStation(a, pt[1], 'pit', L(20, 15), R, { sizes: [3, 4, 5, 4], spots: [L(24, 20), L(28, 24), L(23, 26), null] }),
+    railsStation(a, pt[2], 'pit', L(8, 2.4), R, L(8, -6), F, 3),
+    piecesStation(a, pt[3], 'pit', L(-12, -19), nR, { how: 'giant', sizes: [5, 6, 3, 6], spots: [L(-17, -24), L(-19, -30), L(-13, -29), null] }),
+    piecesStation(a, pt[4], 'pit', L(-14.4, -4), nF, { how: 'hanging', sizes: [5, 5, 4, 4], spots: [L(-22.5, -6.6), L(-21, -4), L(-19.5, -1.4), L(-22, -1.6)] }),
+  ];
+  const ht = a.group('heart');
+  pit(a, L(2, -16), 7);
+  crane(a, L(2, -16), R);
+  const towerY = hy0 + H1;
+  const heart = [
+    piecesStation(a, ht[0], 'heart', L(28, -8), R, { sizes: [8, 6, 6], spots: [L(-22, 21), L(29, 29), null] }),
+    piecesStation(a, ht[1], 'heart', L(-2, -10), nF, { how: 'sunk', sizes: [5, 4, 4, 4, 7], spots: [L(0.4, -18), L(3.6, -14), L(0, -14.4), null, null] }),
+    railsStation(a, ht[2], 'heart', L(19, -3.6), nF, L(21.2, 1), F, 5, towerY),
+    piecesStation(a, ht[3], 'heart', L(18, -25), nR, { how: 'giant', sizes: [8, 5, 6], spots: [L(24, -28), null, null] }),
+    piecesStation(a, ht[4], 'heart', L(30, 12), nF, { sizes: [4, 4, 4, 6, 5], spots: [L(-21, -21), L(15, 28), L(-23, 2), L(30, -2), null] }),
+  ];
+  placePieces(a, ht[1], { how: 'hanging', sizes: [5, 4, 4, 4, 7], spots: [null, null, null, L(1, -16), L(3.4, -17) ] });
+  placePieces(a, ht[3], { how: 'flush', sizes: [8, 5, 6], spots: [null, L(4, 12), L(16, 10.4)] });
+  gate.openNow(false);
+  // the quarry's own giant blocks (where nothing else stands) — the giant pieces hide among them
   const rnd = rng(77);
   for (let i = 0; i < 14; i++) {
     const p = ax.at(-20 + rnd() * 50, -26 + rnd() * 52);
-    if (Math.hypot(p.x - ax.A.x, p.z - ax.A.z) < 7) continue;
+    if (Math.hypot(p.x - ax.A.x, p.z - ax.A.z) < 7 || a.world.forest.isExcluded(p.x, p.z, 4.5)) continue;
     const shape = POLY[i % POLY.length];
     const s = 1.6 + rnd() * 0.8;
     const ry = Math.floor(rnd() * 4) * (Math.PI / 2);
@@ -346,37 +400,7 @@ export function buildMold(world: World, pm: PanelManager): AreaCtx {
     }
     a.exclude(p.x, p.z, s * 3);
   }
-  // cranes: wooden A-frames with a hanging block
-  for (let k = 0; k < 2; k++) {
-    const p = ax.at(-6 + k * 26, k ? 18 : -20);
-    const y = a.y(p.x, p.z);
-    const wood = M.wood();
-    for (const sgn of [-1, 1]) {
-      const g = G.box(0.35, 11, 0.35);
-      b.batch.add(g, wood, mtx(p.x + sgn * 2.2, y + 5.2, p.z, 0, 1, 1, 1, 0, sgn * 0.2));
-    }
-    b.batch.add(G.box(0.4, 0.4, 9), wood, mtx(p.x, y + 10.6, p.z + 2.5));
-    b.batch.add(G.box(0.05, 4, 0.05), M.iron(), mtx(p.x, y + 8.4, p.z + 6));
-    b.batch.add(G.box(1.6, 1.6, 1.6), block, mtx(p.x, y + 5.6, p.z + 6));
-    a.world.collision.addBlocker({ x: p.x - 2.2, z: p.z, r: 0.4, y0: y, y1: y + 10 });
-    a.world.collision.addBlocker({ x: p.x + 2.2, z: p.z, r: 0.4, y0: y, y1: y + 10 });
-  }
-  const pr = ax.at(-14, 12);
-  const practice = arc(a, a.group('practice'), 'practice', pr.x, pr.z, 7.5, ax.ang + Math.PI * 0.5, ax.ang + Math.PI * 1.1, true);
-  const tr = ax.at(4, -14);
-  const trial = arc(a, a.group('trial'), 'trial', tr.x, tr.z, 6.5, ax.ang + Math.PI * 0.85, ax.ang + Math.PI * 1.4, true);
-  // heart: a tower of stacked blocks with stairs, totem on top
-  const hp = ax.at(24, 2);
-  const hy0 = a.y(hp.x, hp.z);
-  const H1 = 3.2;
-  solidBox(b, block, hp.x, hy0 - 0.5, hp.z, 14, H1 + 0.5, 14, -ax.ang);
-  const st = stairs(b, marble, hp.x - ax.f.x * 10.6, hy0, hp.z - ax.f.z * 10.6, Math.atan2(-ax.f.x, -ax.f.z), 3.2, H1 / 8, 0.45, 8);
-  void st;
-  a.exclude(hp.x, hp.z, 12);
-  const heart = arc(a, a.group('heart'), 'heart', hp.x, hp.z, 4.6, ax.ang + Math.PI * 0.6, ax.ang + Math.PI * 1.4, true, undefined, () => hy0 + H1, 6);
-  a.addTotem(hp.x + ax.f.x * 2.2, hp.z + ax.f.z * 2.2, hy0 + H1);
-  const mastery = masteryArc(a, ax, -24, -16);
-  finishChain(a, [intro, practice, trial, mastery, heart], gate);
+  finishChain(a, [face, floor, pitG, heart]);
   addParticles(a, ax.A.x, ax.A.z, 40, 10, ['#fffaf0'], 'dust');
   return a;
 }

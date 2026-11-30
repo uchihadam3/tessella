@@ -107,90 +107,46 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## Os Terraços — Medida (58)
+## Os Terraços — A medida (19)
 
-### intro
-
-| id | tamanho | linguagens | soluções | dif. | percepção |
-|---|---|---|---|---|---|
-| measure.intro.1 | 2×1 | Medida | 1~ | 1 | O número conta os ladrilhos da sua região: 1 é estar sozinho. |
-| measure.intro.2 | 3×1 | Medida | 1~ | 3 | Uma região de dois — e o terceiro do outro lado. |
-| measure.intro.3 | 3×1 | Medida | 1~ | 1 | Um sozinho, e um par ao lado. |
-| measure.intro.4 | 4×1 | Medida | 1~ | 1 | Três juntos; o quarto do outro lado. |
-| measure.intro.5 | 3×1 | Medida | 1~ | 1 | Dois sozinhos: o meio fica do outro lado para separá-los. |
-| measure.intro.6 | 4×1 | Medida | 1~ | 1 | Duas regiões de dois, lado a lado: uma na luz, outra na sombra. |
-| measure.intro.7 | 4×1 | Medida | 1 | 1 | Três acesos juntos; o quarto, apagado, fecha a conta. |
-| measure.intro.8 | 3×1 | Medida | 1 | 1 | O rebite escuro mede a sombra: dois apagados, o terceiro aceso. |
-| measure.intro.9 | 4×1 | Medida | 1 | 1 | O 1 se isola com a sombra; o 2 forma um par aceso do outro lado. |
-| measure.intro.10 | 2×2 | Medida | 1~ | 1 | No quadrado: três em L, e o canto sozinho. |
-| measure.intro.11 | 2×2 | Medida | 1~ | 1 | Na diagonal os ladrilhos não se tocam. |
-| measure.intro.12 | 3×2 | Medida | 1 | 1 | Dois pares em pé, separados pelo meio apagado. |
-| measure.intro.13 | 3×2 | Medida | 1~ | 1 | Cinco juntos; o canto sozinho. |
-| measure.intro.14 | 3×2 | Medida | 1 | 1 | O buraco separa como a sombra: dois pares em pé. |
-| measure.intro.15 | 3×2 | Medida | 1~ | 1 | Três dobram o canto; o um fica do outro lado do buraco. |
-| measure.intro.16 | 3×2 | Medida | 3+~ | 2 | Duas regiões de três dividem o painel. |
-| measure.intro.17 | 3×3 | Medida | 1~ | 4 | O centro sozinho... e o anel ao redor também é uma região: a escuridão conta. |
-| measure.intro.18 | 3×2 | Medida | 2 | 2 | O número pode morar num ladrilho apagado: ele mede a sombra. |
-| measure.intro.19 | 3×3 | Medida | 1~ | 3 | Números iguais podem dividir a região; o 7 ao lado mede todo o resto, do outro lado da luz. |
-| measure.intro.20 | 4×4 | Medida | 1~ | 4 | Portão: o fundo mede doze; a pedra de um e a ilha de três se recortam nele — e o que sobra é exatamente o pedido. |
-
-### practice
+### paddies
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| measure.practice.1 | 4×4 | Medida | 1~ | 4 | seq A1/4 — a região incompleta só tem uma saída. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali. |
-| measure.practice.2 | 5×5 | Medida | 1~ | 6 | seq A2/4 — a região incompleta só tem uma saída. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (2 "e se?" no caminho). |
-| measure.practice.3 | 5×5 | Medida | 1~ | 6 | seq A3/4 — a região incompleta só tem uma saída. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (um "e se?" no caminho). |
-| measure.practice.4 | 5×5 | Medida | 1~ | 6 | seq A4/4 — a região incompleta só tem uma saída. O 7 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (2 "e se?" no caminho). |
-| measure.practice.5 | 4×4 | Medida | 1~ | 4 | seq B1/4 — a escuridão também é uma região — e o número a mede. O 8 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz. |
-| measure.practice.6 | 5×5 | Medida | 1~ | 5 | seq B2/4 — a escuridão também é uma região — e o número a mede. O 10 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (um "e se?" no caminho). |
-| measure.practice.7 | 5×5 | Medida | 1~ | 6 | seq B3/4 — a escuridão também é uma região — e o número a mede. O 11 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (um "e se?" no caminho). |
-| measure.practice.8 | 5×5 | Medida | 1~ | 6 | seq B4/4 — a escuridão também é uma região — e o número a mede. O 7 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro. |
-| measure.practice.9 | 4×4 | Medida | 1~ | 4 | seq C1/4 — o espaço que sobra é exatamente o pedido. O 9 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz. |
-| measure.practice.10 | 5×5 | Medida | 1~ | 5 | seq C2/4 — o espaço que sobra é exatamente o pedido. O 7 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (um "e se?" no caminho). |
-| measure.practice.11 | 5×5 | Medida | 1~ | 6 | seq C3/4 — o espaço que sobra é exatamente o pedido. O 9 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (2 "e se?" no caminho). |
-| measure.practice.12 | 5×5 | Medida | 1~ | 6 | seq C4/4 — o espaço que sobra é exatamente o pedido. O 10 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (2 "e se?" no caminho). |
+| measure.paddies.1 | 4×4 | well + Placa | 1 | 3 | Um arrozal colhido só nas casas do caminho: o desenho, às claras. |
+| measure.paddies.2 | 4×4 | well + Placa | 1 | 4 | Metade do arrozal está alagada. Os feixes na vara de cada fileira contam quantas casas do caminho ela tem — o resto se deduz. |
+| measure.paddies.3 | 4×4 | well + Placa | 1 | 4 | Em cada tabuleiro a água para numa altura. As casas do caminho têm a água na marca dos poços; as outras, bem acima ou bem abaixo. |
 
-### trial
+### low
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| measure.trial.1 | 4×4 | Medida | 1~ | 5 | seq D1/4 — um número que não cabe na luz mora na sombra. Há números morando na sombra. Ahá: um número que não cabe de um lado da luz só pode estar do outro; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; e por fim: uma região que ainda precisa crescer tem uma só saída — ela passa por ali. |
-| measure.trial.2 | 6×6 | Medida | 1~ | 8 | seq D2/4 — um número que não cabe na luz mora na sombra. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; (4 "e se?" no caminho). |
-| measure.trial.3 | 6×6 | Medida | 1~ | 8 | seq D3/4 — um número que não cabe na luz mora na sombra. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; (4 "e se?" no caminho). |
-| measure.trial.4 | 6×6 | Medida | 1~ | 8 | seq D4/4 — um número que não cabe na luz mora na sombra. Há números morando na sombra. Ahá: um número que não cabe de um lado da luz só pode estar do outro; depois: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (4 "e se?" no caminho). |
-| measure.trial.5 | 5×5 | Medida | 1~ | 5 | seq E1/4 — o fundo escuro inteiro em um só número. O 11 mora na sombra: ele mede a escuridão. Ahá: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; depois: um número que não cabe de um lado da luz só pode estar do outro; (um "e se?" no caminho). |
-| measure.trial.6 | 6×6 | Medida | 1~ | 7 | seq E2/4 — o fundo escuro inteiro em um só número. O 14 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; (4 "e se?" no caminho). |
-| measure.trial.7 | 6×6 | Medida | 1~ | 8 | seq E3/4 — o fundo escuro inteiro em um só número. O 10 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (um "e se?" no caminho). |
-| measure.trial.8 | 6×6 | Medida | 1~ | 8 | seq E4/4 — o fundo escuro inteiro em um só número. O 12 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (2 "e se?" no caminho). |
-| measure.trial.9 | 5×5 | Medida | 1~ | 5 | seq F1/4 — "e se?": imagine a região maior. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (2 "e se?" no caminho). |
-| measure.trial.10 | 6×6 | Medida | 1~ | 7 | seq F2/4 — "e se?": imagine a região maior. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (3 "e se?" no caminho). |
-| measure.trial.11 | 6×6 | Medida | 1~ | 8 | seq F3/4 — "e se?": imagine a região maior. O 7 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; (4 "e se?" no caminho). |
-| measure.trial.12 | 6×6 | Medida | 1~ | 8 | seq F4/4 — "e se?": imagine a região maior. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (4 "e se?" no caminho). |
+| measure.low.1 | 5×5 | well + Placa | 1 | 5 | Nenhum desenho: as varas de feixes na ponta de cada fileira, e as marcas de cheia no muro ao pé de cada coluna. Só um caminho tem essas contas. |
+| measure.low.2 | 5×5 | well + Placa | 1 | 5 | Os níveis da água de novo — mas agora a diferença é de dois dedos. Olhar rente aos tabuleiros. |
+| measure.low.3 | 5×5 | well + Placa | 1 | 6 | O aqueduto de bambu que sai da fonte: cada trecho tem tantos nós quantos passos o caminho dá em linha reta, em ordem, a partir do poço da fonte. |
+| measure.low.4 | 5×5 | well + Placa | 1 | 6 | Mudas em cada canteiro: tantos tufos quantos vizinhos do caminho a casa tem. |
+| measure.low.5 | 5×5 | well + Placa | 1 | 6 | O arroz cresce passo a passo: a partir do poço da fonte, cada casa do caminho tem o arroz um palmo mais alto que a anterior. As outras têm alturas soltas. |
+| measure.low.6 | 5×5 | well + Placa | 1 | 7 | Parte do arrozal alagada; as marcas de cheia no muro contam as casas do caminho de cada coluna. |
 
-### mastery
+### high
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| measure.mastery.1 | 6×6 | Medida | 1~ | 7 | seq G1/4 — saídas e espaços exatos encadeados. O 11 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (2 "e se?" no caminho). |
-| measure.mastery.2 | 7×7 | Medida | 1~ | 9 | seq G2/4 — saídas e espaços exatos encadeados. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (5 "e se?" no caminho). |
-| measure.mastery.3 | 7×7 | Medida | 1~ | 9 | seq G3/4 — saídas e espaços exatos encadeados. O 13 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 "e se?" no caminho). |
-| measure.mastery.4 | 7×7 | Medida | 1~ | 9 | seq G4/4 — saídas e espaços exatos encadeados. O 14 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 "e se?" no caminho). |
-| measure.mastery.5 | 6×6 | Medida | 1~ | 6 | seq H1/4 — tudo junto: luz, sombra e números que não cabem. Há números morando na sombra. Ahá: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; depois: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (3 "e se?" no caminho). |
-| measure.mastery.6 | 7×7 | Medida | 1~ | 8 | seq H2/4 — tudo junto: luz, sombra e números que não cabem. O 15 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (4 "e se?" no caminho). |
-| measure.mastery.7 | 7×7 | Medida | 1~ | 9 | seq H3/4 — tudo junto: luz, sombra e números que não cabem. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (5 "e se?" no caminho). |
-| measure.mastery.8 | 7×7 | Medida | 1~ | 9 | seq H4/4 — tudo junto: luz, sombra e números que não cabem. O 8 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 "e se?" no caminho). |
+| measure.high.1 | 5×5 | well + Placa | 1 | 7 | A escada que sobe ao lado do arrozal: cada lance tem tantos degraus quantos passos o caminho dá em linha reta, em ordem, a partir do poço de baixo. |
+| measure.high.2 | 5×5 | well + Placa | 1 | 8 | Mudas contando vizinhos, mas parte dos canteiros está alagada. |
+| measure.high.3 | 6×6 | well + Placa | 1 | 8 | Os feixes das fileiras e o aqueduto de bambu — só juntos decidem. |
+| measure.high.4 | 6×6 | well + Placa | 1 | 8 | O arroz que cresce passo a passo, num arrozal maior, com as alturas soltas muito parecidas. |
+| measure.high.5 | 6×6 | well + Placa | 1 | 9 | As marcas de cheia das colunas e a escada — só juntas decidem. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| measure.heart.1 | 7×7 | Medida | 1~ | 10 | Obra-prima 1/6. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 "e se?" no caminho). |
-| measure.heart.2 | 7×7 | Medida | 1~ | 10 | Obra-prima 2/6. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; e por fim: um número que não cabe de um lado da luz só pode estar do outro; (3 "e se?" no caminho). |
-| measure.heart.3 | 7×7 | Medida | 1~ | 10 | Obra-prima 3/6. O 12 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (8 "e se?" no caminho). |
-| measure.heart.4 | 7×7 | Medida | 1~ | 10 | Obra-prima 4/6. O 12 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (8 "e se?" no caminho). |
-| measure.heart.5 | 7×7 | Medida | 1~ | 10 | Obra-prima 5/6. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 "e se?" no caminho). |
-| measure.heart.6 | 7×7 | Medida | 1~ | 10 | Obra-prima 6/6. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 "e se?" no caminho). |
+| measure.heart.1 | 6×6 | well + Placa | 1 | 10 | Coração: parte alagada; os feixes das fileiras e as mudas que contam vizinhos. |
+| measure.heart.2 | 6×6 | well + Placa | 1 | 10 | Coração: o aqueduto e as marcas de cheia, com parte alagada. |
+| measure.heart.3 | 6×6 | well + Placa | 1 | 10 | Coração: as mudas e os feixes, com o arrozal meio alagado. |
+| measure.heart.4 | 6×6 | well + Placa | 1 | 10 | Coração: as marcas de cheia e o aqueduto, num arrozal grande. |
+| measure.heart.5 | 6×6 | well + Placa | 1 | 10 | Coração: os feixes e a escada. |
 
 ### secret
 
@@ -415,10 +371,10 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 | mosaic.heart.1 | 5×5 | well + Placa | 1 | 8 | Coração: dois muros furados atrás de um tanque. O ponto onde os furos se alinham fica no ar, sobre a água — só se vê no reflexo. |
-| mosaic.heart.2 | 6×6 | well + Placa | 1 | 8 | Coração: um labirinto com vários caminhos de um poço ao outro. Olhando ao longo dos corredores, a miragem só brilha no chão do caminho certo. |
+| mosaic.heart.2 | 6×6 | well + Placa | 1 | 8 | Coração: um labirinto com vários caminhos de um poço ao outro. A areia do vento cobre o chão de todos, menos do certo — a pedra limpa, quase da cor da areia. |
 | mosaic.heart.3 | 6×6 | well + Placa | 1 | 8 | Coração: blocos escuros sobre tocos nas dunas. Só se encaixam vistos do alto da escada do santuário. |
 | mosaic.heart.4 | 6×6 | well + Placa | 1 | 9 | Coração: os mesmos canais, mas a água secou. Pelas comportas, deduzir por onde ela correria de um poço ao outro — sem se perder nos becos. |
-| mosaic.heart.5 | 5×5 | well + Placa | 1 | 9 | Coração: duas lamparinas, uma escultura — cada pedra faz duas sombras. O caminho é só onde as duas caem juntas, a sombra mais escura. |
+| mosaic.heart.5 | 5×5 | well + Placa | 1 | 9 | Coração: um canteiro de areia onde metade do caminho é mica (só brilha do lado oposto ao sol) e a outra metade é miragem (só de longe, rente ao chão). Ver as duas, de lugares bem diferentes, e juntar. |
 
 ### secret
 

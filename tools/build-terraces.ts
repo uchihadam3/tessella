@@ -25,17 +25,17 @@ const G: Record<string, Spec[]> = {
   ],
   high: [
     { path: '11110/10010/10010/10010/1W01W', difficulty: 7, measure: ['runs'], floor: true, note: 'A escada que sobe ao lado do arrozal: cada lance tem tantos degraus quantos passos o caminho dá em linha reta, em ordem, a partir do poço de baixo.' },
-    { path: '00W10/1W011/10001/10011/11110', difficulty: 8, seen: '....?/..?.?/.?.../???../?.?..', measure: ['neighbours'], floor: true, note: 'Mudas contando vizinhos, mas parte dos canteiros está alagada.' },
+    { path: '01111/11001/W0011/0W110/00000', difficulty: 8, seen: '?.?.?/?..../..??./...../?.?..', seenShows: 'measure', measure: ['neighbours'], floor: true, note: 'Mudas contando vizinhos, mas parte dos canteiros está alagada.' },
     { path: '011110/11001W/100000/1000W1/111001/001111', difficulty: 8, measure: ['rows', 'runs'], floor: true, note: 'Os feixes das fileiras e o aqueduto de bambu — só juntos decidem.' },
     { path: '111000/101100/100100/110110/011010/00W01W', difficulty: 8, floor: true, note: 'O arroz que cresce passo a passo, num arrozal maior, com as alturas soltas muito parecidas.' },
     { path: '011110/110011/10W101/1W0111/000000/000000', difficulty: 9, measure: ['cols', 'runs'], floor: true, note: 'As marcas de cheia das colunas e a escada — só juntas decidem.' },
   ],
   heart: [
-    { path: '111111/100001/W00001/0W0001/011001/001111', difficulty: 10, seen: '????.?/?..??./..?.../..????/.?????/.??.??', measure: ['rows', 'neighbours'], floor: true, note: 'Coração: quase tudo alagado; os feixes das fileiras e as mudas que contam vizinhos.' },
+    { path: '001111/W01001/111011/000010/111010/W01110', difficulty: 10, seen: '.???../....../...???/..????/?.????/..?...', seenShows: 'measure', measure: ['rows', 'neighbours'], floor: true, note: 'Coração: parte alagada; os feixes das fileiras e as mudas que contam vizinhos.' },
     { path: '0000W0/000010/111110/10000W/110111/011100', difficulty: 10, seen: '??.?../...??./?...?./.?.?../?.?.../......', measure: ['runs', 'cols'], floor: true, note: 'Coração: o aqueduto e as marcas de cheia, com parte alagada.' },
-    { path: '111110/100010/111010/0010W0/W01000/111000', difficulty: 10, seen: '?.???./..??../.?.???/?..?../.?.?.?/.?..??', measure: ['neighbours', 'rows'], floor: true, note: 'Coração: as mudas e os feixes, com o arrozal meio alagado.' },
-    { path: '001110/001011/00100W/111000/100111/11110W', difficulty: 11, measure: ['cols', 'runs'], floor: true, note: 'Coração: as marcas de cheia e o aqueduto, num arrozal grande.' },
-    { path: '000111/011101/0W0011/000010/111010/W01110', difficulty: 11, measure: ['rows', 'runs'], floor: true, note: 'Coração: os feixes e a escada.' },
+    { path: '000000/011100/0W0110/W00011/111101/000111', difficulty: 10, seen: '?...?./?.??../....../.???../??.?.?/.?...?', seenShows: 'measure', measure: ['neighbours', 'rows'], floor: true, note: 'Coração: as mudas e os feixes, com o arrozal meio alagado.' },
+    { path: '001110/001011/00100W/111000/100111/11110W', difficulty: 10, measure: ['cols', 'runs'], floor: true, note: 'Coração: as marcas de cheia e o aqueduto, num arrozal grande.' },
+    { path: '000111/011101/0W0011/000010/111010/W01110', difficulty: 10, measure: ['rows', 'runs'], floor: true, note: 'Coração: os feixes e a escada.' },
   ],
 };
 

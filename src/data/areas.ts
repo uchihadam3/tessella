@@ -82,9 +82,14 @@ export const AREAS: AreaSpec[] = [
   },
   {
     id: 'measure', number: 2, name: { pt: 'Os Terraços', en: 'The Terraces' },
-    rule: { pt: 'Medida', en: 'Measure' }, glyph: 'measure',
+    rule: { pt: 'A medida', en: 'The measure' }, glyph: 'measure',
     lit: '#c8ec6e', accent: '#7fb33a', anchor: [190, -110], totem: true,
-    groups: OPEN_GROUPS('regions have size; darkness counts', 'many numbers', 'big background regions', 'mastery'),
+    groups: [
+      { key: 'paddies', count: 3, role: 'shown openly: the harvested path; sheaves counting each row (half the field flooded); water at the wells\' mark' },
+      { key: 'low', count: 6, role: 'only measures: rows and columns; levels two fingers apart; the bamboo aqueduct\'s runs; seedlings counting neighbours; rice growing step by step; flood marks with part flooded' },
+      { key: 'high', count: 5, role: 'the stair\'s flights; neighbours with part flooded; rows and runs; growth with near heights; columns and the stair' },
+      { key: 'heart', count: 5, role: 'two or three measures that only decide together, much of the field flooded' },
+    ],
   },
   {
     id: 'mold', number: 3, name: { pt: 'A Pedreira', en: 'The Quarry' },

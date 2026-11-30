@@ -44,19 +44,17 @@ test('an old save keeps its progress when the introductions grow to 20 panels', 
   const p = back!.panels;
   for (let i = 1; i <= 20; i++) assert(p[`twins.intro.${i}`]?.done, `twins.intro.${i} solved`);
   assert(p['twins.intro.4'].s === 't1' && p['twins.intro.20'].s === 't11', 'old answers moved with their panels');
-  // measure: old 1,2,3 are now 1,5,2; panel 3, 4 (new, before old 2's new place) count as solved
-  assert(p['measure.intro.1'].s === 'm1' && p['measure.intro.5'].s === 'm2' && p['measure.intro.2'].s === 'm3', 'measure moved');
-  assert(p['measure.intro.3']?.done && p['measure.intro.4']?.done, 'new panels before a solved one count as solved');
-  assert(!p['measure.intro.6'] && !p['measure.intro.20'], 'unsolved stay unsolved');
+  // (the Terraces were later rebuilt as "the measure": an unfinished old Terraces starts over)
+  assert(!Object.keys(p).some((k) => k.startsWith('measure.intro')), 'the old terraces introduction is gone');
 });
 
 test('a finished desert stays finished when its series become scenery puzzles', () => {
   const old = newSave(0) as unknown as { version: number; panels: Record<string, { s?: string; done?: number }> };
   old.version = 3;
-  old.panels = { 'mosaic.practice.1': { s: '0101', done: 1 }, 'mosaic.heart.6': { done: 1 }, 'measure.practice.2': { done: 1 } };
+  old.panels = { 'mosaic.practice.1': { s: '0101', done: 1 }, 'mosaic.heart.6': { done: 1 }, 'mold.practice.2': { done: 1 } };
   const back = saveFromCode(JSON.stringify(old))!;
   assert(back.version >= 4, 'v4');
   assert(!back.panels['mosaic.practice.1'] && !back.panels['mosaic.heart.6'], 'old desert series gone');
   assert(back.panels['mosaic.court.4']?.done && back.panels['mosaic.heart.3']?.done, 'new desert puzzles solved');
-  assert(back.panels['measure.practice.2']?.done, 'other places untouched');
+  assert(back.panels['mold.practice.2']?.done, 'other places untouched');
 });

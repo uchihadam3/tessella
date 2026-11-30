@@ -15,6 +15,8 @@ import { rng } from '../noise';
 import { audio } from '../../audio';
 import { hoodStation, pergolaStation, cableStation, mirageStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, glintStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
 import { DESERT_SEEN } from '../../data/puzzles/mosaic';
+import { fieldStation } from './terraces';
+import { TERRACES_SEEN } from '../../data/puzzles/measure';
 import { leavesStation, mushroomStation, birdsStation, stonesStation, antsStation, shedStation, leanStation, squirrelStation, firefliesStation, frogsStation, flockStation, flock, barkStation, dripsStation, dripsAndFliesStation, fogStation } from './grove';
 
 // ───────────────────────── station helpers ─────────────────────────
@@ -231,8 +233,9 @@ export function buildMeasure(world: World, pm: PanelManager): AreaCtx {
   const ax = axes('measure');
   const gp = ax.at(-48, 0);
   const gate = gateway(a, gp.x, gp.z, ax.ang, 4.4, 6.4, stone, M.wood());
-  const ip = ax.at(-56, 0);
-  const intro = introRows(a, ax, ip);
+  const L = (fw: number, side: number) => ax.at(fw, side);
+  const F = { x: ax.f.x, z: ax.f.z }, nF = { x: -ax.f.x, z: -ax.f.z }, R = { x: ax.r.x, z: ax.r.z }, nR = { x: -ax.r.x, z: -ax.r.z };
+  void nF;
   // paddies: shallow water planes on several terrace steps
   const rnd = rng(41);
   for (let i = 0; i < 26; i++) {
@@ -246,8 +249,6 @@ export function buildMeasure(world: World, pm: PanelManager): AreaCtx {
     m.position.set(p.x, y + 0.06, p.z);
     a.dynamic.add(m);
   }
-  const pr = ax.at(-18, 16);
-  const practice = row(a, a.group('practice'), 'practice', pr.x, pr.z, ax.ang, 4.2, pr.x - ax.r.x * 8, pr.z - ax.r.z * 8);
   // waterfall: a glowing sheet down a cliff face to the east
   const wf = ax.at(14, -22);
   const wy = a.y(wf.x, wf.z);
@@ -261,8 +262,6 @@ export function buildMeasure(world: World, pm: PanelManager): AreaCtx {
     mm.opacity = 0.65 + 0.1 * Math.sin(performance.now() / 300);
     void dt;
   });
-  const tr = ax.at(10, -12);
-  const trial = arc(a, a.group('trial'), 'trial', tr.x, tr.z, 7, ax.ang + Math.PI * 0.6, ax.ang + Math.PI * 1.1, true);
   // the top shrine: a small pagoda on the highest terrace
   const hp = ax.at(34, 8);
   const hy = a.y(hp.x, hp.z) + 0.6;
@@ -271,10 +270,40 @@ export function buildMeasure(world: World, pm: PanelManager): AreaCtx {
   for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) column(b, M.woodRed(), hp.x + sx * 3, hy, hp.z + sz * 3, 4.2, 0.22);
   b.batch.add(pagodaRoof(9, 2.6, 0.5), M.roofTeal(), mtx(hp.x, hy + 5.4, hp.z, ax.ang));
   b.batch.add(pagodaRoof(5.4, 2.0, 0.45), M.roofTeal(), mtx(hp.x, hy + 7.3, hp.z, ax.ang));
-  const heart = arc(a, a.group('heart'), 'heart', hp.x, hp.z, 6.6, ax.ang + Math.PI * 0.65, ax.ang + Math.PI * 1.35, true, undefined, () => hy, 6);
   a.addTotem(hp.x, hp.z, hy);
-  const mastery = masteryArc(a, ax, 14, 28);
-  finishChain(a, [intro, practice, trial, mastery, heart], gate);
+  // ── the measure: first shown, before the gate; then only numbers ──
+  const pd = a.group('paddies');
+  const paddies = [
+    fieldStation(a, pd[0], 'paddies', L(-58, -3), R, L(-58, -9), F, { show: 'harvest' }),
+    fieldStation(a, pd[1], 'paddies', L(-58, 3), nR, L(-58, 9.5), F, { show: 'harvest', rows: true, seen: TERRACES_SEEN['measure.paddies.2'] }),
+    fieldStation(a, pd[2], 'paddies', L(-66, 3.6), nR, L(-67, 9.5), F, { show: 'levels', delta: 0.13 }),
+  ];
+  const lo = a.group('low');
+  const low = [
+    fieldStation(a, lo[0], 'low', L(-34, -6.4), R, L(-34, -14), F, { show: 'plain', rows: true, cols: true }),
+    fieldStation(a, lo[1], 'low', L(-34, 6.4), nR, L(-34, 14), F, { show: 'levels', delta: 0.035 }),
+    fieldStation(a, lo[2], 'low', L(-20, -18.4), R, L(-20, -27), F, { show: 'plain', runs: 'bamboo' }),
+    fieldStation(a, lo[3], 'low', L(-20, 18.4), nR, L(-20, 26), F, { show: 'neighbours' }),
+    fieldStation(a, lo[4], 'low', L(-6, -2.4), R, L(-6, -10), F, { show: 'growth' }),
+    fieldStation(a, lo[5], 'low', L(-6, 4.6), nR, L(-6, 12.5), F, { show: 'harvest', cols: true, seen: TERRACES_SEEN['measure.low.6'] }),
+  ];
+  const hi = a.group('high');
+  const high = [
+    fieldStation(a, hi[0], 'high', L(8, -22.4), R, L(8, -31), F, { show: 'plain', runs: 'stairs' }),
+    fieldStation(a, hi[1], 'high', L(8, 22.4), nR, L(8, 30), F, { show: 'neighbours', seen: TERRACES_SEEN['measure.high.2'] }),
+    fieldStation(a, hi[2], 'high', L(20, -3.6), R, L(20, -12.5), F, { show: 'plain', rows: true, runs: 'bamboo' }),
+    fieldStation(a, hi[3], 'high', L(22, 20.4), nR, L(22, 29), F, { show: 'growth', tight: true }),
+    fieldStation(a, hi[4], 'high', L(-8, 31.6), nR, L(-8, 41), F, { show: 'plain', cols: true, runs: 'stairs' }),
+  ];
+  const he = a.group('heart');
+  const heart = [
+    fieldStation(a, he[0], 'heart', L(52, -3.4), R, L(52, -12), F, { show: 'neighbours', rows: true, seen: TERRACES_SEEN['measure.heart.1'] }),
+    fieldStation(a, he[1], 'heart', L(52, 19.6), nR, L(52, 28), F, { show: 'harvest', cols: true, runs: 'bamboo', seen: TERRACES_SEEN['measure.heart.2'] }),
+    fieldStation(a, he[2], 'heart', L(36, -16.4), R, L(36, -25), F, { show: 'neighbours', rows: true, seen: TERRACES_SEEN['measure.heart.3'] }),
+    fieldStation(a, he[3], 'heart', L(38, 31.6), nR, L(38, 40), F, { show: 'plain', cols: true, runs: 'bamboo' }),
+    fieldStation(a, he[4], 'heart', L(62, 8), nF, L(70, 8), F, { show: 'plain', rows: true, runs: 'stairs' }),
+  ];
+  finishChain(a, [paddies, low, high, heart], gate);
   addParticles(a, ax.A.x, ax.A.z, 50, 14, ['#ffffff', '#e8ffd0'], 'pollen');
   return a;
 }

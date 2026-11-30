@@ -10,7 +10,7 @@ import { solve } from '../src/puzzle/solver';
 import { solvePaths } from '../src/puzzle/pathsolver';
 
 /** path: W = well, 1 = path, 0 = dark. floor: read from any side. seen: '.' visible, '?' hidden */
-export type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean; measure?: Measure[] };
+export type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean; measure?: Measure[]; /** what the visible cells show: whether they are on the path (default), or only the measures */ seenShows?: 'path' | 'measure' };
 
 /**
  * What the place gives instead of a drawing (checked to leave one answer, with `seen` if any):
@@ -95,13 +95,15 @@ for (const [group, list] of Object.entries(G)) {
     if (sp.measure) {
       // every path the panel allows (with what can be seen fixed): only one may give these measures
       const m = (sp.seen ?? '').replace(/\//g, '');
-      const partial = sp.seen ? target.replace(/\//g, '').split('').map((c, j) => (m[j] === '?' ? '?' : c)) : null;
+      const partial = sp.seen && sp.seenShows !== 'measure' ? target.replace(/\//g, '').split('').map((c, j) => (m[j] === '?' ? '?' : c)) : null;
       const pp = partial ? Array.from({ length: def.h }, (_, y) => partial.slice(y * w, y * w + w).join('')).join('/') : undefined;
       const free = puzzle(id + '.free', { grid: tok.map((r) => r.join(' ')).join('\n'), ...(pp ? { target: pp, targetDisplay: 'world' as const } : {}), difficulty: 1 });
       const all = solvePaths(free, 400000, 60_000_000, 120_000);
       if (!all.complete) throw new Error(`${id}: too many paths to check the measures`);
       const firstWell = def.cells.findIndex((c) => c.glyph?.kind === 'well');
-      const sig = (lit: Uint8Array | number[]) => sp.measure!.map((ms) => measureOf(lit, w, def.h, ms, firstWell)).join('|');
+      // (neighbour counts can only be seen in the paddies that are not flooded)
+      const mask = (txt: string, ms: Measure) => (ms === 'neighbours' && sp.seen ? txt.split('').map((ch, j) => (m[j] === '?' ? '?' : ch)).join('') : txt);
+      const sig = (lit: Uint8Array | number[]) => sp.measure!.map((ms) => mask(measureOf(lit, w, def.h, ms, firstWell), ms)).join('|');
       const want = sig(st);
       const same = all.solutions.filter((sol) => sig(sol) === want).length;
       if (same !== 1) throw new Error(`${id}: the measures (${sp.measure.join('+')}) allow ${same} answers among ${all.solutions.length} paths`);

@@ -141,13 +141,13 @@ const P: AreaPuzzles = {
     }),
     puzzle('measure.high.2', {
       grid: `
-        .  .  wa .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
         .  wa .  .  .
         .  .  .  .  .
-        .  .  .  .  .
-        .  .  .  .  .
       `,
-      target: '00110/11011/10001/10011/11110',
+      target: '01111/11001/10011/01110/00000',
       targetDisplay: 'world',
       difficulty: 8,
       note: 'Mudas contando vizinhos, mas parte dos canteiros está alagada.',
@@ -199,16 +199,16 @@ const P: AreaPuzzles = {
     puzzle('measure.heart.1', {
       grid: `
         .  .  .  .  .  .
+        wa .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
         .  .  .  .  .  .
         wa .  .  .  .  .
-        .  wa .  .  .  .
-        .  .  .  .  .  .
-        .  .  .  .  .  .
       `,
-      target: '111111/100001/100001/010001/011001/001111',
+      target: '001111/101001/111011/000010/111010/101110',
       targetDisplay: 'world',
       difficulty: 10,
-      note: 'Coração: quase tudo alagado; os feixes das fileiras e as mudas que contam vizinhos.',
+      note: 'Coração: parte alagada; os feixes das fileiras e as mudas que contam vizinhos.',
     }),
     puzzle('measure.heart.2', {
       grid: `
@@ -228,12 +228,12 @@ const P: AreaPuzzles = {
       grid: `
         .  .  .  .  .  .
         .  .  .  .  .  .
-        .  .  .  .  .  .
-        .  .  .  .  wa .
+        .  wa .  .  .  .
         wa .  .  .  .  .
         .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      target: '111110/100010/111010/001010/101000/111000',
+      target: '000000/011100/010110/100011/111101/000111',
       targetDisplay: 'world',
       difficulty: 10,
       note: 'Coração: as mudas e os feixes, com o arrozal meio alagado.',
@@ -249,7 +249,7 @@ const P: AreaPuzzles = {
       `,
       target: '001110/001011/001001/111000/100111/111101',
       targetDisplay: 'world',
-      difficulty: 11,
+      difficulty: 10,
       note: 'Coração: as marcas de cheia e o aqueduto, num arrozal grande.',
     }),
     puzzle('measure.heart.5', {
@@ -263,7 +263,7 @@ const P: AreaPuzzles = {
       `,
       target: '000111/011101/010011/000010/111010/101110',
       targetDisplay: 'world',
-      difficulty: 11,
+      difficulty: 10,
       note: 'Coração: os feixes e a escada.',
     }),
   ],
@@ -276,8 +276,8 @@ export default P;
 export const TERRACES_SEEN: Record<string, string> = {
   "measure.paddies.2": "?.?./?..?/??../?.?.",
   "measure.low.6": ".?.??/..??./..???/....?/..?..",
-  "measure.high.2": "....?/..?.?/.?.../???../?.?..",
-  "measure.heart.1": "????.?/?..??./..?.../..????/.?????/.??.??",
+  "measure.high.2": "?.?.?/?..../..??./...../?.?..",
+  "measure.heart.1": ".???../....../...???/..????/?.????/..?...",
   "measure.heart.2": "??.?../...??./?...?./.?.?../?.?.../......",
-  "measure.heart.3": "?.???./..??../.?.???/?..?../.?.?.?/.?..??"
+  "measure.heart.3": "?...?./?.??../....../.???../??.?.?/.?...?"
 };

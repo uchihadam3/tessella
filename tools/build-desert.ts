@@ -23,21 +23,27 @@ const G: Record<string, Spec[]> = {
   light: [
     { path: '0W00/0111/0001/00W1', difficulty: 2, note: 'A luz da pérgola cai no chão, ao lado do painel; os poços no piso dizem que aquele chão é o painel.' },
     { path: 'W100/0100/0111/000W', difficulty: 3, note: 'Uma estela faz sombra num pedaço do caminho; atrás dela o caminho inteiro está gravado.' },
-    // from here on the drawing is never where you are looking
-    { path: 'W110/0010/0110/0W00', difficulty: 3, floor: true, note: 'Um poço velho ao lado do painel. De longe é só um poço; debruçado na borda, o caminho está no fundo.' },
-    { path: '0W00/0110/0010/0W10', difficulty: 3, note: 'Uma coluna caída, oca. Olhando por dentro dela, da ponta aberta, o caminho está gravado no fundo.' },
-    { path: 'W0000/11100/00100/00111/0000W', difficulty: 4, note: 'Uma casinha fechada, com a porta do lado de trás: lá dentro, no escuro, a luz desenha o caminho na parede.' },
+    // from here on nothing shows the drawing: each panel has its own way to be found
+    { path: '00W00/00100/01100/01000/0111W', difficulty: 3, floor: true, note: 'O próprio cabo que liga este painel faz o caminho: sai de um poço no chão, dobra pelas casas e entra no outro.' },
+    { path: 'W1000/01000/11000/1001W/11110', difficulty: 4, floor: true, note: 'Um piso de lajes todas iguais. Não há nada para ver — mas andando por cima, as lajes do caminho soam ocas.' },
+    { path: '0W000/01110/W0011/11001/01111', difficulty: 4, floor: true, note: 'Tiras de pano penduradas sobre cada casa. As de fora do caminho estão amarradas no chão; as do caminho estão soltas e o vento as balança.' },
+    { path: '00111/0110W/110W0/10010/11110', difficulty: 5, floor: true, seen: '...../...../...../??.../??...', note: 'O rastro de um bicho que foi de um poço d\'água ao outro — o vento cobriu um trecho de areia, e o resto se deduz.' },
   ],
   court: [
-    { path: '0W000/01110/00010/01110/W1000', difficulty: 4, floor: true, note: 'Um laguinho que espelha o céu. De perto, olhando bem para baixo, a água fica transparente e o fundo mostra o caminho.' },
-    { path: '00W00/00100/01100/01000/0111W', difficulty: 5, floor: true, note: 'O próprio cabo que liga este painel faz o caminho: sai de um poço no chão, dobra pelas casas e entra no outro.' },
-    { path: '0001W/00110/01100/11000/W0000', difficulty: 5, note: 'Um bloco de pedra fechado, sem porta. Num dos lados há uma fresta: espiando por ela, o caminho está na parede de dentro.' },
-    { path: '0W110/00010/01110/01000/01W00', difficulty: 6, floor: true, note: 'Pegadas na areia: alguém andou de um poço ao outro. As marcas na borda contam as casas.' },
+    { path: 'W1000/01110/00010/00010/01110/W1000', difficulty: 4, note: 'Pedras saltadas num muro à beira do tanque: uma figura que para na linha d\'água. O reflexo completa o caminho.' },
+    { path: '01111/11001/100W1/10W00/11100', difficulty: 5, note: 'Uma parede rabiscada de vermelho, com pontinhos azuis. Olhando por um vidro vermelho, o vermelho some e o caminho aparece.' },
+    { path: '11110/100W0/1000W/11001/01111', difficulty: 5, note: 'Um nicho com uma lamparina e uma escultura de pedras sem forma: a sombra dela na parede é o caminho.' },
+    { path: 'W10000/010111/110101/101101/111001/0000W1', difficulty: 6, floor: true, note: 'Canais d\'água com comportas: a água sobe num poço e corre pelos canais abertos, até em becos sem saída. O caminho é por onde ela chega ao outro poço.' },
+    { path: 'W10W0/01011/01101/00101/00111', difficulty: 6, note: 'Dois muros cheios de furos, um atrás do outro. De um único ponto, os furos do caminho se alinham e o céu aparece através deles.' },
+    { path: '0011W/01100/110W1/10001/11111', difficulty: 6, note: 'Tocos de coluna com blocos em cima, espalhados. De um único ponto, os blocos se encaixam no caminho e os tambores caídos são os poços.' },
+    { path: '11100/1011W/10000/11111/0000W', difficulty: 7, floor: true, note: 'Um labirinto sem teto: a planta dele é o painel. O único jeito de atravessar de um poço ao outro é o caminho.' },
   ],
   heart: [
-    { path: '00111/11101/W0001/00111/W1100', difficulty: 7, note: 'Coração: folhas de ouro espalhadas em hastes. Só de um ponto, que ninguém marca, elas se encaixam e formam o caminho.' },
-    { path: 'W11000/001000/001110/000010/011110/0W0000', difficulty: 8, floor: true, note: 'Coração: o caminho está no mosaico do pátio, em ladrilhos um pouco mais escuros. De perto não se vê; da escada do santuário, sim.' },
-    { path: '000W00/011100/010000/011110/000010/W11110', difficulty: 9, floor: true, seen: '....../....../....../....??/....??/......', note: 'Coração: pedras escuras nas dunas, que de baixo parecem soltas. Do alto do santuário formam o caminho — um monte de areia cobre um pedaço, e o resto se deduz.' },
+    { path: '11100/10110/110W0/0110W/00111', difficulty: 8, note: 'Coração: dois muros furados atrás de um tanque. O ponto onde os furos se alinham fica no ar, sobre a água — só se vê no reflexo.' },
+    { path: '111000/101100/110110/011011/W01001/11100W', difficulty: 8, floor: true, note: 'Coração: um labirinto com vários caminhos de um poço ao outro. Só o chão de um deles soa oco.' },
+    { path: '01W000/110000/100111/111101/000011/W11110', difficulty: 8, note: 'Coração: blocos escuros sobre tocos nas dunas. Só se encaixam vistos do alto da escada do santuário.' },
+    { path: '111111/100001/11000W/011110/000011/00000W', difficulty: 9, floor: true, note: 'Coração: os mesmos canais, mas a água secou. Pelas comportas, deduzir por onde ela correria de um poço ao outro — sem se perder nos becos.' },
+    { path: '00000/01111/1100W/101W0/11100', difficulty: 9, note: 'Coração: duas lamparinas, uma escultura — cada pedra faz duas sombras. O caminho é só onde as duas caem juntas, a sombra mais escura.' },
   ],
 };
 let out = `/**
@@ -89,7 +95,7 @@ for (const [group, list] of Object.entries(G)) {
       const r2 = solve(p2, { maxSolutions: 2 });
       if (r2.solutions.length !== 1) throw new Error(`${id}: what can be seen allows ${r2.solutions.length} answers`);
     }
-    out += `    puzzle('${id}', {\n      grid: \`\n${grid}\n      \`,\n      target: '${target}',\n      targetDisplay: 'world',\n      difficulty: ${sp.difficulty},\n      note: ${JSON.stringify(sp.note).replace(/^"|"$/g, "'")},\n    }),\n`;
+    out += `    puzzle('${id}', {\n      grid: \`\n${grid}\n      \`,\n      target: '${target}',\n      targetDisplay: 'world',\n      difficulty: ${sp.difficulty},\n      note: '${sp.note.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}',\n    }),\n`;
   });
   out += '  ],\n';
 }

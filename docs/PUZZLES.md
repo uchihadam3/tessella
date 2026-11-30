@@ -421,7 +421,7 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## O Templo das Areias — O caminho do sol (15)
+## O Templo das Areias — O caminho do sol (21)
 
 ### gate
 
@@ -437,26 +437,32 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 |---|---|---|---|---|---|
 | mosaic.light.1 | 4×4 | well + Placa | 1 | 2 | A luz da pérgola cai no chão, ao lado do painel; os poços no piso dizem que aquele chão é o painel. |
 | mosaic.light.2 | 4×4 | well + Placa | 1 | 3 | Uma estela faz sombra num pedaço do caminho; atrás dela o caminho inteiro está gravado. |
-| mosaic.light.3 | 4×4 | well + Placa | 1 | 3 | Um poço velho ao lado do painel. De longe é só um poço; debruçado na borda, o caminho está no fundo. |
-| mosaic.light.4 | 4×4 | well + Placa | 1 | 3 | Uma coluna caída, oca. Olhando por dentro dela, da ponta aberta, o caminho está gravado no fundo. |
-| mosaic.light.5 | 5×5 | well + Placa | 1 | 4 | Uma casinha fechada, com a porta do lado de trás: lá dentro, no escuro, a luz desenha o caminho na parede. |
+| mosaic.light.3 | 5×5 | well + Placa | 1 | 3 | O próprio cabo que liga este painel faz o caminho: sai de um poço no chão, dobra pelas casas e entra no outro. |
+| mosaic.light.4 | 5×5 | well + Placa | 1 | 4 | Um piso de lajes todas iguais. Não há nada para ver — mas andando por cima, as lajes do caminho soam ocas. |
+| mosaic.light.5 | 5×5 | well + Placa | 1 | 4 | Tiras de pano penduradas sobre cada casa. As de fora do caminho estão amarradas no chão; as do caminho estão soltas e o vento as balança. |
+| mosaic.light.6 | 5×5 | well + Placa | 1 | 5 | O rastro de um bicho que foi de um poço d'água ao outro — o vento cobriu um trecho de areia, e o resto se deduz. |
 
 ### court
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mosaic.court.1 | 5×5 | well + Placa | 1 | 4 | Um laguinho que espelha o céu. De perto, olhando bem para baixo, a água fica transparente e o fundo mostra o caminho. |
-| mosaic.court.2 | 5×5 | well + Placa | 1 | 5 | O próprio cabo que liga este painel faz o caminho: sai de um poço no chão, dobra pelas casas e entra no outro. |
-| mosaic.court.3 | 5×5 | well + Placa | 1 | 5 | Um bloco de pedra fechado, sem porta. Num dos lados há uma fresta: espiando por ela, o caminho está na parede de dentro. |
-| mosaic.court.4 | 5×5 | well + Placa | 1 | 6 | Pegadas na areia: alguém andou de um poço ao outro. As marcas na borda contam as casas. |
+| mosaic.court.1 | 5×6 | well + Placa | 1 | 4 | Pedras saltadas num muro à beira do tanque: uma figura que para na linha d'água. O reflexo completa o caminho. |
+| mosaic.court.2 | 5×5 | well + Placa | 1 | 5 | Uma parede rabiscada de vermelho, com pontinhos azuis. Olhando por um vidro vermelho, o vermelho some e o caminho aparece. |
+| mosaic.court.3 | 5×5 | well + Placa | 1 | 5 | Um nicho com uma lamparina e uma escultura de pedras sem forma: a sombra dela na parede é o caminho. |
+| mosaic.court.4 | 6×6 | well + Placa | 1 | 6 | Canais d'água com comportas: a água sobe num poço e corre pelos canais abertos, até em becos sem saída. O caminho é por onde ela chega ao outro poço. |
+| mosaic.court.5 | 5×5 | well + Placa | 1 | 6 | Dois muros cheios de furos, um atrás do outro. De um único ponto, os furos do caminho se alinham e o céu aparece através deles. |
+| mosaic.court.6 | 5×5 | well + Placa | 1 | 6 | Tocos de coluna com blocos em cima, espalhados. De um único ponto, os blocos se encaixam no caminho e os tambores caídos são os poços. |
+| mosaic.court.7 | 5×5 | well + Placa | 1 | 7 | Um labirinto sem teto: a planta dele é o painel. O único jeito de atravessar de um poço ao outro é o caminho. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| mosaic.heart.1 | 5×5 | well + Placa | 1 | 7 | Coração: folhas de ouro espalhadas em hastes. Só de um ponto, que ninguém marca, elas se encaixam e formam o caminho. |
-| mosaic.heart.2 | 6×6 | well + Placa | 1 | 8 | Coração: o caminho está no mosaico do pátio, em ladrilhos um pouco mais escuros. De perto não se vê; da escada do santuário, sim. |
-| mosaic.heart.3 | 6×6 | well + Placa | 1 | 9 | Coração: pedras escuras nas dunas, que de baixo parecem soltas. Do alto do santuário formam o caminho — um monte de areia cobre um pedaço, e o resto se deduz. |
+| mosaic.heart.1 | 5×5 | well + Placa | 1 | 8 | Coração: dois muros furados atrás de um tanque. O ponto onde os furos se alinham fica no ar, sobre a água — só se vê no reflexo. |
+| mosaic.heart.2 | 6×6 | well + Placa | 1 | 8 | Coração: um labirinto com vários caminhos de um poço ao outro. Só o chão de um deles soa oco. |
+| mosaic.heart.3 | 6×6 | well + Placa | 1 | 8 | Coração: blocos escuros sobre tocos nas dunas. Só se encaixam vistos do alto da escada do santuário. |
+| mosaic.heart.4 | 6×6 | well + Placa | 1 | 9 | Coração: uma laje alta sobre um tanque, rabiscada por baixo. Só pelo vidro vermelho, olhando o reflexo na água, o caminho aparece. |
+| mosaic.heart.5 | 5×5 | well + Placa | 1 | 9 | Coração: duas lamparinas, uma escultura — cada pedra faz duas sombras. O caminho é só onde as duas caem juntas, a sombra mais escura. |
 
 ### secret
 

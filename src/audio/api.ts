@@ -11,7 +11,7 @@ export type MusicCue =
   | 'menu'            // main menu over the island
   | 'silence';
 
-export type Surface = 'grass' | 'stone' | 'sand' | 'wood' | 'gravel' | 'water' | 'leaves' | 'crystal' | 'marble';
+export type Surface = 'grass' | 'stone' | 'sand' | 'wood' | 'gravel' | 'water' | 'leaves' | 'crystal' | 'marble' | 'hollow';
 
 export type AmbienceLayer = 'wind' | 'sea' | 'birds' | 'stream' | 'insects' | 'cave' | 'leaves' | 'night' | 'gulls' | 'chimes';
 

@@ -99,9 +99,9 @@ export const AREAS: AreaSpec[] = [
     lit: '#4fd8e0', accent: '#d9a441', anchor: [141, 169], totem: true,
     groups: [
       { key: 'gate', count: 3, role: 'the sun on the panel through a pierced canopy: all of it, part (a palm frond), none (a cloth: read the holes from below)' },
-      { key: 'light', count: 5, role: 'pergolas, the sun on a floor: shown; a stele shades part (carved on its back); sand (deduce); all buried (look up); a wall (unfold)' },
-      { key: 'court', count: 4, role: 'a bronze plate throws it onto a far wall; two pierced roofs (only where both are open); polished tiles that gleam from one spot; beams (the path is the shadow)' },
-      { key: 'heart', count: 3, role: 'two ways at once: stele and sand, two roofs over a buried floor, beams with sand' },
+      { key: 'light', count: 6, role: 'pergolas, the sun on a floor (shown; a stele shades part, carved on its back); then hidden, each its own way: the cable route, hollow slabs (listen), loose cloth strips (what moves), tracks with a drift (deduce)' },
+      { key: 'court', count: 7, role: 'each found its own way: a reflection completes a half; a red glass decodes a scribbled wall; a lamp throws a lump\'s shadow; water in channels; two pierced walls line up from one spot; stumps and blocks line up from one spot; a maze' },
+      { key: 'heart', count: 5, role: 'two ways at once: pierced walls lining up only in a reflection; a maze with loops whose right way sounds hollow; blocks lining up from the top of the stairs; dry channels (follow the gates); two lamps (the darkest shade)' },
     ],
   },
   {

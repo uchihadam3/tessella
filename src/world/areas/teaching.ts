@@ -13,7 +13,7 @@ import type { PuzzleDef } from '../../puzzle/types';
 import type { AreaId } from '../../data/areas';
 import { rng } from '../noise';
 import { audio } from '../../audio';
-import { hoodStation, pergolaStation, wellStation, tubeStation, darkRoomStation, clearPoolStation, cableStation, peepholeStation, footprintStation, alignStation, dunesStation } from './desert';
+import { hoodStation, pergolaStation, cableStation, hollowStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, shadowStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
 import { DESERT_SEEN } from '../../data/puzzles/mosaic';
 
 // ───────────────────────── station helpers ─────────────────────────
@@ -394,13 +394,6 @@ export function buildContour(world: World, pm: PanelManager): AreaCtx {
 
 // ───────────────────────── 5. Mosaic — the Sand Temple ─────────────────────────
 
-/** a panel standing on its own (its drawing is in the floor around it) */
-function lonePanelAt(a: AreaCtx, def: PuzzleDef, P: { x: number; z: number }, face: { x: number; z: number }, y: number, view: { x: number; y: number; z: number; t: { x: number; z: number } }) {
-  const p = a.panel(def, { x: P.x, z: P.z, y, yaw: yawToward(P.x, P.z, P.x + face.x, P.z + face.z) }, 'heart');
-  p.view.root.userData.clue = { x: view.x, z: view.z, tx: view.t.x, tz: view.t.z, floor: view.y, look: 'down' };
-  return p;
-}
-
 export function buildMosaic(world: World, pm: PanelManager): AreaCtx {
   const a = new AreaCtx('mosaic', world, pm);
   const b = a.build;
@@ -427,32 +420,6 @@ export function buildMosaic(world: World, pm: PanelManager): AreaCtx {
       b.batch.add(G.box(1.12, 0.06, 1.12), tileMats[k], mtx(q.x, cy + 0.0, q.z, rot));
     }
   }
-  // a second, smaller mosaic at the foot of the stairs. Hidden in it: the path of the heart's
-  // second panel — its tiles a shade darker, its wells two little dark rounds. From the floor the
-  // rings hide it; from the stairs above, it shows.
-  const hd = a.group('heart');
-  const mosaicDef = hd[1];
-  const darkMats = [mat('mosTd', { color: '#24898b', roughness: 0.4, detail: 0.08, scale: 3 }), mat('mosGd', { color: '#b07c26', roughness: 0.4, detail: 0.08, scale: 3 }), mat('mosWd', { color: '#cdbf9f', roughness: 0.5, detail: 0.08, scale: 3 })];
-  const holeMat = new THREE.MeshStandardMaterial({ color: '#3a2a1a', roughness: 1 });
-  const mt = (mosaicDef.target ?? '').replace(/\//g, '');
-  const PATCH = 8, pc0 = { fw: 6, side: -5.6 }, pts = 1.0;
-  for (let i = 0; i < PATCH; i++) {
-    for (let j = 0; j < PATCH; j++) {
-      const di = Math.abs(i - (PATCH - 1) / 2), dj = Math.abs(j - (PATCH - 1) / 2);
-      const k = Math.floor(Math.max(di, dj) + (di === dj ? 1 : 0)) % 3;
-      // (rows run along the stairs, row 0 nearest the sanctuary)
-      const r = PATCH - 2 - i, c = j - 1;
-      const pk = r >= 0 && r < mosaicDef.h && c >= 0 && c < mosaicDef.w ? r * mosaicDef.w + c : -1;
-      const on = pk >= 0 && mt[pk] === '1';
-      const q = L(pc0.fw + (i - (PATCH - 1) / 2) * pts, pc0.side + (j - (PATCH - 1) / 2) * pts);
-      b.batch.add(G.box(pts * 0.93, 0.06, pts * 0.93), on ? darkMats[k] : tileMats[k], mtx(q.x, cy + 0.0, q.z, rot));
-      if (on && mosaicDef.cells[pk].glyph?.kind === 'well') {
-        const h = new THREE.Mesh(new THREE.CircleGeometry(0.17, 16).rotateX(-Math.PI / 2), holeMat);
-        h.position.set(q.x, cy + 0.032, q.z);
-        a.dynamic.add(h);
-      }
-    }
-  }
   for (let i = 0; i < 16; i++) {
     const side = Math.floor(i / 4), k = i % 4;
     const t = -15 + k * 10;
@@ -477,30 +444,43 @@ export function buildMosaic(world: World, pm: PanelManager): AreaCtx {
   const modes: ('full' | 'frond' | 'cloth')[] = ['full', 'frond', 'cloth'];
   const gateG = gd.map((def, i) => hoodStation(a, def, 'gate', L(-52, (i - 1) * 6), nF, modes[i] ?? 'full', sand));
 
-  // ── the avenue: pergolas, the sun on a floor ──
+  // ── the avenue: pergolas, the sun on a floor — then nothing shows the drawing any more ──
   const ld = a.group('light');
+  const lvl = (q: { x: number; z: number }, r: number) => {
+    let y = -Infinity;
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) y = Math.max(y, a.y(q.x + (i / 2) * r, q.z + (j / 2) * r));
+    return y + 0.05;
+  };
+  const cableA = L(-27, 8);
   const light = [
     pergolaStation(a, ld[0], 'light', L(-34, 3.6), R, sand, sandS),
     pergolaStation(a, ld[1], 'light', L(-34, -3.6), nR, sand, sandS, { stele: { fromCol: 2, cols: 2 } }),
-    // (from here on, the drawing is never where you are looking — each one hidden a new way)
-    wellStation(a, ld[2], 'light', L(-25, 4.5), nR, sand, M.woodDark()),
-    tubeStation(a, ld[3], 'light', L(-25, -4.5), R, L(-25, -8.2), F, sand),
-    darkRoomStation(a, ld[4], 'light', L(-14, -21.6), R, L(-14, -25.5), nR, sand),
+    cableStation(a, ld[2], 'light', cableA, nR, sandS, lvl(cableA, 3.2)),
+    hollowStation(a, ld[3], 'light', L(-27, -12.4), R, L(-27, -7.6), F, sand, sandS),
+    swayStation(a, ld[4], 'light', L(-26.6, 15.2), F, L(-21.6, 15.2), F, M.woodDark(), sand),
+    tracksStation(a, ld[5], 'light', L(-21.5, -12), nR, L(-21.5, -16.2), nR, sand, DESERT_SEEN['mosaic.light.6'] ?? ''),
   ];
 
-  // ── the court ──
+  // ── the court: each panel's drawing found its own way ──
   const cd = a.group('court');
   const court = [
-    clearPoolStation(a, cd[0], 'court', L(4, 12.8), nR, L(4, 9), sand, cy),
-    cableStation(a, cd[1], 'court', L(-13, 9), F, sandS, cy),
-    peepholeStation(a, cd[2], 'court', L(12, 13.6), nR, L(12, 9), F, sand, cy),
-    footprintStation(a, cd[3], 'court', L(-13, -13.9), R, L(-13, -9), nF, sand, cy),
+    mirrorHalfStation(a, cd[0], 'court', L(2.6, 10.6), nR, L(-2, 15.6), nR, sand, cy),
+    redGlassStation(a, cd[1], 'court', L(-11.2, 10.4), nR, L(-15, 14.6), nR, L(-15, 9.4), sand, cy),
+    shadowStation(a, cd[2], 'court', L(-7.2, -11.4), R, L(-10.5, -14.6), R, sand, cy),
+    channelsStation(a, cd[3], 'court', L(0.4, -5), nF, L(5, -5), F, sand, cy),
+    pierceStation(a, cd[4], 'court', L(13, 6.2), R, new THREE.Vector3(L(15.2, 7.6).x, cy + 1.62, L(15.2, 7.6).z), R, sand, cy, { tilt: 0.3 }),
+    ruinsAlignStation(a, cd[5], 'court', L(-11.2, -2.6), nF, new THREE.Vector3(L(-13.8, -1.4).x, cy + 1.62, L(-13.8, -1.4).z), nR, mat('ruinBlock', { color: '#8c6c49', roughness: 0.9, detail: 0.25, scale: 1.4 }), M.iron(), cy, { kMax: 1.3 }),
+    mazeStation(a, cd[6], 'court', L(-5, 24.2), R, L(-5, 32.5), R, sand, sandS),
   ];
-  // ── the heart ──
+  // ── the heart: two of those ways at once ──
+  const hd = a.group('heart');
+  const hEye = L(14.2, 2), hWater = cy + 0.28;
   const heart = [
-    alignStation(a, hd[0], 'heart', L(10.5, 2.2), nF, L(1.2, 1.6), { x: F.x + R.x * 0.32, z: F.z + R.z * 0.32 }, cy),
-    lonePanelAt(a, hd[1], L(0.9, -5.6), nF, cy, { ...L(15.5, -10.35), y: cy + (roofY - cy) * (5.5 / 12), t: L(6, -5.6) }),
-    dunesStation(a, hd[2], 'heart', L(21, 21), R, L(31, 26), R, DESERT_SEEN['mosaic.heart.3'] ?? '', { ...L(28, 8.2), y: roofY }),
+    pierceStation(a, hd[0], 'heart', L(14.2, -1.2), nF, new THREE.Vector3(hEye.x, 2 * hWater - (cy + 1.62), hEye.z), nF, sand, cy, { tilt: 0.46, dA: 4.6, dB: 8.4, csB: 0.6, pool: { y: hWater, from: 0.45, to: 4.25, width: 5.2 } }),
+    mazeStation(a, hd[1], 'heart', L(-5, -24.6), nR, L(-5, -33.5), nR, sand, sandS, 3),
+    ruinsAlignStation(a, hd[2], 'heart', L(30.5, -18.2), nF, new THREE.Vector3(L(30.5, -8.35).x, roofY + 1.62, L(30.5, -8.35).z), nR, M.stoneDark(), M.iron(), cy, { tilt: -0.42, D0: 14, cs: 1.25, kMin: 0.62, kMax: 1.3 }),
+    channelsStation(a, hd[3], 'heart', L(21.2, 16), nF, L(26.2, 16), F, sand, lvl(L(26.2, 16), 3.6), false),
+    shadowStation(a, hd[4], 'heart', L(4.6, -11.4), R, L(1, -14.6), R, sand, cy, true),
   ];
   a.addTotem(S.x, S.z, roofY + 4.8);
   a.exclude(C.x, C.z, 26);

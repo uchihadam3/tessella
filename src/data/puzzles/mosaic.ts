@@ -72,58 +72,6 @@ const P: AreaPuzzles = {
     }),
     puzzle('mosaic.light.3', {
       grid: `
-        wa .  .  .
-        .  .  .  .
-        .  .  .  .
-        .  wa .  .
-      `,
-      target: '1110/0010/0110/0100',
-      targetDisplay: 'world',
-      difficulty: 3,
-      note: 'Um poço velho ao lado do painel. De longe é só um poço; debruçado na borda, o caminho está no fundo.',
-    }),
-    puzzle('mosaic.light.4', {
-      grid: `
-        .  wa .  .
-        .  .  .  .
-        .  .  .  .
-        .  wa .  .
-      `,
-      target: '0100/0110/0010/0110',
-      targetDisplay: 'world',
-      difficulty: 3,
-      note: 'Uma coluna caída, oca. Olhando por dentro dela, da ponta aberta, o caminho está gravado no fundo.',
-    }),
-    puzzle('mosaic.light.5', {
-      grid: `
-        wa .  .  .  .
-        .  .  .  .  .
-        .  .  .  .  .
-        .  .  .  .  .
-        .  .  .  .  wa
-      `,
-      target: '10000/11100/00100/00111/00001',
-      targetDisplay: 'world',
-      difficulty: 4,
-      note: 'Uma casinha fechada, com a porta do lado de trás: lá dentro, no escuro, a luz desenha o caminho na parede.',
-    }),
-  ],
-  court: [
-    puzzle('mosaic.court.1', {
-      grid: `
-        .  wa .  .  .
-        .  .  .  .  .
-        .  .  .  .  .
-        .  .  .  .  .
-        wa .  .  .  .
-      `,
-      target: '01000/01110/00010/01110/11000',
-      targetDisplay: 'world',
-      difficulty: 4,
-      note: 'Um laguinho que espelha o céu. De perto, olhando bem para baixo, a água fica transparente e o fundo mostra o caminho.',
-    }),
-    puzzle('mosaic.court.2', {
-      grid: `
         .  .  wa .  .
         .  .  .  .  .
         .  .  .  .  .
@@ -132,34 +80,142 @@ const P: AreaPuzzles = {
       `,
       target: '00100/00100/01100/01000/01111',
       targetDisplay: 'world',
-      difficulty: 5,
+      difficulty: 3,
       note: 'O próprio cabo que liga este painel faz o caminho: sai de um poço no chão, dobra pelas casas e entra no outro.',
     }),
-    puzzle('mosaic.court.3', {
+    puzzle('mosaic.light.4', {
       grid: `
+        wa .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
         .  .  .  .  wa
+        .  .  .  .  .
+      `,
+      target: '11000/01000/11000/10011/11110',
+      targetDisplay: 'world',
+      difficulty: 4,
+      note: 'Um piso de lajes todas iguais. Não há nada para ver — mas andando por cima, as lajes do caminho soam ocas.',
+    }),
+    puzzle('mosaic.light.5', {
+      grid: `
+        .  wa .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+      `,
+      target: '01000/01110/10011/11001/01111',
+      targetDisplay: 'world',
+      difficulty: 4,
+      note: 'Tiras de pano penduradas sobre cada casa. As de fora do caminho estão amarradas no chão; as do caminho estão soltas e o vento as balança.',
+    }),
+    puzzle('mosaic.light.6', {
+      grid: `
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  wa .
+        .  .  .  .  .
+        .  .  .  .  .
+      `,
+      target: '00111/01101/11010/10010/11110',
+      targetDisplay: 'world',
+      difficulty: 5,
+      note: 'O rastro de um bicho que foi de um poço d\'água ao outro — o vento cobriu um trecho de areia, e o resto se deduz.',
+    }),
+  ],
+  court: [
+    puzzle('mosaic.court.1', {
+      grid: `
+        wa .  .  .  .
+        .  .  .  .  .
         .  .  .  .  .
         .  .  .  .  .
         .  .  .  .  .
         wa .  .  .  .
       `,
-      target: '00011/00110/01100/11000/10000',
+      target: '11000/01110/00010/00010/01110/11000',
+      targetDisplay: 'world',
+      difficulty: 4,
+      note: 'Pedras saltadas num muro à beira do tanque: uma figura que para na linha d\'água. O reflexo completa o caminho.',
+    }),
+    puzzle('mosaic.court.2', {
+      grid: `
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  wa .
+        .  .  wa .  .
+        .  .  .  .  .
+      `,
+      target: '01111/11001/10011/10100/11100',
       targetDisplay: 'world',
       difficulty: 5,
-      note: 'Um bloco de pedra fechado, sem porta. Num dos lados há uma fresta: espiando por ela, o caminho está na parede de dentro.',
+      note: 'Uma parede rabiscada de vermelho, com pontinhos azuis. Olhando por um vidro vermelho, o vermelho some e o caminho aparece.',
+    }),
+    puzzle('mosaic.court.3', {
+      grid: `
+        .  .  .  .  .
+        .  .  .  wa .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  .
+      `,
+      target: '11110/10010/10001/11001/01111',
+      targetDisplay: 'world',
+      difficulty: 5,
+      note: 'Um nicho com uma lamparina e uma escultura de pedras sem forma: a sombra dela na parede é o caminho.',
     }),
     puzzle('mosaic.court.4', {
       grid: `
-        .  wa .  .  .
-        .  .  .  .  .
-        .  .  .  .  .
-        .  .  .  .  .
-        .  .  wa .  .
+        wa .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  wa .
       `,
-      target: '01110/00010/01110/01000/01100',
+      target: '110000/010111/110101/101101/111001/000011',
       targetDisplay: 'world',
       difficulty: 6,
-      note: 'Pegadas na areia: alguém andou de um poço ao outro. As marcas na borda contam as casas.',
+      note: 'Canais d\'água com comportas: a água sobe num poço e corre pelos canais abertos, até em becos sem saída. O caminho é por onde ela chega ao outro poço.',
+    }),
+    puzzle('mosaic.court.5', {
+      grid: `
+        wa .  .  wa .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+      `,
+      target: '11010/01011/01101/00101/00111',
+      targetDisplay: 'world',
+      difficulty: 6,
+      note: 'Dois muros cheios de furos, um atrás do outro. De um único ponto, os furos do caminho se alinham e o céu aparece através deles.',
+    }),
+    puzzle('mosaic.court.6', {
+      grid: `
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  wa .
+        .  .  .  .  .
+        .  .  .  .  .
+      `,
+      target: '00111/01100/11011/10001/11111',
+      targetDisplay: 'world',
+      difficulty: 6,
+      note: 'Tocos de coluna com blocos em cima, espalhados. De um único ponto, os blocos se encaixam no caminho e os tambores caídos são os poços.',
+    }),
+    puzzle('mosaic.court.7', {
+      grid: `
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  wa
+      `,
+      target: '11100/10111/10000/11111/00001',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'Um labirinto sem teto: a planta dele é o painel. O único jeito de atravessar de um poço ao outro é o caminho.',
     }),
   ],
   heart: [
@@ -167,42 +223,69 @@ const P: AreaPuzzles = {
       grid: `
         .  .  .  .  .
         .  .  .  .  .
-        wa .  .  .  .
+        .  .  .  wa .
+        .  .  .  .  wa
         .  .  .  .  .
-        wa .  .  .  .
       `,
-      target: '00111/11101/10001/00111/11100',
+      target: '11100/10110/11010/01101/00111',
       targetDisplay: 'world',
-      difficulty: 7,
-      note: 'Coração: folhas de ouro espalhadas em hastes. Só de um ponto, que ninguém marca, elas se encaixam e formam o caminho.',
+      difficulty: 8,
+      note: 'Coração: dois muros furados atrás de um tanque. O ponto onde os furos se alinham fica no ar, sobre a água — só se vê no reflexo.',
     }),
     puzzle('mosaic.heart.2', {
       grid: `
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
         wa .  .  .  .  .
-        .  .  .  .  .  .
-        .  .  .  .  .  .
-        .  .  .  .  .  .
-        .  .  .  .  .  .
-        .  wa .  .  .  .
+        .  .  .  .  .  wa
       `,
-      target: '111000/001000/001110/000010/011110/010000',
+      target: '111000/101100/110110/011011/101001/111001',
       targetDisplay: 'world',
       difficulty: 8,
-      note: 'Coração: o caminho está no mosaico do pátio, em ladrilhos um pouco mais escuros. De perto não se vê; da escada do santuário, sim.',
+      note: 'Coração: um labirinto com vários caminhos de um poço ao outro. Só o chão de um deles soa oco.',
     }),
     puzzle('mosaic.heart.3', {
       grid: `
-        .  .  .  wa .  .
+        .  .  wa .  .  .
         .  .  .  .  .  .
         .  .  .  .  .  .
         .  .  .  .  .  .
         .  .  .  .  .  .
         wa .  .  .  .  .
       `,
-      target: '000100/011100/010000/011110/000010/111110',
+      target: '011000/110000/100111/111101/000011/111110',
+      targetDisplay: 'world',
+      difficulty: 8,
+      note: 'Coração: blocos escuros sobre tocos nas dunas. Só se encaixam vistos do alto da escada do santuário.',
+    }),
+    puzzle('mosaic.heart.4', {
+      grid: `
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+      `,
+      target: '111111/100001/110001/011110/000011/000001',
       targetDisplay: 'world',
       difficulty: 9,
-      note: 'Coração: pedras escuras nas dunas, que de baixo parecem soltas. Do alto do santuário formam o caminho — um monte de areia cobre um pedaço, e o resto se deduz.',
+      note: 'Coração: os mesmos canais, mas a água secou. Pelas comportas, deduzir por onde ela correria de um poço ao outro — sem se perder nos becos.',
+    }),
+    puzzle('mosaic.heart.5', {
+      grid: `
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  wa .
+        .  .  .  .  .
+      `,
+      target: '00000/01111/11001/10110/11100',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'Coração: duas lamparinas, uma escultura — cada pedra faz duas sombras. O caminho é só onde as duas caem juntas, a sombra mais escura.',
     }),
   ],
   secret: [],
@@ -212,5 +295,5 @@ export default P;
 
 /** What each panel lets you see (for the world builder): '.' visible, '?' hidden. */
 export const DESERT_SEEN: Record<string, string> = {
-  "mosaic.heart.3": "....../....../....../....??/....??/......"
+  "mosaic.light.6": "...../...../...../??.../??..."
 };

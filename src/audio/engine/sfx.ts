@@ -424,6 +424,13 @@ export class Sfx {
         this.tone(out, t, { f: 120 * v, f1: 75, d: 0.06, g: 0.12 * g, cat });
         this.burst(out, t, { noise: 'pink', f: 850 * v, q: 1.4, a: 0.002, d: 0.045, g: 0.08 * g, cat });
         break;
+      case 'hollow':
+        // a slab with nothing under it: the same stone knock, then a low, ringing boom
+        this.burst(out, t, { noise: 'white', type: 'highpass', f: 2500, a: 0.001, d: 0.012, g: 0.05 * g, cat });
+        this.tone(out, t, { f: 120 * v, f1: 75, d: 0.06, g: 0.1 * g, cat });
+        this.tone(this.world.input, t + 0.004, { f: 86 * v, f1: 64, d: 0.34, g: 0.2 * g, cat });
+        this.burst(this.world.input, t + 0.006, { noise: 'pink', f: 380 * v, q: 6, a: 0.004, d: 0.26, g: 0.11 * g, cat });
+        break;
       case 'marble':
         this.burst(out, t, { noise: 'white', type: 'highpass', f: 3500, a: 0.001, d: 0.015, g: 0.07 * g, cat });
         this.tone(out, t, { f: 140 * v, f1: 90, d: 0.05, g: 0.1 * g, cat });

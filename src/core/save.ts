@@ -4,7 +4,7 @@
  */
 import type { AreaId } from '../data/areas';
 
-export const SAVE_VERSION = 9;
+export const SAVE_VERSION = 10;
 export const SLOT_COUNT = 3;
 const KEY = (slot: number) => `tessella.save.${slot}`;
 const LAST = 'tessella.lastSlot';
@@ -154,6 +154,15 @@ function desertV8(d: SaveData): SaveData {
 /** version 9: the desert's hidden panels moved to new hiding places; again only a finished desert carries over. */
 const desertV9 = desertV8;
 
+/** version 10: the desert grew to 21 panels (gate 3, light 6, court 7, heart 5); a finished one stays finished. */
+function desertV10(d: SaveData): SaveData {
+  const finished = !!d.panels['mosaic.heart.3']?.done;
+  const panels: SaveData['panels'] = {};
+  for (const [id, v] of Object.entries(d.panels)) if (!id.startsWith('mosaic.')) panels[id] = v;
+  if (finished) for (const [g, n] of Object.entries({ gate: 3, light: 6, court: 7, heart: 5 })) for (let i = 1; i <= n; i++) panels[`mosaic.${g}.${i}`] = { done: 1 };
+  return { ...d, panels };
+}
+
 function migrate(d: SaveData): SaveData {
   if (d.version < 2) d = { ...migrateV2(d), version: 2 };
   if (d.version < 3) d = { ...remap(d, INTRO_V3), version: 3 };
@@ -163,6 +172,7 @@ function migrate(d: SaveData): SaveData {
   if (d.version < 7) d = { ...desertV7(d), version: 7 };
   if (d.version < 8) d = { ...desertV8(d), version: 8 };
   if (d.version < 9) d = { ...desertV9(d), version: 9 };
+  if (d.version < 10) d = { ...desertV10(d), version: 10 };
   return d;
 }
 

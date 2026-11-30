@@ -1121,12 +1121,14 @@ export function pierceStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
   const rnd = rand(def.id.length * 71);
   const pad = 2;
   const W = def.w + pad * 2, H = def.h + pad * 2;
-  const decoys = (count: number) => {
+  const decoys = (count: number, avoid = new Set<number>()) => {
     const s = new Set<number>();
     while (s.size < count) {
       const r = Math.floor(rnd() * H), c = Math.floor(rnd() * W);
       const rr = r - pad, cc = c - pad;
       if (rr >= 0 && rr < def.h && cc >= 0 && cc < def.w && pathAt(rr, cc)) continue;
+      // (a stray hole in both walls at the same cell would let the sky through off the path)
+      if (avoid.has(r * W + c)) continue;
       s.add(r * W + c);
     }
     return s;
@@ -1159,8 +1161,9 @@ export function pierceStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, 
     }
     a.world.collision.addBlocker({ x: c.x, z: c.z, hw: wAll / 2, hd: 0.2, rot, y0: ground, y1: topRow + 0.4 });
   };
-  build(dA, decoys(6));
-  build(dB, decoys(8));
+  const nearHoles = decoys(6);
+  build(dA, nearHoles);
+  build(dB, decoys(8, nearHoles));
   if (o.pool) {
     const p = o.pool;
     const pc = { x: E.x + d.x * (p.from + p.to) / 2, z: E.z + d.z * (p.from + p.to) / 2 };

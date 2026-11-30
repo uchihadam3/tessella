@@ -38,6 +38,21 @@ const NORTH: V2 = { x: 0, z: -1 }, SOUTH: V2 = { x: 0, z: 1 };
 export function citadelStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, spots: V2[], l: CitadelLayout, lens: Lens): Panel {
   // the panel first; then every way draws into it
   const panel = lonePanel(a, def, group, P, face);
+  // a pennant of the panel's own colour by it and by each of its ways: what belongs together
+  const hue = (def.id.split('').reduce((x, c) => x * 31 + c.charCodeAt(0), 7) % 360) / 360;
+  const cloth = new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(hue, 0.75, 0.55), roughness: 0.8, side: THREE.DoubleSide });
+  const pennant = (q: V2) => {
+    const y = a.y(q.x, q.z);
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 1.9, 6), M.iron());
+    post.position.set(q.x, y + 0.95, q.z);
+    const flag = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.55, -0.16, 0), new THREE.Vector3(0, -0.34, 0)]), cloth);
+    flag.geometry.computeVertexNormals();
+    flag.position.set(q.x, y + 1.85, q.z);
+    a.dynamic.add(post, flag);
+    a.onUpdate((dt, t) => (flag.rotation.y = 0.6 * Math.sin(t * 1.7 + q.x)));
+  };
+  pennant({ x: P.x + 0.9, z: P.z });
+  for (const q of spots) pennant({ x: q.x + 2.4, z: q.z + 2.4 });
   SHARE.panel = panel;
   const stone = mat('citSlateD', { color: '#43464d', roughness: 0.85, detail: 0.25, scale: 1.1, pattern: 'blocks' });
   const slab = mat('citFlag', { color: '#77727a', roughness: 0.8, detail: 0.2, scale: 1.4 });

@@ -231,34 +231,38 @@ e buracos contam como apagado.**
 desenha um caminho entre os dois poços do painel. Nada mais muda de regra no deserto — muda só *onde*
 a luz aparece e *quanto* dela dá para ver.
 
-**Ensinar uma vez, depois a graça é descobrir *onde* está o desenho** (como o The Witness). Os cinco
-primeiros ensinam às claras: o sol marca o caminho no painel, no chão, atrás de uma estela. Do sexto em
-diante, cada painel esconde o desenho num lugar diferente — nunca dois iguais, nunca à vista de quem
-chega. Achar o lugar é o quebra-cabeça; depois de achado, resolver é fácil.
+**Ensinar uma vez, depois cada painel tem o seu próprio jeito de ser achado** (como o The Witness). Os
+cinco primeiros ensinam às claras: o sol marca o caminho no painel, no chão, atrás de uma estela. Do sexto
+em diante não existe desenho do painel em lugar nenhum: a resposta sai de alguma coisa do mundo que só
+faz sentido quando se percebe o truque — e o truque de cada um é diferente. No coração, dois de uma vez.
 
-| # | Onde | Onde está o desenho | O que descobrir |
-|---|---|---|---|
-| 1 | portão | nos furos da cobertura, no próprio painel | acender o que o sol marca |
-| 2 | portão | metade sob uma folha de palmeira | olhar os furos por baixo |
-| 3 | portão | a cobertura inteira sob um pano | só os furos, vistos por baixo |
-| 4 | avenida | a luz cai no chão ao lado | o piso tem a grade e os dois poços do painel |
-| 5 | avenida | uma estela faz sombra | dar a volta: está gravado atrás dela |
-| 6 | avenida | no fundo de um poço velho | de longe é só um poço; é preciso debruçar na borda |
-| 7 | avenida | dentro de uma coluna caída, oca | olhar por dentro dela, pela ponta aberta (que dá para o outro lado) |
-| 8 | fora do pátio | numa casinha fechada, porta do lado de trás | entrar: no escuro, a luz desenha o caminho na parede |
-| 9 | pátio | no fundo de um laguinho | a água só espelha o céu; olhando bem para baixo ela fica transparente |
-| 10 | pátio | no próprio cabo que liga o painel | o cabo sai de um poço no chão, dobra pelas casas e entra no outro |
-| 11 | pátio | dentro de um bloco de pedra sem porta | achar a fresta na altura do olho e espiar |
-| 12 | pátio | pegadas numa caixa de areia | alguém andou de um poço ao outro; as marcas na borda contam as casas |
-| 13 | coração | folhas de ouro espalhadas em hastes | só de um ponto, sem marca, elas se encaixam no caminho |
-| 14 | coração | ladrilhos um pouco mais escuros num mosaico | de perto não se vê; da escada do santuário, sim |
-| 15 | coração | pedras escuras nas dunas | do alto do santuário formam o caminho; um monte de areia cobre um pedaço — deduzir |
+| # | Onde | Como se acha |
+|---|---|---|
+| 1–3 | portão | o sol pelos furos de uma cobertura (inteira; metade sob uma palmeira; toda sob um pano) |
+| 4 | avenida | a luz da pérgola cai num chão com a grade e os poços |
+| 5 | avenida | uma estela faz sombra; atrás dela está gravado |
+| 6 | avenida | **o cabo**: o cabo que liga o painel sai de um poço no chão, dobra pelas casas e entra no outro |
+| 7 | avenida | **o som**: lajes todas iguais; as do caminho soam ocas quando se anda por cima |
+| 8 | avenida | **o que se mexe**: tiras de pano sobre cada casa; as de fora estão amarradas, as do caminho o vento balança |
+| 9 | avenida | **o rastro**: pegadas de um bicho de um poço d'água ao outro; o vento cobriu um trecho (deduzir) |
+| 10 | pátio | **o reflexo completa**: pedras saltadas num muro param na linha d'água; a outra metade é o reflexo |
+| 11 | pátio | **o vidro vermelho**: uma parede rabiscada de vermelho; pelo vidro vermelho de uma janela, só o caminho fica |
+| 12 | pátio | **a sombra**: uma lamparina e uma escultura sem forma; a sombra na parede é o caminho |
+| 13 | pátio | **a água**: canais com comportas; a água corre por todos os abertos, até becos; o caminho é por onde ela chega ao outro poço |
+| 14 | pátio | **os furos**: dois muros furados; de um ponto só os furos se alinham e o céu aparece |
+| 15 | pátio | **as peças**: blocos sobre hastes, espalhados; de um ponto só se encaixam no caminho |
+| 16 | fora do pátio | **o labirinto**: a planta é o painel; o único jeito de atravessar é o caminho |
+| 17 | coração | furos + reflexo: o ponto onde os furos se alinham fica sobre a água — só se vê no reflexo |
+| 18 | coração | labirinto + som: vários caminhos atravessam; só o chão de um soa oco |
+| 19 | coração | peças + altura: blocos nas dunas que só se encaixam vistos do alto do santuário |
+| 20 | coração | água + dedução: os canais secaram; pelas comportas, por onde ela correria |
+| 21 | coração | sombra + duas lamparinas: cada pedra faz duas sombras; o caminho é só onde as duas caem juntas |
 
-Nos desenhos deitados no chão (poço, laguinho, cabo, pegadas, mosaico, dunas) os dois poços nunca ficam
-em posições simétricas: dá para ler de qualquer lado sem ambiguidade (`tools/build-desert.ts` confere).
+Nos desenhos de chão os dois poços nunca ficam em posições simétricas: dá para ler de qualquer lado sem
+ambiguidade (`tools/build-desert.ts` confere).
 
 **Erro:** o painel inteiro pisca (como nos painéis de ambiente do Witness — mostrar quadrados entregaria a
-resposta). **Técnica:** `src/world/areas/desert.ts` (cobertura, pérgola, poço, coluna oca, câmara escura, laguinho, cabo, fresta, pegadas, folhas de ouro, dunas);
+resposta). **Técnica:** `src/world/areas/desert.ts` (cobertura, pérgola, cabo, piso oco, tiras ao vento, rastro, reflexo, vidro vermelho, sombra, canais, muros furados, peças, labirinto);
 `tools/build-desert.ts` escreve os painéis e confere que cada desenho é um caminho e que, nos de
 dedução, o que se vê basta para uma resposta só (`src/puzzle/pathsolver.ts`).
 

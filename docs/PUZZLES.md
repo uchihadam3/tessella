@@ -461,7 +461,7 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | mosaic.heart.1 | 5×5 | well + Placa | 1 | 8 | Coração: dois muros furados atrás de um tanque. O ponto onde os furos se alinham fica no ar, sobre a água — só se vê no reflexo. |
 | mosaic.heart.2 | 6×6 | well + Placa | 1 | 8 | Coração: um labirinto com vários caminhos de um poço ao outro. Só o chão de um deles soa oco. |
 | mosaic.heart.3 | 6×6 | well + Placa | 1 | 8 | Coração: blocos escuros sobre tocos nas dunas. Só se encaixam vistos do alto da escada do santuário. |
-| mosaic.heart.4 | 6×6 | well + Placa | 1 | 9 | Coração: uma laje alta sobre um tanque, rabiscada por baixo. Só pelo vidro vermelho, olhando o reflexo na água, o caminho aparece. |
+| mosaic.heart.4 | 6×6 | well + Placa | 1 | 9 | Coração: os mesmos canais, mas a água secou. Pelas comportas, deduzir por onde ela correria de um poço ao outro — sem se perder nos becos. |
 | mosaic.heart.5 | 5×5 | well + Placa | 1 | 9 | Coração: duas lamparinas, uma escultura — cada pedra faz duas sombras. O caminho é só onde as duas caem juntas, a sombra mais escura. |
 
 ### secret

@@ -15,11 +15,12 @@
  *             pierced roof (the path is the shadow), polished tiles that only gleam seen from one
  *             spot (marked by footprints)
  *
- * From the sixth panel on the drawing is never where you are looking, and each one is hidden a new
- * way: at the bottom of a well, inside a fallen hollow column, on the back wall of a dark room, under
- * water that only clears looking straight down, in the route of the panel's own cable, behind a
- * chink in a closed block, in footprints in a sandbox, in gold leaves that line up from one spot,
- * in a mosaic seen from the stairs, in stones on the dunes seen from the top of the sanctuary.
+ * From the sixth panel on there is no drawing of the panel anywhere: the answer comes out of
+ * something in the world, and each panel has its own trick — the route of its own cable, slabs that
+ * ring hollow underfoot, cloth strips of which only some move, an animal's tracks, stones on a wall
+ * completed by their reflection, a scribbled wall read through red glass, a lamp's shadow, water in
+ * channels, pierced walls or scattered blocks that line up from one spot, a maze; in the heart, two
+ * of those at once.
  *
  * Grids are laid out as seen by someone standing at the station's spot looking out along `v`:
  * row 0 farthest, column 0 on the left.
@@ -435,63 +436,6 @@ const groundY = (a: AreaCtx, x: number, z: number) => a.world.collision.groundAt
 function lonePanel(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, y?: number): Panel {
   return a.panel(def, { x: P.x, z: P.z, ...(y !== undefined ? { y } : {}), yaw: yawToward(P.x, P.z, P.x + face.x, P.z + face.z) }, group);
 }
-
-type Look = { bg: string; on: string; off: string; ring: string; hide?: string; hideCol?: string };
-const GOLD: Look = { bg: '#9c7d55', on: '#efbf55', off: '#a98656', ring: '#4a2e10' };
-const LIGHT: Look = { bg: '#000000', on: '#ffd890', off: '#000000', ring: '#5a3a10' };
-
-/** the panel's drawing on a canvas: row 0 at the top, column 0 on the left */
-function drawingTexture(def: PuzzleDef, look: Look, px = 64): THREE.CanvasTexture {
-  const w = def.w, h = def.h, t = answer(def);
-  const m = (look.hide ?? '').replace(/\//g, '');
-  const cv = document.createElement('canvas');
-  cv.width = w * px;
-  cv.height = h * px;
-  const ctx = cv.getContext('2d')!;
-  ctx.fillStyle = look.bg;
-  ctx.fillRect(0, 0, cv.width, cv.height);
-  for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
-    const i = r * w + c;
-    ctx.fillStyle = m[i] === '?' ? (look.hideCol ?? look.off) : t[i] === '1' ? look.on : look.off;
-    ctx.fillRect(c * px + 4, r * px + 4, px - 8, px - 8);
-    if (isWell(def, i) && m[i] !== '?') {
-      ctx.beginPath();
-      ctx.arc(c * px + px / 2, r * px + px / 2, px * 0.27, 0, Math.PI * 2);
-      ctx.strokeStyle = look.ring;
-      ctx.lineWidth = px * 0.09;
-      ctx.stroke();
-    }
-  }
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
-
-/** a flat plate with the drawing, lying on the ground at c (row 0 towards `far`) */
-function floorDrawing(a: AreaCtx, def: PuzzleDef, c: V2, y: number, far: V2, size: number, material: THREE.Material) {
-  const cell = size / Math.max(def.w, def.h);
-  const me = new THREE.Mesh(flat(new THREE.PlaneGeometry(def.w * cell, def.h * cell)), material);
-  me.position.set(c.x, y, c.z);
-  me.rotation.y = Math.atan2(-far.x, -far.z);
-  a.dynamic.add(me);
-  return me;
-}
-
-/** an upright plate with the drawing, at centre c, facing `n` (seen from that side the right way round) */
-function wallDrawing(a: AreaCtx, def: PuzzleDef, c: THREE.Vector3, n: V2, size: number, material: THREE.Material) {
-  const cell = size / Math.max(def.w, def.h);
-  const me = new THREE.Mesh(new THREE.PlaneGeometry(def.w * cell, def.h * cell), material);
-  me.position.copy(c);
-  me.rotation.y = Math.atan2(n.x, n.z);
-  a.dynamic.add(me);
-  return me;
-}
-
-const goldMat = (def: PuzzleDef, glow = 0.25, look: Look = GOLD) => {
-  const tex = drawingTexture(def, look);
-  return new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: '#ffffff', emissiveIntensity: glow, roughness: 0.6 });
-};
 
 /** the cells of the path in order, from one well to the other (the first well found is the start) */
 function pathOrder(def: PuzzleDef, from?: number): number[] {

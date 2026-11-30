@@ -255,7 +255,7 @@ faz sentido quando se percebe o truque — e o truque de cada um é diferente. N
 | 17 | coração | furos + reflexo: o ponto onde os furos se alinham fica sobre a água — só se vê no reflexo |
 | 18 | coração | labirinto + areia: vários caminhos atravessam; a areia do vento cobre todos menos o certo, de pedra limpa quase da mesma cor |
 | 19 | coração | peças + altura: blocos nas dunas que só se encaixam vistos do alto do santuário |
-| 20 | coração | água + dedução: os canais secaram; pelas comportas, por onde ela correria |
+| 20 | coração | **comportas sumidas**: os canais secaram e seis comportas sumiram (de baixo há 7 caminhos); onde cada uma ficava sobrou uma marca que só se vê do telhado do templo, olhando para baixo |
 | 21 | coração | mica + miragem: metade do caminho brilha do lado oposto ao sol, a outra metade só aparece de longe, rente ao chão |
 
 Nos desenhos de chão os dois poços nunca ficam em posições simétricas: dá para ler de qualquer lado sem

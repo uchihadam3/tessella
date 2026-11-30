@@ -1,627 +1,283 @@
-/** Os Terraços — Medida: a região que contém o número tem exatamente N ladrilhos. */
+/**
+ * Os Terraços — a medida. Cada painel é um caminho de luz entre os seus dois poços; aqui nada desenha o
+ * caminho: os terraços dão medidas (feixes, marcas de cheia, bambus, degraus, mudas, níveis, alturas)
+ * e o caminho se deduz delas. (gerado por tools/build-terraces.ts)
+ */
 import { puzzle } from '../../puzzle/board';
 import type { AreaPuzzles } from './types';
 
 const P: AreaPuzzles = {
-  // <hand>
-  intro: [
-    puzzle('measure.intro.1', {
+  paddies: [
+    puzzle('measure.paddies.1', {
       grid: `
-        m1 .
+        .  .  .  .
+        .  .  .  wa
+        .  .  wa .
+        .  .  .  .
       `,
-      difficulty: 1,
-      note: 'O número conta os ladrilhos da sua região: 1 é estar sozinho.',
-    }),
-    puzzle('measure.intro.2', {
-      grid: `
-        m2 . .
-      `,
+      target: '0111/1101/1010/1110',
+      targetDisplay: 'world',
       difficulty: 3,
-      note: 'Uma região de dois — e o terceiro do outro lado.',
+      note: 'Um arrozal colhido só nas casas do caminho: o desenho, às claras.',
     }),
-    puzzle('measure.intro.3', {
+    puzzle('measure.paddies.2', {
       grid: `
-        m1 m2 .
+        .  wa .  wa
+        .  .  .  .
+        .  .  .  .
+        .  .  .  .
       `,
-      difficulty: 1,
-      note: 'Um sozinho, e um par ao lado.',
-    }),
-    puzzle('measure.intro.4', {
-      grid: `
-        m3 .  .  .
-      `,
-      difficulty: 1,
-      note: 'Três juntos; o quarto do outro lado.',
-    }),
-    puzzle('measure.intro.5', {
-      grid: `
-        m1 . m1
-      `,
-      difficulty: 1,
-      note: 'Dois sozinhos: o meio fica do outro lado para separá-los.',
-    }),
-    puzzle('measure.intro.6', {
-      grid: `
-        m2 . m2 .
-      `,
-      difficulty: 1,
-      note: 'Duas regiões de dois, lado a lado: uma na luz, outra na sombra.',
-    }),
-    puzzle('measure.intro.7', {
-      grid: `
-        Lm3 . . .
-      `,
-      difficulty: 1,
-      note: 'Três acesos juntos; o quarto, apagado, fecha a conta.',
-    }),
-    puzzle('measure.intro.8', {
-      grid: `
-        Dm2 .   .
-      `,
-      difficulty: 1,
-      note: 'O rebite escuro mede a sombra: dois apagados, o terceiro aceso.',
-    }),
-    puzzle('measure.intro.9', {
-      grid: `
-        Lm1 . . m2
-      `,
-      difficulty: 1,
-      note: 'O 1 se isola com a sombra; o 2 forma um par aceso do outro lado.',
-    }),
-    puzzle('measure.intro.10', {
-      grid: `
-        m3 .
-        .  m1
-      `,
-      difficulty: 1,
-      note: 'No quadrado: três em L, e o canto sozinho.',
-    }),
-    puzzle('measure.intro.11', {
-      grid: `
-        m1 .
-        .  m1
-      `,
-      difficulty: 1,
-      note: 'Na diagonal os ladrilhos não se tocam.',
-    }),
-    puzzle('measure.intro.12', {
-      grid: `
-        m2 .  m2
-        L  .  L
-      `,
-      difficulty: 1,
-      note: 'Dois pares em pé, separados pelo meio apagado.',
-    }),
-    puzzle('measure.intro.13', {
-      grid: `
-        m5 .  .
-        .  .  m1
-      `,
-      difficulty: 1,
-      note: 'Cinco juntos; o canto sozinho.',
-    }),
-    puzzle('measure.intro.14', {
-      grid: `
-        m2 #  m2
-        L  .  L
-      `,
-      difficulty: 1,
-      note: 'O buraco separa como a sombra: dois pares em pé.',
-    }),
-    puzzle('measure.intro.15', {
-      grid: `
-        m3 #  m1
-        .  .  .
-      `,
-      difficulty: 1,
-      note: 'Três dobram o canto; o um fica do outro lado do buraco.',
-    }),
-    puzzle('measure.intro.16', {
-      grid: `
-        m3 . .
-        .  . m3
-      `,
-      difficulty: 2,
-      note: 'Duas regiões de três dividem o painel.',
-    }),
-    puzzle('measure.intro.17', {
-      grid: `
-        . .  .
-        . m1 .
-        . .  m8
-      `,
+      target: '1101/1001/1101/0111',
+      targetDisplay: 'world',
       difficulty: 4,
-      note: 'O centro sozinho... e o anel ao redor também é uma região: a escuridão conta.',
+      note: 'Metade do arrozal está alagada. Os feixes na vara de cada fileira contam quantas casas do caminho ela tem — o resto se deduz.',
     }),
-    puzzle('measure.intro.18', {
+    puzzle('measure.paddies.3', {
       grid: `
-        Lm2 . .
-        .   . m4
+        .  .  .  .
+        .  .  .  .
+        .  .  .  .
+        wa .  wa .
       `,
-      difficulty: 2,
-      note: 'O número pode morar num ladrilho apagado: ele mede a sombra.',
-    }),
-    puzzle('measure.intro.19', {
-      grid: `
-        m2 .  .
-        m2 m7 .
-        .  .  .
-      `,
-      difficulty: 3,
-      note: 'Números iguais podem dividir a região; o 7 ao lado mede todo o resto, do outro lado da luz.',
-    }),
-    puzzle('measure.intro.20', {
-      grid: `
-        .   .   m12 .
-        .   m1  .   .
-        .   .   .   m3
-        .   .   m3  .
-      `,
+      target: '1110/1011/1001/1011',
+      targetDisplay: 'world',
       difficulty: 4,
-      note: 'Portão: o fundo mede doze; a pedra de um e a ilha de três se recortam nele — e o que sobra é exatamente o pedido.',
+      note: 'Em cada tabuleiro a água para numa altura. As casas do caminho têm a água na marca dos poços; as outras, bem acima ou bem abaixo.',
     }),
   ],
-  // </hand>
-  // <gen> (generated by tools/gen-content.ts — do not edit by hand)
-  practice: [
-    puzzle('measure.practice.1', {
+  low: [
+    puzzle('measure.low.1', {
       grid: `
-        .  . . m1
-        m1 . . m4
-        .  . . m1
-        m2 . . #
-      `,
-      difficulty: 4,
-      note: "seq A1/4 — a região incompleta só tem uma saída. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali.",
-    }),
-    puzzle('measure.practice.2', {
-      grid: `
-        .  m1 .  .  m1
-        .  .  .  m8 .
+        wa .  .  .  .
         .  .  .  .  .
-        m1 .  .  m3 m1
-        .  .  m1 .  m1
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  .  .
       `,
-      difficulty: 6,
-      note: "seq A2/4 — a região incompleta só tem uma saída. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (2 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.practice.3', {
-      grid: `
-        . m1 .  . .
-        . m6 m1 . .
-        . m1 m6 . m4
-        . .  m1 . .
-        . .  .  . m1
-      `,
-      difficulty: 6,
-      note: "seq A3/4 — a região incompleta só tem uma saída. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (um \"e se?\" no caminho).",
-    }),
-    puzzle('measure.practice.4', {
-      grid: `
-        m1 m7 .  m1 m1
-        #  .  .  .  .
-        .  .  m1 #  .
-        .  .  .  m1 m2
-        m4 .  .  .  .
-      `,
-      difficulty: 6,
-      note: "seq A4/4 — a região incompleta só tem uma saída. O 7 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (2 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.practice.5', {
-      grid: `
-        #  .  .  m1
-        m1 .  m8 .
-        .  .  m3 .
-        .  m1 m1 .
-      `,
-      difficulty: 4,
-      note: "seq B1/4 — a escuridão também é uma região — e o número a mede. O 8 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz.",
-    }),
-    puzzle('measure.practice.6', {
-      grid: `
-        m1 .  .  m2 .
-        .  m1 .  .  .
-        .  .  .  m1 .
-        m1 .  .  .  .
-        .  .  m1 m1 m10
-      `,
+      target: '11110/00010/11110/10001/11111',
+      targetDisplay: 'world',
       difficulty: 5,
-      note: "seq B2/4 — a escuridão também é uma região — e o número a mede. O 10 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (um \"e se?\" no caminho).",
+      note: 'Nenhum desenho: as varas de feixes na ponta de cada fileira, e as marcas de cheia no muro ao pé de cada coluna. Só um caminho tem essas contas.',
     }),
-    puzzle('measure.practice.7', {
+    puzzle('measure.low.2', {
       grid: `
-        m1 .   . .  .
-        m1 .   . .  .
-        .  m11 . .  .
-        .  m3  . m2 .
-        m1 m1  . #  .
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  wa .  .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 6,
-      note: "seq B3/4 — a escuridão também é uma região — e o número a mede. O 11 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (um \"e se?\" no caminho).",
-    }),
-    puzzle('measure.practice.8', {
-      grid: `
-        m3 .  m7 m1 .
-        m7 .  .  .  .
-        .  .  .  m1 .
-        .  .  .  .  m5
-        m1 m5 .  .  .
-      `,
-      difficulty: 6,
-      note: "seq B4/4 — a escuridão também é uma região — e o número a mede. O 7 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro.",
-    }),
-    puzzle('measure.practice.9', {
-      grid: `
-        .  .  m1 .
-        .  m9 .  .
-        .  .  m5 .
-        m5 m1 .  .
-      `,
-      difficulty: 4,
-      note: "seq C1/4 — o espaço que sobra é exatamente o pedido. O 9 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz.",
-    }),
-    puzzle('measure.practice.10', {
-      grid: `
-        .  m1 .  . m1
-        .  m4 m7 . .
-        m1 .  .  . .
-        .  m2 .  # m1
-        .  .  .  . m1
-      `,
+      target: '01111/11001/10110/10010/11110',
+      targetDisplay: 'world',
       difficulty: 5,
-      note: "seq C2/4 — o espaço que sobra é exatamente o pedido. O 7 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (um \"e se?\" no caminho).",
+      note: 'Os níveis da água de novo — mas agora a diferença é de dois dedos. Olhar rente aos tabuleiros.',
     }),
-    puzzle('measure.practice.11', {
+    puzzle('measure.low.3', {
       grid: `
-        m5 . .  m1 .
-        .  . m1 #  .
-        .  . .  .  .
-        .  . m1 m9 .
-        m1 . m1 .  m1
+        .  .  wa .  wa
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
+      target: '01101/11011/10010/10010/11110',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq C3/4 — o espaço que sobra é exatamente o pedido. O 9 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (2 \"e se?\" no caminho).",
+      note: 'O aqueduto de bambu que sai da fonte: cada trecho tem tantos nós quantos passos o caminho dá em linha reta, em ordem, a partir do poço da fonte.',
     }),
-    puzzle('measure.practice.12', {
+    puzzle('measure.low.4', {
       grid: `
-        . .  m2  m5 m1
-        . .  .   .  .
-        . .  m10 .  .
-        . .  .   m4 .
-        . m4 .   m1 m1
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
+        .  .  .  .  wa
       `,
+      target: '00111/01101/11011/10010/00011',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq C4/4 — o espaço que sobra é exatamente o pedido. O 10 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (2 \"e se?\" no caminho).",
+      note: 'Mudas em cada canteiro: tantos tufos quantos vizinhos do caminho a casa tem.',
+    }),
+    puzzle('measure.low.5', {
+      grid: `
+        .  wa .  .  .
+        wa .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+      `,
+      target: '01100/10110/11011/01101/00111',
+      targetDisplay: 'world',
+      difficulty: 6,
+      note: 'O arroz cresce passo a passo: a partir do poço da fonte, cada casa do caminho tem o arroz um palmo mais alto que a anterior. As outras têm alturas soltas.',
+    }),
+    puzzle('measure.low.6', {
+      grid: `
+        .  .  .  .  .
+        wa .  .  .  .
+        .  wa .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+      `,
+      target: '11100/10110/01010/01110/00000',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'Parte do arrozal alagada; as marcas de cheia no muro contam as casas do caminho de cada coluna.',
     }),
   ],
-  trial: [
-    puzzle('measure.trial.1', {
+  high: [
+    puzzle('measure.high.1', {
       grid: `
-        m1 . #  .
-        m1 . m9 m2
-        .  . .  .
-        m1 . .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  wa .  .  wa
       `,
-      difficulty: 5,
-      note: "seq D1/4 — um número que não cabe na luz mora na sombra. Há números morando na sombra. Ahá: um número que não cabe de um lado da luz só pode estar do outro; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; e por fim: uma região que ainda precisa crescer tem uma só saída — ela passa por ali.",
-    }),
-    puzzle('measure.trial.2', {
-      grid: `
-        .  . m1 .  m2 .
-        m3 . .  m1 #  .
-        .  . m4 m1 m1 .
-        .  . .  m1 .  m5
-        .  . .  .  .  m1
-        m6 . m1 .  .  .
-      `,
-      difficulty: 8,
-      note: "seq D2/4 — um número que não cabe na luz mora na sombra. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; (4 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.trial.3', {
-      grid: `
-        m1 m1 .  .  . m10
-        .  m4 .  #  . m1
-        .  m1 .  .  . .
-        .  .  .  .  . .
-        m1 .  .  .  . .
-        .  m6 m3 m6 . m10
-      `,
-      difficulty: 8,
-      note: "seq D3/4 — um número que não cabe na luz mora na sombra. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; (4 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.trial.4', {
-      grid: `
-        .   . .  .  #  m1
-        m1  . m1 .  .  .
-        .   . .  m1 .  .
-        #   . .  .  .  .
-        m12 . .  m9 m2 .
-        #   . .  #  #  .
-      `,
-      difficulty: 8,
-      note: "seq D4/4 — um número que não cabe na luz mora na sombra. Há números morando na sombra. Ahá: um número que não cabe de um lado da luz só pode estar do outro; depois: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (4 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.trial.5', {
-      grid: `
-        m1 . .  .   #
-        .  . .  m11 #
-        .  . .  m1  .
-        m1 . .  m1  #
-        m1 . m4 .   .
-      `,
-      difficulty: 5,
-      note: "seq E1/4 — o fundo escuro inteiro em um só número. O 11 mora na sombra: ele mede a escuridão. Ahá: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; depois: um número que não cabe de um lado da luz só pode estar do outro; (um \"e se?\" no caminho).",
-    }),
-    puzzle('measure.trial.6', {
-      grid: `
-        m14 .   m1 .  .  .
-        m1  .   .  .  .  .
-        .   .   m1 .  .  .
-        .   m1  m1 .  m9 m3
-        .   m14 .  m9 m3 .
-        .   .   m1 .  .  .
-      `,
+      target: '11110/10010/10010/10010/11011',
+      targetDisplay: 'world',
       difficulty: 7,
-      note: "seq E2/4 — o fundo escuro inteiro em um só número. O 14 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; (4 \"e se?\" no caminho).",
+      note: 'A escada que sobe ao lado do arrozal: cada lance tem tantos degraus quantos passos o caminho dá em linha reta, em ordem, a partir do poço de baixo.',
     }),
-    puzzle('measure.trial.7', {
+    puzzle('measure.high.2', {
       grid: `
-        .  .  . m10 m4  m1
-        m1 m2 . .   .   .
-        .  .  . .   m10 .
-        .  m1 . .   #   .
-        .  m5 . .   .   .
-        .  .  . m1  m2  .
+        .  .  wa .  .
+        .  wa .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
+      target: '00110/11011/10001/10011/11110',
+      targetDisplay: 'world',
       difficulty: 8,
-      note: "seq E3/4 — o fundo escuro inteiro em um só número. O 10 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (um \"e se?\" no caminho).",
+      note: 'Mudas contando vizinhos, mas parte dos canteiros está alagada.',
     }),
-    puzzle('measure.trial.8', {
+    puzzle('measure.high.3', {
       grid: `
-        . m2 . .  m1 .
-        . m6 . m1 .  .
-        . .  . .  .  m1
-        . .  . m1 .  .
-        . m3 . #  .  m12
-        . .  . .  m1 m1
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+        .  .  .  .  .  .
+        .  .  .  .  wa .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
+      target: '011110/110011/100000/100011/111001/001111',
+      targetDisplay: 'world',
       difficulty: 8,
-      note: "seq E4/4 — o fundo escuro inteiro em um só número. O 12 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (2 \"e se?\" no caminho).",
+      note: 'Os feixes das fileiras e o aqueduto de bambu — só juntos decidem.',
     }),
-    puzzle('measure.trial.9', {
+    puzzle('measure.high.4', {
       grid: `
-        .  m2 .  .  m2
-        m5 .  m2 .  .
-        .  .  .  m1 m1
-        m1 .  .  .  .
-        .  #  m1 .  m2
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  wa
       `,
-      difficulty: 5,
-      note: "seq F1/4 — \"e se?\": imagine a região maior. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (2 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.trial.10', {
-      grid: `
-        . m10 .  m2 m1 .
-        . .   .  .  m3 .
-        . m3  .  m1 .  .
-        . m3  .  .  m1 .
-        # #   .  .  m1 .
-        . m1  m1 m4 .  .
-      `,
-      difficulty: 7,
-      note: "seq F2/4 — \"e se?\": imagine a região maior. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (3 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.trial.11', {
-      grid: `
-        .  m1 .  .  .  .
-        .  m7 .  .  .  .
-        .  .  .  m1 .  .
-        m2 #  m1 .  m3 .
-        m1 m1 .  .  .  m1
-        .  .  m4 .  m4 .
-      `,
+      target: '111000/101100/100100/110110/011010/001011',
+      targetDisplay: 'world',
       difficulty: 8,
-      note: "seq F3/4 — \"e se?\": imagine a região maior. O 7 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; (4 \"e se?\" no caminho).",
+      note: 'O arroz que cresce passo a passo, num arrozal maior, com as alturas soltas muito parecidas.',
     }),
-    puzzle('measure.trial.12', {
+    puzzle('measure.high.5', {
       grid: `
-        m10 .  .  m1 .  .
-        m8  .  .  .  m3 m1
-        .   .  m1 .  .  .
-        .   .  .  .  .  m2
-        .   .  .  .  .  .
-        .   m1 .  .  .  m3
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+        .  wa .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      difficulty: 8,
-      note: "seq F4/4 — \"e se?\": imagine a região maior. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (4 \"e se?\" no caminho).",
-    }),
-  ],
-  mastery: [
-    puzzle('measure.mastery.1', {
-      grid: `
-        #  m11 m1 m1 .  #
-        .  .   .  #  m2 .
-        .  .   m2 .  .  .
-        m1 .   #  .  m1 m6
-        .  .   .  #  .  .
-        m1 .   #  m1 .  .
-      `,
-      difficulty: 7,
-      note: "seq G1/4 — saídas e espaços exatos encadeados. O 11 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (2 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.mastery.2', {
-      grid: `
-        . .  m15 .   .  m10 #
-        . m1 .   .   .  .   .
-        . .  .   .   .  .   .
-        . .  m1  m15 m1 .   .
-        . .  .   .   .  m1  m1
-        . .  m6  .   .  .   m6
-        . m1 .   .   .  .   .
-      `,
+      target: '011110/110011/101101/110111/000000/000000',
+      targetDisplay: 'world',
       difficulty: 9,
-      note: "seq G2/4 — saídas e espaços exatos encadeados. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (5 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.mastery.3', {
-      grid: `
-        m3 . .  m7 .  .   m1
-        .  . m2 .  .  m1  m6
-        .  . .  .  m1 .   .
-        .  . .  .  .  .   m6
-        m1 . .  .  .  m13 m13
-        m6 . m1 #  .  .   .
-        m2 . m1 .  .  .   .
-      `,
-      difficulty: 9,
-      note: "seq G3/4 — saídas e espaços exatos encadeados. O 13 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.mastery.4', {
-      grid: `
-        m1 .  m3 .  .   m1  .
-        m5 m5 .  .  .   m8  .
-        m2 .  #  .  m1  .   .
-        .  .  .  .  m1  .   .
-        .  #  .  .  .   .   .
-        .  m1 m1 .  m14 m14 .
-        m4 .  m1 m4 .   .   .
-      `,
-      difficulty: 9,
-      note: "seq G4/4 — saídas e espaços exatos encadeados. O 14 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.mastery.5', {
-      grid: `
-        .  .  .   .  m1 .
-        .  .  m10 .  m1 .
-        m1 .  m1  .  .  .
-        m1 .  .   m1 .  m1
-        #  .  .   .  .  .
-        .  m1 .   m9 .  .
-      `,
-      difficulty: 6,
-      note: "seq H1/4 — tudo junto: luz, sombra e números que não cabem. Há números morando na sombra. Ahá: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; depois: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (3 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.mastery.6', {
-      grid: `
-        .  .  m1 . #   m1 .
-        .  .  .  . .   .  .
-        .  .  m1 . m11 .  m1
-        #  .  m1 . m15 .  #
-        m1 .  m1 . .   m1 .
-        m2 .  m4 . .   .  .
-        .  m3 .  . .   .  m1
-      `,
-      difficulty: 8,
-      note: "seq H2/4 — tudo junto: luz, sombra e números que não cabem. O 15 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (4 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.mastery.7', {
-      grid: `
-        m8 .  .  m1 .  .  .
-        .  .  .  .  m3 .  .
-        .  .  .  .  m6 #  m2
-        .  .  m6 m8 .  m1 .
-        .  .  .  .  .  m1 m3
-        .  m3 .  .  .  .  .
-        .  .  .  m1 m4 .  #
-      `,
-      difficulty: 9,
-      note: "seq H3/4 — tudo junto: luz, sombra e números que não cabem. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (5 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.mastery.8', {
-      grid: `
-        .  .  . .  m4 .  m1
-        .  m8 . m4 .  .  #
-        m4 .  . m8 .  .  .
-        .  m1 . m4 .  .  m7
-        #  .  . .  m5 .  .
-        .  m6 . .  m3 m5 .
-        .  .  . .  m1 .  .
-      `,
-      difficulty: 9,
-      note: "seq H4/4 — tudo junto: luz, sombra e números que não cabem. O 8 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 \"e se?\" no caminho).",
+      note: 'As marcas de cheia das colunas e a escada — só juntas decidem.',
     }),
   ],
   heart: [
     puzzle('measure.heart.1', {
       grid: `
-        .  .  #  #  .  m4 .
-        m1 .  .  .  .  .  .
-        .  m1 .  .  m5 .  .
-        .  m3 m1 m7 .  #  m1
-        .  m2 .  #  m2 .  .
-        .  .  #  .  .  .  m5
-        .  m2 m1 m2 m5 .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        wa .  .  .  .  .
+        .  wa .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
+      target: '111111/100001/100001/010001/011001/001111',
+      targetDisplay: 'world',
       difficulty: 10,
-      note: "Obra-prima 1/6. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 \"e se?\" no caminho).",
+      note: 'Coração: quase tudo alagado; os feixes das fileiras e as mudas que contam vizinhos.',
     }),
     puzzle('measure.heart.2', {
       grid: `
-        .  . .  . .  .  .
-        m5 . m1 . .  m1 .
-        m4 . m3 . .  .  m12
-        .  . #  # m1 .  .
-        .  # m4 . m6 .  .
-        .  . .  . m1 #  .
-        .  . .  . .  m3 .
+        .  .  .  .  wa .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
+      target: '000010/000010/111110/100001/110111/011100',
+      targetDisplay: 'world',
       difficulty: 10,
-      note: "Obra-prima 2/6. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; e por fim: um número que não cabe de um lado da luz só pode estar do outro; (3 \"e se?\" no caminho).",
+      note: 'Coração: o aqueduto e as marcas de cheia, com parte alagada.',
     }),
     puzzle('measure.heart.3', {
       grid: `
-        .  . .   m1 .  .   .
-        m2 . m4  m3 .  #   m1
-        m1 # .   .  #  m1  .
-        m1 . m9  .  .  .   m3
-        .  . .   .  .  m9  #
-        .  . m12 .  .  m12 m1
-        .  . .   .  m1 .   .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  wa .
+        wa .  .  .  .  .
+        .  .  .  .  .  .
       `,
+      target: '111110/100010/111010/001010/101000/111000',
+      targetDisplay: 'world',
       difficulty: 10,
-      note: "Obra-prima 3/6. O 12 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (8 \"e se?\" no caminho).",
+      note: 'Coração: as mudas e os feixes, com o arrozal meio alagado.',
     }),
     puzzle('measure.heart.4', {
       grid: `
-        .  .  .  .  .   m1 m12
-        .  m5 .  .  .   .  .
-        .  .  .  m1 .   .  m1
-        .  #  .  .  m1  .  .
-        .  m5 .  #  m12 .  .
-        m8 m5 m2 m8 .   .  .
-        #  .  .  #  .   .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
       `,
-      difficulty: 10,
-      note: "Obra-prima 4/6. O 12 mora na sombra: ele mede a escuridão. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (8 \"e se?\" no caminho).",
+      target: '001110/001011/001001/111000/100111/111101',
+      targetDisplay: 'world',
+      difficulty: 11,
+      note: 'Coração: as marcas de cheia e o aqueduto, num arrozal grande.',
     }),
     puzzle('measure.heart.5', {
       grid: `
-        m8 #  .  .  .   .  m1
-        .  .  .  .  .   .  .
-        .  .  m1 m9 .   .  .
-        m8 m1 m1 .  m13 .  m4
-        .  m1 .  .  .   .  .
-        .  .  .  .  .   .  m1
-        m1 #  #  .  .   m1 .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  wa .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        wa .  .  .  .  .
       `,
-      difficulty: 10,
-      note: "Obra-prima 5/6. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 \"e se?\" no caminho).",
-    }),
-    puzzle('measure.heart.6', {
-      grid: `
-        m8 . .   .  . .  m5
-        m3 . m8  .  . .  .
-        .  . m7  .  . m1 .
-        .  . m14 m7 . .  .
-        m2 . m1  .  . .  .
-        .  . #   .  . m1 .
-        .  . .   .  . m1 .
-      `,
-      difficulty: 10,
-      note: "Obra-prima 6/6. Há números morando na sombra. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 \"e se?\" no caminho).",
+      target: '000111/011101/010011/000010/111010/101110',
+      targetDisplay: 'world',
+      difficulty: 11,
+      note: 'Coração: os feixes e a escada.',
     }),
   ],
   secret: [],
-  // </gen>
 };
 
 export default P;
+
+/** What each panel lets you see (for the world builder): '.' visible, '?' hidden. */
+export const TERRACES_SEEN: Record<string, string> = {
+  "measure.paddies.2": "?.?./?..?/??../?.?.",
+  "measure.low.6": ".?.??/..??./..???/....?/..?..",
+  "measure.high.2": "....?/..?.?/.?.../???../?.?..",
+  "measure.heart.1": "????.?/?..??./..?.../..????/.?????/.??.??",
+  "measure.heart.2": "??.?../...??./?...?./.?.?../?.?.../......",
+  "measure.heart.3": "?.???./..??../.?.???/?..?../.?.?.?/.?..??"
+};

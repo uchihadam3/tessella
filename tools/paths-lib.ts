@@ -15,7 +15,7 @@ export type Spec = { path: string; note: string; difficulty: number; seen?: stri
 /**
  * What the place gives instead of a drawing (checked to leave one answer, with `seen` if any):
  *   rows / cols   how many cells of the path in each row / column
- *   runs          the lengths of the path's straight runs, in order from the first well
+ *   runs          how many steps each straight stretch of the path takes, in order from the first well
  *   neighbours    for every cell, how many of its four neighbours are on the path
  */
 export type Measure = 'rows' | 'cols' | 'runs' | 'neighbours';
@@ -35,12 +35,12 @@ export function measureOf(lit: Uint8Array | number[], w: number, h: number, m: M
     order.push(nx);
     seen.add(nx);
   }
+  // the number of steps in each straight stretch, in order
   const runs: number[] = [];
-  let len = 1;
-  for (let k = 2; k <= order.length; k++) {
-    const turn = k === order.length || order[k] - order[k - 1] !== order[k - 1] - order[k - 2];
-    len++;
-    if (turn) { runs.push(len); len = 1; }
+  for (let k = 1; k < order.length; k++) {
+    const d = order[k] - order[k - 1];
+    if (k > 1 && d === order[k - 1] - order[k - 2]) runs[runs.length - 1]++;
+    else runs.push(1);
   }
   return runs.join(',');
 }
@@ -84,7 +84,7 @@ for (const [group, list] of Object.entries(G)) {
         if (mw.every((k) => wells.has(k)) && !ml.every((k) => lit.has(k))) throw new Error(`${id}: the drawing can be read turned around`);
       }
     }
-    if (sp.seen) {
+    if (sp.seen && !sp.measure) {
       const m = sp.seen.replace(/\//g, '');
       const partial = target.replace(/\//g, '').split('').map((c, j) => (m[j] === '?' ? '?' : c));
       const pp = Array.from({ length: def.h }, (_, y) => partial.slice(y * w, y * w + w).join('')).join('/');

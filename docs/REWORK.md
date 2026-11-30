@@ -40,9 +40,9 @@ lugar tem as suas próprias ideias, que fazem sentido com ele e nunca repetem as
 2. **O Bosque Outonal** — tema: *a vida do bosque mostra o caminho* (folhas, bichos, árvores). *(feito)*
 3. **Os Terraços** — tema: *a medida* (números, alturas, comprimentos — deduzir). *(feito)*
 4. **A Pedreira** — tema: *as peças* (o caminho cortado em peças de pedra; trilhos e agulhas). *(feito)*
-5. **O Jardim de Sebes** — tema: *o jardim* (sebes, flores, ancinho, chafarizes).
+5. **O Jardim de Sebes** — tema: *o jardim* (sebes, flores, ancinho, chafarizes). *(feito)*
 6. **O Templo das Areias** — pronto (o sol); é o nível fácil de referência.
-7. **Os Penhascos dos Faróis** — tema: *o tempo e a luz que gira* (feixes, marés, sinais).
+7. **Os Penhascos dos Faróis** — tema: *o tempo e a luz que gira* (feixes, marés, sinais). *(feito)*
 8. **O Vale dos Moinhos** — tema: *o vento* (pás paradas, cata-ventos, pipas, trigo).
 9. **O Lago Espelhado** — tema: *a água parada* (sem repetir o reflexo do deserto).
 10. **A Caverna Ressonante (10ª)** — o seu conceito próprio; final normal.
@@ -146,3 +146,24 @@ de cima) e o outro longe; jardim seco com pedras; nó com bolas de buxo; gêmeos
 **Coração (dois de uma vez):** dois canteiros de sebe gêmeos, cada um crescido num lugar (o que um
 esconde o outro mostra); um nó riscado no cascalho; gêmeos grandes girados e longe, cheios de vasos;
 o maior nó sob bolas de buxo; sebes gêmeas, uma murada (vista do mirante).
+
+## Os Penhascos dos Faróis — "o tempo e a luz que gira" (mais difícil que o jardim)
+
+Aqui o caminho só aparece **no tempo**: é preciso esperar, olhar na hora certa, lembrar e decifrar.
+
+- *Lampejos*: um farolete pisca uma cor para cada direção (vermelho norte, verde leste, amarelo sul,
+  azul oeste — o norte é o alto do painel); um lampejo branco longo recomeça a mensagem. A rosa dos
+  ventos com as cores só existe no primeiro. Depois: um lampejo por trecho reto (para onde vira, não
+  quanto anda) e lâmpadas queimadas (os passos para um lado nunca aparecem) — conferidos para dar uma
+  resposta só, lendo de qualquer um dos poços (`tools/build-beacon.ts`, `tools/find-signal.ts`).
+- *O facho que aponta*: o farol de pedra para e aponta o facho para cada direção, sem cores.
+- *A maré*: na piscina natural a maré sobe e desce (um minuto); na cheia só as pedras do caminho ficam
+  de fora; a ressaca joga espuma por cima de algumas (deduzir).
+- *A onda grande*: pedras logo abaixo do mar; só a onda grande quebra branca em cima delas; a névoa
+  cobre parte da enseada.
+- *O lampejo da lente*: a lente do farol grande, ao girar, joga o desenho num muro caiado por meio
+  segundo a cada volta (às vezes metade num muro, metade noutro).
+- *O rastro*: uma barra de lâmpadas girando em volta de um poste desenha o caminho com o rastro.
+
+**Coração:** o facho apontando os trechos retos; maré e onda grande; a lente e a barra de lâmpadas;
+trechos retos com lâmpada queimada; névoa no muro e o facho — só os dois juntos decidem.

@@ -76,6 +76,8 @@ export function lampStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, fa
   a.build.batch.add(G.cyl(0.32, 0.32, 0.08, 14), M.iron(), mtx(Lp.x, y + H + 0.04, Lp.z));
   a.build.batch.add(G.cone(0.36, 0.3, 14), M.iron(), mtx(Lp.x, y + H + 0.78, Lp.z));
   a.world.collision.addBlocker({ x: Lp.x, z: Lp.z, r: 0.3, y0: y - 1, y1: y + H + 1 });
+  a.exclude(Lp.x, Lp.z, 4);
+  a.exclude((Lp.x + P.x) / 2, (Lp.z + P.z) / 2, 4);
   const glass = new THREE.MeshStandardMaterial({ color: '#222', emissive: '#000', emissiveIntensity: 3, roughness: 0.2 });
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), glass);
   bulb.position.set(Lp.x, y + H + 0.35, Lp.z);
@@ -124,6 +126,7 @@ export function beamStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, fa
   a.build.batch.add(G.cone(1.1, 1.0, 16), M.iron(), mtx(B.x, y0 + H + 1.9, B.z));
   a.world.collision.addBlocker({ x: B.x, z: B.z, r: 1.5, y0: y0 - 2, y1: y0 + H + 2.4 });
   a.exclude(B.x, B.z, 3);
+  a.exclude(P.x, P.z, 4);
   const head = new THREE.Group();
   head.position.set(B.x, y0 + H + 0.8, B.z);
   const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 10), new THREE.MeshStandardMaterial({ color: '#fff6d8', emissive: '#ffe39a', emissiveIntensity: 2.5 }));
@@ -195,7 +198,7 @@ export function tideStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, fa
     const r = half * 1.08 + rnd() * 0.3;
     const x = A.x + Math.cos(ang) * r, z = A.z + Math.sin(ang) * r;
     const s = 0.7 + rnd() * 0.5;
-    a.build.batch.add(new THREE.DodecahedronGeometry(s, 0), rockM(), mtx(x, y0 + 0.2 + rnd() * 0.12, z, rnd() * 6, 1.2, 0.85, 1));
+    a.build.batch.add(new THREE.DodecahedronGeometry(s * 0.7, 0), rockM(), mtx(x, y0 + 0.05 + rnd() * 0.08, z, rnd() * 6, 1.3, 0.75, 1));
   }
   a.world.collision.addBlocker({ x: A.x, z: A.z, r: half * 1.05, y0: y0 - 1, y1: y0 + 1.2 });
   a.exclude(A.x, A.z, half + 2);
@@ -222,6 +225,7 @@ export function tideStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, fa
     const m = new THREE.Mesh(flat(new THREE.CircleGeometry(cs * 0.42, 10)), foamMat);
     const q = at(Math.floor(i / w), i % w);
     m.position.set(q.x, 0, q.z);
+    m.renderOrder = 10;
     foams.push(m);
     a.dynamic.add(m);
   }
@@ -273,7 +277,8 @@ export function foamStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, fa
     if (seen[i] === '?') continue;
     if (!on(i)) continue;
     const m = new THREE.Mesh(flat(new THREE.CircleGeometry(cs * 0.5, 12)), foamMat);
-    m.position.set(q.x + (rnd() - 0.5) * 0.3, 0.12, q.z + (rnd() - 0.5) * 0.3);
+    m.position.set(q.x + (rnd() - 0.5) * 0.3, 0.25, q.z + (rnd() - 0.5) * 0.3);
+    m.renderOrder = 10;
     m.scale.set(1, 1, 0.8 + rnd() * 0.3);
     // (the wave comes in from the sea: farther rows first)
     patches.push({ m, d: r / h });
@@ -352,6 +357,8 @@ export function flashWall(a: AreaCtx, def: PuzzleDef, lens: Lens, Wc: V2, o: { r
   const W = w * cs + 1.6, H = (r1 - r0) * cs + 2.2;
   a.build.batch.add(G.box(W, H, 0.6, 0.04), limeM(), mtx(Wc.x - toL.x * 0.3, y + H / 2, Wc.z - toL.z * 0.3, rot));
   a.world.collision.addBlocker({ x: Wc.x - toL.x * 0.3, z: Wc.z - toL.z * 0.3, hw: W / 2, hd: 0.3, rot, y0: y - 1, y1: y + H });
+  // (nothing standing between the wall and the lighthouse's beam, or in front of it)
+  for (let k = 0; k <= 8; k++) a.exclude(Wc.x + (lens.C.x - Wc.x) * (k / 8), Wc.z + (lens.C.z - Wc.z) * (k / 8), 4.5);
   const u = { uMap: { value: drawingTexture(def, r0, r1) }, uI: { value: 0 } };
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w * cs, (r1 - r0) * cs), new THREE.ShaderMaterial({ uniforms: u, vertexShader: flashVert, fragmentShader: flashFrag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   m.position.set(Wc.x + toL.x * 0.02, y + 1.2 + ((r1 - r0) * cs) / 2, Wc.z + toL.z * 0.02);
@@ -381,7 +388,7 @@ export function flashWall(a: AreaCtx, def: PuzzleDef, lens: Lens, Wc: V2, o: { r
     let d = ang - bearing;
     while (d > Math.PI) d -= 2 * Math.PI;
     while (d < -Math.PI) d += 2 * Math.PI;
-    u.uI.value = Math.exp(-((d / 0.07) ** 2));
+    u.uI.value = Math.exp(-((d / 0.13) ** 2));
   });
 }
 
@@ -444,6 +451,8 @@ export function trailRotor(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: { r
   const base = a.y(C.x, C.z);
   a.build.batch.add(G.cyl(0.14, 0.18, y + H + 0.6 - base, 10), M.iron(), mtx(C.x, base + (y + H + 0.6 - base) / 2, C.z));
   a.world.collision.addBlocker({ x: C.x, z: C.z, r: R + 0.3, y0: base - 1, y1: y + H + 0.8 });
+  a.exclude(C.x, C.z, 5);
+  a.exclude(C.x + toward.x * 5, C.z + toward.z * 5, 5);
   const g = new THREE.Group();
   g.position.set(C.x, y + H / 2, C.z);
   // the cylinder faces `toward` with its middle (angle 0 = +z local)
@@ -452,6 +461,9 @@ export function trailRotor(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: { r
   const u = { uMap: { value: drawingTexture(def, r0, r1) }, uA: { value: 0 }, uSpan: { value: span }, uRows: { value: rows }, uH: { value: H } };
   const cyl = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 64, 1, true), new THREE.ShaderMaterial({ uniforms: u, vertexShader: trailVert, fragmentShader: trailFrag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
   g.add(cyl);
+  // a dark drum inside: the trail shows against it
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.08, R - 0.08, H + 0.2, 40), new THREE.MeshStandardMaterial({ color: '#1b1c20', roughness: 0.9 }));
+  g.add(drum);
   // the bar and its lamps
   const bar = new THREE.Group();
   bar.add(new THREE.Mesh(G.box(0.08, H + 0.3, 0.08), M.iron()));

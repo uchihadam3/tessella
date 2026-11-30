@@ -697,8 +697,8 @@ export function buildBeacon(world: World, pm: PanelManager): AreaCtx {
   const F = { x: ax.f.x, z: ax.f.z }, nF = { x: -ax.f.x, z: -ax.f.z }, R = { x: ax.r.x, z: ax.r.z }, nR = { x: -ax.r.x, z: -ax.r.z };
   const gp = ax.at(-30, 0);
   gateway(a, gp.x, gp.z, ax.ang, 4.2, 6.2, stone, M.woodDark(), false);
-  // the great lighthouse on the cliff's edge: its lens turns once every 9 s
-  const lens = lensTower(a, L(27, 0), 22, 9);
+  // the great lighthouse on the cliff's edge: its lens turns once every 12 s
+  const lens = lensTower(a, L(27, 0), 22, 12);
   {
     const sp = ax.at(44, 0);
     audio.addSource('surf', sp.x, 1, sp.z, 90);
@@ -718,22 +718,22 @@ export function buildBeacon(world: World, pm: PanelManager): AreaCtx {
   // ── shown openly: how the cliffs tell the path ──
   const kp = a.group('keeper');
   const keeper = [
-    lampStation(a, kp[0], 'keeper', L(-22, -8), nF, L(-16, -8), { kind: 'steps', rose: L(-24.5, -11.5) }),
+    lampStation(a, kp[0], 'keeper', L(-22, -8), nF, L(-17, -3), { kind: 'steps', rose: L(-24.5, -11.5) }),
     tideStation(a, kp[1], 'keeper', L(-21, 7.5), nF, L(-16, 12), F),
-    (() => { flashWall(a, kp[2], lens, L(-8, -18)); return lonePanel(a, kp[2], 'keeper', L(-11.5, -13), nF); })(),
+    (() => { flashWall(a, kp[2], lens, L(-8, -18)); return lonePanel(a, kp[2], 'keeper', L(-3, -15), F); })(),
   ];
   // ── hidden: about the cliff top ──
   const cl = a.group('cliff');
   const cliff = [
     lampStation(a, cl[0], 'cliff', L(-3, 20), nF, L(2, 26), { kind: 'steps' }),
-    foamStation(a, cl[1], 'cliff', L(29.5, -16), nF, L(47, -20), F),
+    foamStation(a, cl[1], 'cliff', L(27, -15), nF, L(47, -20), F),
     trailStation(a, cl[2], 'cliff', L(4, -21), nF, L(8, -27), nF),
     lampStation(a, cl[3], 'cliff', L(7, 28), nF, L(12, 33), { kind: 'runs' }),
     tideStation(a, cl[4], 'cliff', L(-9, 31), nF, L(-4, 37), F, { seen: BEACON_SEEN[cl[4].id] }),
     (() => {
       flashWall(a, cl[5], lens, L(-14, -32), { rows: [0, 3] });
       flashWall(a, cl[5], lens, L(10, -44), { rows: [3, 5] });
-      return lonePanel(a, cl[5], 'cliff', L(-10, -36), nF);
+      return lonePanel(a, cl[5], 'cliff', L(-4, -35), F);
     })(),
   ];
   // ── the sea ──
@@ -741,7 +741,7 @@ export function buildBeacon(world: World, pm: PanelManager): AreaCtx {
   const sea = [
     beamStation(a, se[0], 'sea', L(19, -30), nF, L(24, -36), { kind: 'steps' }),
     lampStation(a, se[1], 'sea', L(19, 34), nF, L(24, 40), { kind: 'steps', broken: 'E' }),
-    foamStation(a, se[2], 'sea', L(29.5, 14), nF, L(49, 18), F, { cs: 2.0, seen: BEACON_SEEN[se[2].id] }),
+    foamStation(a, se[2], 'sea', L(28, 13), nF, L(49, 18), F, { cs: 2.0, seen: BEACON_SEEN[se[2].id] }),
     trailStation(a, se[3], 'sea', L(11, 9), nF, L(15, 15), nF, 3),
     lampStation(a, se[4], 'sea', L(-14, 44), nF, L(-9, 49), { kind: 'runs', broken: 'S' }),
   ];

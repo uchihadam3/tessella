@@ -4,7 +4,7 @@
  */
 import type { AreaId } from '../data/areas';
 
-export const SAVE_VERSION = 16;
+export const SAVE_VERSION = 17;
 export const SLOT_COUNT = 3;
 const KEY = (slot: number) => `tessella.save.${slot}`;
 const LAST = 'tessella.lastSlot';
@@ -229,6 +229,15 @@ function valeV16(d: SaveData): SaveData {
   return { ...d, panels };
 }
 
+/** version 17: the Mirror Lake became "the still water" (pier 3, shore 6, ice 5, heart 5); a finished one stays finished. */
+function lakeV17(d: SaveData): SaveData {
+  const finished = !!d.panels['twins.heart.6']?.done || !!d.panels['twins.heart.5']?.done;
+  const panels: SaveData['panels'] = {};
+  for (const [id, v] of Object.entries(d.panels)) if (!id.startsWith('twins.')) panels[id] = v;
+  if (finished) for (const [g, n] of Object.entries({ pier: 3, shore: 6, ice: 5, heart: 5 })) for (let i = 1; i <= n; i++) panels[`twins.${g}.${i}`] = { done: 1 };
+  return { ...d, panels };
+}
+
 function migrate(d: SaveData): SaveData {
   if (d.version < 2) d = { ...migrateV2(d), version: 2 };
   if (d.version < 3) d = { ...remap(d, INTRO_V3), version: 3 };
@@ -245,6 +254,7 @@ function migrate(d: SaveData): SaveData {
   if (d.version < 14) d = { ...gardenV14(d), version: 14 };
   if (d.version < 15) d = { ...cliffsV15(d), version: 15 };
   if (d.version < 16) d = { ...valeV16(d), version: 16 };
+  if (d.version < 17) d = { ...lakeV17(d), version: 17 };
   return d;
 }
 

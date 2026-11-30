@@ -24,6 +24,8 @@ import { lampStation, beamStation, tideStation, foamStation, flashWall, lensTowe
 import { BEACON_SEEN } from '../../data/puzzles/beacon';
 import { cardRack, scatterCards, loom, clothStation, clothLine, gearStation, gearWall } from './vale';
 import { WEAVE_SEEN, WEAVE_SEEN_LAYOUT } from '../../data/puzzles/weave';
+import { bottomStation, lookout, iceStation, iceBlock, iceHouse, netsStation, hangNet } from './lake';
+import { LAKE_SEEN, LAKE_SEEN_LAYOUT } from '../../data/puzzles/twins';
 import { GARDEN_SEEN_LAYOUT } from '../../data/puzzles/contour';
 import { leavesStation, mushroomStation, birdsStation, stonesStation, antsStation, shedStation, leanStation, squirrelStation, firefliesStation, frogsStation, flockStation, flock, barkStation, dripsStation, dripsAndFliesStation, fogStation } from './grove';
 
@@ -961,9 +963,7 @@ export function buildTwins(world: World, pm: PanelManager): AreaCtx {
   const L = ANCHORS.twins;
   const level = 7.5;
   const gp = ax.at(-60, 0);
-  const gate = gateway(a, gp.x, gp.z, ax.ang, 4.2, 6.0, mat('twinStone', { color: '#d6ccbe', roughness: 0.85, detail: 0.2, scale: 1.3, pattern: 'blocks' }), M.woodRed());
-  const ip = ax.at(-68, 0);
-  const intro = introRows(a, ax, ip);
+  const gate = gateway(a, gp.x, gp.z, ax.ang, 4.2, 6.0, mat('twinStone', { color: '#d6ccbe', roughness: 0.85, detail: 0.2, scale: 1.3, pattern: 'blocks' }), M.woodRed(), false);
   // long bridge across the lake through the island
   const b0 = ax.at(-50, 0), b1 = ax.at(50, 0);
   const len = Math.hypot(b1.x - b0.x, b1.z - b0.z);
@@ -982,7 +982,7 @@ export function buildTwins(world: World, pm: PanelManager): AreaCtx {
     }
   }
   // hand rails (with openings where walkways and landings join the bridge)
-  const openings: [number, number][] = [[-31.6, -28.4], [-21.2, -8.8], [5.8, 18.2]];
+  const openings: [number, number][] = [[-43, -41], [-31.6, -28.4]];
   for (const sd of [-1.5, 1.5]) {
     const x = bm.x + Math.cos(bry) * sd, z = bm.z - Math.sin(bry) * sd;
     b.batch.add(G.box(0.1, 0.1, len), M.woodRed(), mtx(x, deckY + 1.0, z, bry));
@@ -1003,54 +1003,82 @@ export function buildTwins(world: World, pm: PanelManager): AreaCtx {
   // island platform in the middle
   floorSlab(b, deck, L.x, deckY, L.z, 14, 14, bry, 0.4, 'wood');
   b.batch.add(G.cyl(7.5, 8.2, 6, 24), mat('twinIsle', { color: '#7a8a5a', roughness: 0.95, detail: 0.3, scale: 1 }), mtx(L.x, deckY - 3.4, L.z));
-  // twin pavilions standing on decks over the water, mirrored across the bridge
-  const practice: Panel[] = [];
-  const pdefs = a.group('practice');
-  const half = Math.ceil(pdefs.length / 2);
+  // twin pavilions standing on decks over the water, mirrored across the bridge (scenery now)
   for (const sd of [-1, 1]) {
     const p = ax.at(-30, sd * 17);
     const y = Math.max(a.y(p.x, p.z) + 0.3, deckY);
     floorSlab(b, deck, p.x, y, p.z, 16, 10, bry, 0.5, 'wood');
-    // stilts
     for (const [u, v] of [[-7, -4], [7, -4], [-7, 4], [7, 4], [0, -4], [0, 4]]) {
       const x = p.x + u * Math.cos(bry) + v * Math.sin(bry), z = p.z - u * Math.sin(bry) + v * Math.cos(bry);
       b.batch.add(G.box(0.3, 4, 0.3), deck, mtx(x, y - 2.2, z));
     }
-    // walkway to the bridge
     const wx = (p.x + ax.at(-30, 0).x) / 2, wz = (p.z + ax.at(-30, 0).z) / 2;
     floorSlab(b, deck, wx, deckY, wz, 2.4, 16.5, bry + Math.PI / 2, 0.3, 'wood');
     const pv = ax.at(-30 + 4.5, sd * 17);
     pavilion(a, pv.x, pv.z, y, bry, 0.9);
     a.exclude(p.x, p.z, 9);
-    const mine = sd < 0 ? pdefs.slice(0, half) : pdefs.slice(half);
-    mine.forEach((d, k) => {
-      const q = ax.at(-37.2 + k * 2.85, sd * 17 + sd * -2.5);
-      practice.push(a.panel(d, { x: q.x, z: q.z, yaw: yawToward(q.x, q.z, q.x + ax.r.x * sd * 6, q.z + ax.r.z * sd * 6), y }, 'practice'));
-    });
   }
-  // trial: two wide landings on the bridge
-  const trial: Panel[] = [];
-  const tdefs = a.group('trial');
-  const tHalf = Math.ceil(tdefs.length / 2);
-  [-15, 12].forEach((fw, li) => {
-    const c = ax.at(fw, 0);
-    floorSlab(b, deck, c.x, deckY, c.z, 12, 9, bry, 0.4, 'wood');
-    const list = li === 0 ? tdefs.slice(0, tHalf) : tdefs.slice(tHalf);
-    list.forEach((d, k) => {
-      const side = k % 2 ? 1 : -1;
-      const q = ax.at(fw - 3 + Math.floor(k / 2) * 4, side * 3.3);
-      trial.push(a.panel(d, { x: q.x, z: q.z, yaw: yawToward(q.x, q.z, q.x - ax.r.x * side * 5, q.z - ax.r.z * side * 5), y: deckY }, 'trial'));
-    });
-  });
-  // heart: on the island between two small towers
-  const heart = arc(a, a.group('heart'), 'heart', L.x, L.z, 4.6, ax.ang + Math.PI * 0.6, ax.ang + Math.PI * 1.4, true, undefined, () => deckY, 6);
-  for (const sd of [-1, 1]) {
-    const p = { x: L.x + ax.r.x * sd * 5.2, z: L.z + ax.r.z * sd * 5.2 };
-    pavilion(a, p.x, p.z, deckY, bry, 0.55);
+  const P2 = (fw: number, side: number) => ax.at(fw, side);
+  const F = { x: ax.f.x, z: ax.f.z }, nF = { x: -ax.f.x, z: -ax.f.z }, R = { x: ax.r.x, z: ax.r.z }, nR = { x: -ax.r.x, z: -ax.r.z };
+  const C0 = P2(0, 0);
+  /** facing away from the lake's middle (to be read from the shore) */
+  const out = (q: { x: number; z: number }) => { const d = Math.hypot(q.x - C0.x, q.z - C0.z); return { x: (q.x - C0.x) / d, z: (q.z - C0.z) / d }; };
+  const lay = (id: string) => LAKE_SEEN_LAYOUT[id] ?? '';
+  const seen = (id: string) => LAKE_SEEN[id];
+  const layersOf = (id: string) => lay(id).split(';').filter(Boolean);
+  // a pier off the bridge, over the first stones
+  {
+    const pc = P2(-42, 4.9);
+    floorSlab(b, deck, pc.x, deckY, pc.z, 1.8, 6.6, Math.atan2(R.x, R.z), 0.3, 'wood');
+    for (const sd of [2.5, 5, 7.6]) for (const u of [-0.8, 0.8]) { const q = P2(-42 + u, sd); b.batch.add(G.box(0.2, 3, 0.2), deck, mtx(q.x, deckY - 1.6, q.z)); }
   }
+  iceHouse(a, P2(-55, 12), nF);
+  // ── shown openly ──
+  const pr = a.group('pier');
+  const pier = [
+    bottomStation(a, pr[0], 'pier', P2(-42, 7.4), nR, P2(-39.6, 5), F, level, { cs: 0.9 }),
+    netsStation(a, pr[1], 'pier', P2(-56, -16.5), nF, P2(-51, -20), out(P2(-51, -20)), P2(-51.5, -26.5), out(P2(-51.5, -26.5)), lay(pr[1].id)),
+    iceStation(a, pr[2], 'pier', P2(-59.5, 16.5), nF, P2(-57, 20), F, { layers: layersOf(pr[2].id) }),
+  ];
+  // ── about the shore ──
+  const sh = a.group('shore');
+  const shore = [
+    (() => { lookout(a, P2(-26.2, -13), nF, 4, 3, deckY); return bottomStation(a, sh[0], 'shore', P2(-27.5, -16.2), F, P2(-19.5, -13), F, level); })(),
+    iceStation(a, sh[1], 'shore', P2(-62, 25), nF, P2(-59, 27.5), F, { layers: layersOf(sh[1].id) }),
+    netsStation(a, sh[2], 'shore', P2(-17, -56), out(P2(-17, -56)), P2(-21, -51.5), out(P2(-21, -51.5)), P2(-13.5, -52.5), out(P2(-13.5, -52.5)), lay(sh[2].id)),
+    (() => { lookout(a, P2(-26.2, 13), nF, 4, 3, deckY); return bottomStation(a, sh[3], 'shore', P2(-27.5, 16.2), F, P2(-19.5, 13), F, level, { seen: seen(sh[3].id) }); })(),
+    iceStation(a, sh[4], 'shore', P2(-53.5, 27), nF, P2(-50.5, 31), F, { layers: layersOf(sh[4].id), seen: seen(sh[4].id) }),
+    netsStation(a, sh[5], 'shore', P2(13, -56.5), out(P2(13, -56.5)), P2(10, -52.5), out(P2(10, -52.5)), P2(-10, 53), out(P2(-10, 53)), lay(sh[5].id)),
+  ];
+  // ── the island's tower, the far shores ──
+  const tw = P2(3, -3), tw2 = P2(-3, 3);
+  lookout(a, tw, nF, 6, 3, deckY);
+  lookout(a, tw2, F, 7, 3, deckY);
+  const ic = a.group('ice');
+  const icePanels = [
+    bottomStation(a, ic[0], 'ice', P2(-4.5, -4.5), nF, P2(10, -10), F, level, { seen: seen(ic[0].id) }),
+    iceStation(a, ic[1], 'ice', P2(-61, -5), nF, P2(-58, -9), F, { layers: layersOf(ic[1].id) }),
+    netsStation(a, ic[2], 'ice', P2(33.5, -48), out(P2(33.5, -48)), P2(30, -44.5), out(P2(30, -44.5)), P2(30, 44.5), out(P2(30, 44.5)), lay(ic[2].id)),
+    iceStation(a, ic[3], 'ice', P2(-56, -30), nF, P2(-53, -34), F, { layers: layersOf(ic[3].id), seen: seen(ic[3].id) }),
+    (() => { lookout(a, P2(-26.2, -21.5), nF, 4, 3, deckY); return bottomStation(a, ic[4], 'ice', P2(-29, -24.3), F, P2(-19, -22.5), F, level, { seen: seen(ic[4].id) }); })(),
+  ];
+  // ── heart: on the island ──
+  const ht = a.group('heart');
+  const on = (fw: number, side: number) => P2(fw, side);
+  const [h1a, h1b] = lay(ht[0].id).split(';');
+  hangNet(a, h1a, P2(-47, 40), out(P2(-47, 40)));
+  hangNet(a, h1b, P2(46, 41), out(P2(46, 41)));
+  lookout(a, P2(-26.2, 21.5), nF, 4, 3, deckY);
+  const heart = [
+    bottomStation(a, ht[0], 'heart', on(-5.5, 1.5), nF, P2(-11, 10), F, level, { seen: seen(ht[0].id) }),
+    (() => { iceBlock(a, ht[1], P2(0, 57), F, { layers: layersOf(ht[1].id), seen: seen(ht[1].id) }); return lonePanel(a, ht[1], 'heart', on(1, 5.5), R); })(),
+    (() => { const [n1, n2] = lay(ht[2].id).split(';'); hangNet(a, n1, P2(52, 21), out(P2(52, 21))); hangNet(a, n2, P2(-21, -53), out(P2(-21, -53))); return lonePanel(a, ht[2], 'heart', on(5.5, 1), F); })(),
+    bottomStation(a, ht[3], 'heart', on(0, -5.8), nR, P2(-19, 22.5), F, level, { seen: seen(ht[3].id) }),
+    (() => { iceBlock(a, ht[4], P2(-30, 51), F, { layers: layersOf(ht[4].id) }); return lonePanel(a, ht[4], 'heart', on(-2, 0.8), F); })(),
+  ];
   a.addTotem(L.x + ax.f.x * 2.5, L.z + ax.f.z * 2.5, deckY);
-  const mastery = masteryArc(a, ax, 64, 0);
-  finishChain(a, [intro, practice, trial, mastery, heart], gate);
+  void gate; void yawToward;
+  finishChain(a, [pier, shore, icePanels, heart]);
   addParticles(a, L.x, L.z, 90, 22, ['#ffc0d8', '#ffffff', '#ffb0cc'], 'petals');
   return a;
 }

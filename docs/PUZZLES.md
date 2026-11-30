@@ -339,7 +339,7 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## O Vale dos Moinhos — Trama (19)
+## O Vale dos Moinhos — O vento e o tear (19)
 
 ### workshop
 
@@ -385,90 +385,46 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## O Lago Espelhado — Gêmeos (58)
+## O Lago Espelhado — A água parada (19)
 
-### intro
-
-| id | tamanho | linguagens | soluções | dif. | percepção |
-|---|---|---|---|---|---|
-| twins.intro.1 | 2×1 | Gêmeos | 1~ | 1 | Duas gêmeas sozinhas: uma acesa, outra apagada. |
-| twins.intro.2 | 3×1 | Gêmeos | 1~ | 1 | Duas gêmeas de um, separadas pelo meio. |
-| twins.intro.3 | 4×1 | Gêmeos | 3+~ | 4 | Duas regiões separadas com a mesma forma. |
-| twins.intro.4 | 4×1 | Gêmeos | 1 | 1 | Sozinha deste lado, sozinha do outro. |
-| twins.intro.5 | 6×1 | Gêmeos | 1 | 1 | Copiar o dominó do outro lado da água. |
-| twins.intro.6 | 8×1 | Gêmeos | 1 | 1 | Copiar a barra de três do outro lado da água. |
-| twins.intro.7 | 5×2 | Gêmeos | 1 | 1 | A gêmea pode estar na outra ponta da forma. |
-| twins.intro.8 | 3×3 | Gêmeos | 1 | 1 | O dominó em pé, copiado em pé. |
-| twins.intro.9 | 3×3 | Gêmeos | 1 | 1 | A barra em pé, copiada em pé. |
-| twins.intro.10 | 4×3 | Gêmeos | 1 | 1 | O canto copiado no quadrado. |
-| twins.intro.11 | 5×2 | Gêmeos | 2 | 3 | Copiar o L do outro lado. |
-| twins.intro.12 | 5×2 | Gêmeos | 1 | 3 | A sombra pode ser gêmea da luz. |
-| twins.intro.13 | 6×2 | Gêmeos | 2 | 1 | Um símbolo novo, a mesma regra: copiar o L. |
-| twins.intro.14 | 3×4 | Gêmeos | 2 | 1 | Dois pares diferentes, cada um com a sua forma. |
-| twins.intro.15 | 5×2 | Gêmeos | 2 | 3 | Símbolo espelhado: a forma refletida. |
-| twins.intro.16 | 5×2 | Gêmeos | 1 | 1 | Espelhada: o L do outro lado vira ao contrário. |
-| twins.intro.17 | 5×3 | Gêmeos | 2 | 4 | Dois pares: as cópias precisam se encaixar do outro lado da água. |
-| twins.intro.18 | 4×3 | Gêmeos | 1 | 1 | O canto copiado, com a gêmea no outro canto. |
-| twins.intro.19 | 3×2 | Gêmeos | 1 | 4 | A gêmea pode ser a sobra: a sombra de baixo copia a luz de cima. |
-| twins.intro.20 | 6×4 | Gêmeos | 2 | 4 | Portão: um par direto e um par espelhado atravessam o lago — o espelho vira o L do avesso. |
-
-### practice
+### pier
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| twins.practice.1 | 7×4 | Gêmeos | 3+ | 4 | seq A1/4 — a cópia só cabe num lugar. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra. |
-| twins.practice.2 | 7×4 | Gêmeos | 3+ | 4 | seq A2/4 — a cópia só cabe num lugar. Dois pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra. |
-| twins.practice.3 | 7×4 | Gêmeos | 3+ | 5 | seq A3/4 — a cópia só cabe num lugar. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra. |
-| twins.practice.4 | 7×4 | Gêmeos | 3+ | 6 | seq A4/4 — a cópia só cabe num lugar. Dois pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra. |
-| twins.practice.5 | 7×4 | Gêmeos | 3+ | 4 | seq B1/4 — a luz pode copiar a sombra. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra. |
-| twins.practice.6 | 7×4 | Gêmeos | 3+ | 4 | seq B2/4 — a luz pode copiar a sombra. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra. |
-| twins.practice.7 | 7×4 | Gêmeos | 3+ | 5 | seq B3/4 — a luz pode copiar a sombra. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra. |
-| twins.practice.8 | 7×4 | Gêmeos | 3+ | 6 | seq B4/4 — a luz pode copiar a sombra. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra. |
-| twins.practice.9 | 7×4 | Gêmeos | 3+ | 4 | seq C1/4 — o espelho inverte a forma. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.practice.10 | 7×4 | Gêmeos | 3+ | 5 | seq C2/4 — o espelho inverte a forma. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.practice.11 | 7×4 | Gêmeos | 3+ | 5 | seq C3/4 — o espelho inverte a forma. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.practice.12 | 7×4 | Gêmeos | 2 | 6 | seq C4/4 — o espelho inverte a forma. Um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma. |
+| twins.pier.1 | 4×4 | well + Placa | 1 | 3 | Da ponta do píer, olhando para baixo, a água parada mostra o fundo: as pedras do caminho. De longe, ela só espelha o céu. |
+| twins.pier.2 | 4×4 | well + Placa | 1 | 4 | As duas redes dos pescadores gêmeos: o peixe grande atravessou as duas. O caminho está rasgado nas duas. |
+| twins.pier.3 | 4×4 | well + Placa | 1 | 4 | Um bloco de gelo da casa do gelo, com bolhas presas em duas alturas: o caminho é a camada funda. |
 
-### trial
+### shore
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| twins.trial.1 | 8×5 | Gêmeos | 3+ | 5 | seq D1/4 — três cópias que precisam caber juntas. Três pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra. |
-| twins.trial.2 | 8×5 | Gêmeos | 3+ | 5 | seq D2/4 — três cópias que precisam caber juntas. Três pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra. |
-| twins.trial.3 | 8×5 | Gêmeos | 3+ | 6 | seq D3/4 — três cópias que precisam caber juntas. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra. |
-| twins.trial.4 | 8×5 | Gêmeos | 3+ | 7 | seq D4/4 — três cópias que precisam caber juntas. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra. |
-| twins.trial.5 | 8×5 | Gêmeos | 3+ | 3 | seq E1/4 — o modelo incompleto: a forma também se deduz. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; a luz pode copiar a sombra. |
-| twins.trial.6 | 8×5 | Gêmeos | 3+ | 3 | seq E2/4 — o modelo incompleto: a forma também se deduz. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; a luz pode copiar a sombra. |
-| twins.trial.7 | 8×5 | Gêmeos | 3+ | 3 | seq E3/4 — o modelo incompleto: a forma também se deduz. Dois pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados. |
-| twins.trial.8 | 8×5 | Gêmeos | 3+ | 6 | seq E4/4 — o modelo incompleto: a forma também se deduz. Dois pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados. |
-| twins.trial.9 | 8×5 | Gêmeos | 3+ | 5 | seq F1/4 — espelhos e sombras atravessando o lago. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.trial.10 | 8×5 | Gêmeos | 3+ | 5 | seq F2/4 — espelhos e sombras atravessando o lago. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.trial.11 | 8×5 | Gêmeos | 3+ | 6 | seq F3/4 — espelhos e sombras atravessando o lago. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.trial.12 | 8×5 | Gêmeos | 3+ | 6 | seq F4/4 — espelhos e sombras atravessando o lago. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
+| twins.shore.1 | 5×5 | well + Placa | 1 | 5 | O fundo, longe dos píeres: só do alto se vê. |
+| twins.shore.2 | 5×5 | well + Placa | 1 | 6 | Três camadas de bolhas no gelo: mexer a cabeça para ver qual é a mais funda. |
+| twins.shore.3 | 5×5 | well + Placa | 1 | 6 | Redes com remendos: onde uma foi remendada, já não diz nada. |
+| twins.shore.4 | 5×5 | well + Placa | 1 | 7 | O fundo, com lodo em cima de algumas pedras: deduzir. |
+| twins.shore.5 | 5×5 | well + Placa | 1 | 7 | O gelo rachado: as rachaduras escondem partes; e as camadas mentem. |
+| twins.shore.6 | 5×5 | well + Placa | 1 | 7 | Uma rede no varal, a outra no fundo do barco do outro gêmeo. |
 
-### mastery
+### ice
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| twins.mastery.1 | 9×6 | Gêmeos | 3+ | 5 | seq G1/4 — modelos incompletos e espelhados. Um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma. |
-| twins.mastery.2 | 9×6 | Gêmeos | 3+ | 5 | seq G2/4 — modelos incompletos e espelhados. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.mastery.3 | 9×6 | Gêmeos | 3+ | 6 | seq G3/4 — modelos incompletos e espelhados. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.mastery.4 | 9×6 | Gêmeos | 3+ | 7 | seq G4/4 — modelos incompletos e espelhados. Um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma. |
-| twins.mastery.5 | 10×6 | Gêmeos | 3+ | 6 | seq H1/4 — o lago inteiro: quatro pares. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.mastery.6 | 10×6 | Gêmeos | 3+ | 6 | seq H2/4 — o lago inteiro: quatro pares. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.mastery.7 | 10×6 | Gêmeos | 3+ | 7 | seq H3/4 — o lago inteiro: quatro pares. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.mastery.8 | 10×6 | Gêmeos | 3+ | 8 | seq H4/4 — o lago inteiro: quatro pares. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
+| twins.ice.1 | 6×6 | well + Placa | 1 | 8 | O fundo no meio do lago, só visto do alto da torre da ilha, com lodo. |
+| twins.ice.2 | 6×6 | well + Placa | 1 | 8 | Quatro camadas de bolhas num bloco grande. |
+| twins.ice.3 | 6×6 | well + Placa | 1 | 8 | As redes grandes, muito gastas e muito remendadas. |
+| twins.ice.4 | 6×6 | well + Placa | 1 | 9 | O bloco maior, rachado. |
+| twins.ice.5 | 6×6 | well + Placa | 1 | 9 | O fundo debaixo da ponte, quase todo no lodo. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| twins.heart.1 | 10×6 | Gêmeos | 3+ | 7 | Obra-prima 1/6. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.heart.2 | 10×6 | Gêmeos | 3+ | 7 | Obra-prima 2/6. Um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma. |
-| twins.heart.3 | 10×6 | Gêmeos | 3+ | 7 | Obra-prima 3/6. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.heart.4 | 10×6 | Gêmeos | 3+ | 7 | Obra-prima 4/6. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
-| twins.heart.5 | 10×6 | Gêmeos | 3+ | 8 | Obra-prima 5/6. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; a luz pode copiar a sombra. |
-| twins.heart.6 | 10×6 | Gêmeos | 3+ | 9 | Obra-prima 6/6. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra. |
+| twins.heart.1 | 7×7 | well + Placa | 1 | 10 | Coração: o fundo com lodo, e as redes por cima — só os dois juntos. |
+| twins.heart.2 | 7×7 | well + Placa | 1 | 10 | Coração: cinco camadas de bolhas, e o gelo rachado. |
+| twins.heart.3 | 7×7 | well + Placa | 1 | 10 | Coração: as redes mais gastas e remendadas, uma em cada margem. |
+| twins.heart.4 | 7×7 | well + Placa | 1 | 10 | Coração: o fundo inteiro, longe de tudo, quase todo no lodo. |
+| twins.heart.5 | 7×7 | well + Placa | 1 | 10 | Coração: um bloco de gelo enorme, as camadas quase iguais. |
 
 ### secret
 

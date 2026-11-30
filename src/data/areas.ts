@@ -148,9 +148,14 @@ export const AREAS: AreaSpec[] = [
   },
   {
     id: 'twins', number: 8, name: { pt: 'O Lago Espelhado', en: 'The Mirror Lake' },
-    rule: { pt: 'Gêmeos', en: 'Twins' }, glyph: 'twin',
+    rule: { pt: 'A água parada', en: 'The still water' }, glyph: 'twin',
     lit: '#ffa8d4', accent: '#e34f6e', anchor: [-217, 38], totem: true,
-    groups: OPEN_GROUPS('two separate regions, same shape', 'lit twins dark; mirror twins', 'several pairs', 'mastery'),
+    groups: [
+      { key: 'pier', count: 3, role: 'shown openly: the bottom seen from a pier over it; the twin fishermen\'s two nets torn by the great fish; a block of ice with bubbles in two layers' },
+      { key: 'shore', count: 6, role: 'the bottom from a lookout; three layers of bubbles; mended nets; the bottom under mud; cracked ice with lying layers; nets on far shores' },
+      { key: 'ice', count: 5, role: 'the bottom from the island\'s tower with mud; four layers; worn and mended nets; the biggest cracked block; the bottom nearly all in mud' },
+      { key: 'heart', count: 5, role: 'two at once: the bottom under mud and the nets; five layers and cracks; the most mended nets on opposite shores; the whole bottom in mud; a huge block' },
+    ],
   },
   {
     id: 'citadel', number: 9, name: { pt: 'A Cidadela', en: 'The Citadel' },

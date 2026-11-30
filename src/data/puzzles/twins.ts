@@ -1,606 +1,314 @@
-/** O Lago Espelhado — Gêmeos: regiões diferentes com a mesma forma (espelhado = refletida). */
+/**
+ * O Lago Espelhado — a água parada guarda. Cada painel é um caminho de luz entre os seus dois poços; aqui
+ * ele está no fundo do lago (visto só do alto), no gelo (a camada mais funda) e nas redes dos pescadores
+ * gêmeos (rasgadas nas duas). (gerado por tools/build-twins.ts)
+ */
 import { puzzle } from '../../puzzle/board';
 import type { AreaPuzzles } from './types';
 
 const P: AreaPuzzles = {
-  // <hand>
-  intro: [
-    puzzle('twins.intro.1', {
+  pier: [
+    puzzle('twins.pier.1', {
       grid: `
-        ts ts
+        .  .  .  wa
+        .  .  .  .
+        .  .  .  wa
+        .  .  .  .
       `,
-      difficulty: 1,
-      note: 'Duas gêmeas sozinhas: uma acesa, outra apagada.',
-    }),
-    puzzle('twins.intro.2', {
-      grid: `
-        tm . tm
-      `,
-      difficulty: 1,
-      note: 'Duas gêmeas de um, separadas pelo meio.',
-    }),
-    puzzle('twins.intro.3', {
-      grid: `
-        tm . . tm
-      `,
-      difficulty: 4,
-      note: 'Duas regiões separadas com a mesma forma.',
-    }),
-    puzzle('twins.intro.4', {
-      grid: `
-        Lts # ts D
-      `,
-      difficulty: 1,
-      note: 'Sozinha deste lado, sozinha do outro.',
-    }),
-    puzzle('twins.intro.5', {
-      grid: `
-        Ltm L # tm . D
-      `,
-      difficulty: 1,
-      note: 'Copiar o dominó do outro lado da água.',
-    }),
-    puzzle('twins.intro.6', {
-      grid: `
-        Ltm L   L   #   tm  .   .   D
-      `,
-      difficulty: 1,
-      note: 'Copiar a barra de três do outro lado da água.',
-    }),
-    puzzle('twins.intro.7', {
-      grid: `
-        Ltm L   #   .   tm
-        D   D   #   D   .
-      `,
-      difficulty: 1,
-      note: 'A gêmea pode estar na outra ponta da forma.',
-    }),
-    puzzle('twins.intro.8', {
-      grid: `
-        Ltm # tm
-        L   # .
-        D   # D
-      `,
-      difficulty: 1,
-      note: 'O dominó em pé, copiado em pé.',
-    }),
-    puzzle('twins.intro.9', {
-      grid: `
-        Ltm #   tm
-        L   #   .
-        L   #   L
-      `,
-      difficulty: 1,
-      note: 'A barra em pé, copiada em pé.',
-    }),
-    puzzle('twins.intro.10', {
-      grid: `
-        Ltm #   tm  .
-        L   #   .   .
-        D   #   D   D
-      `,
-      difficulty: 1,
-      note: 'O canto copiado no quadrado.',
-    }),
-    puzzle('twins.intro.11', {
-      grid: `
-        Ltm L # tm .
-        L   D # .  .
-      `,
+      target: '0111/1100/1001/1111',
+      targetDisplay: 'world',
       difficulty: 3,
-      note: 'Copiar o L do outro lado.',
+      note: 'Da ponta do píer, olhando para baixo, a água parada mostra o fundo: as pedras do caminho. De longe, ela só espelha o céu.',
     }),
-    puzzle('twins.intro.12', {
+    puzzle('twins.pier.2', {
       grid: `
-        Ltm L # Dtm .
-        L   D # .   .
+        wa .  wa .
+        .  .  .  .
+        .  .  .  .
+        .  .  .  .
       `,
-      difficulty: 3,
-      note: 'A sombra pode ser gêmea da luz.',
-    }),
-    puzzle('twins.intro.13', {
-      grid: `
-        Ltl L   #   tl  .   .
-        D   L   #   .   .   .
-      `,
-      difficulty: 1,
-      note: 'Um símbolo novo, a mesma regra: copiar o L.',
-    }),
-    puzzle('twins.intro.14', {
-      grid: `
-        Lts #   ts
-        D   #   D
-        Ltm #   tm
-        L   #   .
-      `,
-      difficulty: 1,
-      note: 'Dois pares diferentes, cada um com a sua forma.',
-    }),
-    puzzle('twins.intro.15', {
-      grid: `
-        Ltm L # .  tm'
-        L   D # .  .
-      `,
-      difficulty: 3,
-      note: 'Símbolo espelhado: a forma refletida.',
-    }),
-    puzzle('twins.intro.16', {
-      grid: `
-        Ltm L   #   tm' .
-        D   L   #   D   .
-      `,
-      difficulty: 1,
-      note: 'Espelhada: o L do outro lado vira ao contrário.',
-    }),
-    puzzle('twins.intro.17', {
-      grid: `
-        Lts L  # .  ts
-        L   D  # .  .
-        Dtm D  # tm .
-      `,
+      target: '1011/1001/1101/0111',
+      targetDisplay: 'world',
       difficulty: 4,
-      note: 'Dois pares: as cópias precisam se encaixar do outro lado da água.',
+      note: 'As duas redes dos pescadores gêmeos: o peixe grande atravessou as duas. O caminho está rasgado nas duas.',
     }),
-    puzzle('twins.intro.18', {
+    puzzle('twins.pier.3', {
       grid: `
-        Ltm #   .   tm
-        L   #   .   .
-        D   #   D   D
+        .  .  .  .
+        .  .  .  .
+        .  .  .  .
+        wa .  wa .
       `,
-      difficulty: 1,
-      note: 'O canto copiado, com a gêmea no outro canto.',
-    }),
-    puzzle('twins.intro.19', {
-      grid: `
-        Ltl L . 
-        .   . tl
-      `,
+      target: '0111/1101/1011/1010',
+      targetDisplay: 'world',
       difficulty: 4,
-      note: 'A gêmea pode ser a sobra: a sombra de baixo copia a luz de cima.',
-    }),
-    puzzle('twins.intro.20', {
-      grid: `
-        Ltm L  # .  .  tm'
-        D   L  # .  .  .
-        Lts D  # .  ts .
-        L   L  # .  .  .
-      `,
-      difficulty: 4,
-      note: 'Portão: um par direto e um par espelhado atravessam o lago — o espelho vira o L do avesso.',
+      note: 'Um bloco de gelo da casa do gelo, com bolhas presas em duas alturas: o caminho é a camada funda.',
     }),
   ],
-  // </hand>
-  // <gen> (generated by tools/gen-content.ts — do not edit by hand)
-  practice: [
-    puzzle('twins.practice.1', {
+  shore: [
+    puzzle('twins.shore.1', {
       grid: `
-        L Ltm D   # .  .  .
-        D D   D   # tm .  .
-        D L   L   # .  ts .
-        D L   Lts # .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  wa
       `,
-      difficulty: 4,
-      note: "seq A1/4 — a cópia só cabe num lugar. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.practice.2', {
-      grid: `
-        D Lts L # tm .  .
-        L D   D # .  .  .
-        D Ltm L # .  .  .
-        L D   D # #  ts .
-      `,
-      difficulty: 4,
-      note: "seq A2/4 — a cópia só cabe num lugar. Dois pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra.",
-    }),
-    puzzle('twins.practice.3', {
-      grid: `
-        D D   D   # .  . tm
-        L Lts Dtm # .  . .
-        L D   L   # .  . .
-        D L   D   # ts . .
-      `,
+      target: '00111/01101/11001/10000/11111',
+      targetDisplay: 'world',
       difficulty: 5,
-      note: "seq A3/4 — a cópia só cabe num lugar. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra.",
+      note: 'O fundo, longe dos píeres: só do alto se vê.',
     }),
-    puzzle('twins.practice.4', {
+    puzzle('twins.shore.2', {
       grid: `
-        D L   L # .  .  .
-        L L   L # .  tm .
-        L Dts D # ts .  .
-        D Ltm L # .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  wa .  .  wa
       `,
+      target: '00111/11101/10011/10010/11011',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq A4/4 — a cópia só cabe num lugar. Dois pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra.",
+      note: 'Três camadas de bolhas no gelo: mexer a cabeça para ver qual é a mais funda.',
     }),
-    puzzle('twins.practice.5', {
+    puzzle('twins.shore.3', {
       grid: `
-        D L   L   # . .  .
-        D D   D   # . .  ts
-        D L   Ltm # . tm .
-        L Dts D   # . .  .
+        .  .  wa .  .
+        .  wa .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 4,
-      note: "seq B1/4 — a luz pode copiar a sombra. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.practice.6', {
-      grid: `
-        Dtm D L   # tm .  .
-        L   L L   # .  ts .
-        L   D Dts # .  .  .
-        L   D D   # .  .  .
-      `,
-      difficulty: 4,
-      note: "seq B2/4 — a luz pode copiar a sombra. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.practice.7', {
-      grid: `
-        Dts D L   # . . ts
-        L   L Dtm # . . .
-        D   L D   # . . .
-        L   L L   # . . tm
-      `,
-      difficulty: 5,
-      note: "seq B3/4 — a luz pode copiar a sombra. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.practice.8', {
-      grid: `
-        L L   D   # .  ts .
-        D D   L   # .  .  .
-        D Dts Ltm # .  .  .
-        L L   D   # tm .  .
-      `,
+      target: '00111/01001/11001/10111/11100',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq B4/4 — a luz pode copiar a sombra. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra.",
+      note: 'Redes com remendos: onde uma foi remendada, já não diz nada.',
     }),
-    puzzle('twins.practice.9', {
+    puzzle('twins.shore.4', {
       grid: `
-        D   L Ltm # .  ts' .
-        D   D D   # .  .   .
-        L   L L   # .  .   .
-        Dts D D   # tm .   .
+        .  .  .  .  .
+        wa .  .  .  .
+        .  wa .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 4,
-      note: "seq C1/4 — o espelho inverte a forma. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
+      target: '11100/10111/01001/01011/01110',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'O fundo, com lodo em cima de algumas pedras: deduzir.',
     }),
-    puzzle('twins.practice.10', {
+    puzzle('twins.shore.5', {
       grid: `
-        Lts L L # . . ts'
-        D   D D # . . .
-        Ltm L L # . # tm'
-        L   D D # . . .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 5,
-      note: "seq C2/4 — o espelho inverte a forma. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
+      target: '11111/10000/10011/10110/11100',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'O gelo rachado: as rachaduras escondem partes; e as camadas mentem.',
     }),
-    puzzle('twins.practice.11', {
+    puzzle('twins.shore.6', {
       grid: `
-        D   D Lts # . .   .
-        L   D L   # . tm' .
-        D   L D   # . .   .
-        Dtm L L   # . .   ts'
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 5,
-      note: "seq C3/4 — o espelho inverte a forma. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.practice.12', {
-      grid: `
-        D   L   D # # .   .
-        D   Ltm D # . tm' .
-        Lts D   D # . .   .
-        L   L   L # . .   ts'
-      `,
-      difficulty: 6,
-      note: "seq C4/4 — o espelho inverte a forma. Um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma.",
+      target: '00011/11110/10001/11011/01110',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'Uma rede no varal, a outra no fundo do barco do outro gêmeo.',
     }),
   ],
-  trial: [
-    puzzle('twins.trial.1', {
+  ice: [
+    puzzle('twins.ice.1', {
       grid: `
-        L   D   L # # . .  .
-        Dtm L   D # . . .  .
-        D   Ltl D # . . .  tl
-        L   D   L # . . ts .
-        D   Lts L # . . .  tm
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  wa
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      difficulty: 5,
-      note: "seq D1/4 — três cópias que precisam caber juntas. Três pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra.",
-    }),
-    puzzle('twins.trial.2', {
-      grid: `
-        L   Ltm D # # .  .  .
-        D   D   L # . .  .  .
-        D   L   L # . .  .  tm
-        L   D   D # # .  ts .
-        Ltl Dts L # . tl .  .
-      `,
-      difficulty: 5,
-      note: "seq D2/4 — três cópias que precisam caber juntas. Três pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra.",
-    }),
-    puzzle('twins.trial.3', {
-      grid: `
-        L   D D   # .  .  . .
-        Ltl D L   # .  ts . .
-        D   D Ltm # tl tm # .
-        Lts L D   # .  .  . .
-        L   L D   # .  .  . .
-      `,
-      difficulty: 6,
-      note: "seq D3/4 — três cópias que precisam caber juntas. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.trial.4', {
-      grid: `
-        L   D   D   # . . .  .
-        D   L   D   # . . tm .
-        D   Ltm D   # . . .  ts
-        Lts D   Ltl # . . .  .
-        L   D   L   # . . tl .
-      `,
-      difficulty: 7,
-      note: "seq D4/4 — três cópias que precisam caber juntas. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.trial.5', {
-      grid: `
-        D Ltm D # ts . .  .
-        D L   . # .  . #  .
-        . Dts L # .  . .  .
-        L .   D # .  . .  #
-        . .   L # .  . tm .
-      `,
-      difficulty: 3,
-      note: "seq E1/4 — o modelo incompleto: a forma também se deduz. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.trial.6', {
-      grid: `
-        .   D   . # .  # . .
-        D   Ltm L # .  . . .
-        .   D   D # ts . . .
-        .   L   D # .  . . tm
-        Dts .   D # .  . . .
-      `,
-      difficulty: 3,
-      note: "seq E2/4 — o modelo incompleto: a forma também se deduz. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.trial.7', {
-      grid: `
-        . Ltm D   # .  . . ts
-        D D   L   # .  . . .
-        . D   D   # .  . . .
-        L D   Lts # tm . . .
-        D D   L   # .  . # .
-      `,
-      difficulty: 3,
-      note: "seq E3/4 — o modelo incompleto: a forma também se deduz. Dois pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados.",
-    }),
-    puzzle('twins.trial.8', {
-      grid: `
-        L   Ltm L # .  . .  .
-        .   D   D # ts . .  .
-        L   L   D # .  . .  .
-        Lts D   . # .  . tm .
-        L   D   . # .  . .  .
-      `,
-      difficulty: 6,
-      note: "seq E4/4 — o modelo incompleto: a forma também se deduz. Dois pares atravessam o lago. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados.",
-    }),
-    puzzle('twins.trial.9', {
-      grid: `
-        Ltl D   L   # .   .   . .
-        L   Dtm L   # tm' .   . .
-        D   L   L   # tl' .   . .
-        L   D   Dts # .   .   . .
-        L   L   L   # .   ts' . .
-      `,
-      difficulty: 5,
-      note: "seq F1/4 — espelhos e sombras atravessando o lago. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.trial.10', {
-      grid: `
-        L L   D   # .   . . tm'
-        L Dtm L   # .   # . .
-        L D   Lts # .   . . ts'
-        L L   D   # .   . . .
-        D Dtl L   # tl' . . .
-      `,
-      difficulty: 5,
-      note: "seq F2/4 — espelhos e sombras atravessando o lago. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.trial.11', {
-      grid: `
-        D   L Ltl # . .  .   ts
-        Dts L D   # . .  .   .
-        L   D D   # . .  .   #
-        D   L Ltm # . tm tl' .
-        L   D D   # . .  .   .
-      `,
-      difficulty: 6,
-      note: "seq F3/4 — espelhos e sombras atravessando o lago. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.trial.12', {
-      grid: `
-        Lts D   Ltl # .   . . tl'
-        L   D   L   # .   . . .
-        D   Ltm D   # tm' . . ts
-        D   L   D   # #   . . .
-        D   L   D   # .   . . .
-      `,
-      difficulty: 6,
-      note: "seq F4/4 — espelhos e sombras atravessando o lago. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
-    }),
-  ],
-  mastery: [
-    puzzle('twins.mastery.1', {
-      grid: `
-        . .   L   L   # tm . .  .
-        L Ltm D   Dtl # .  . .  tl'
-        D L   D   D   # .  . ts .
-        D .   Lts L   # .  . .  .
-        D D   .   L   # .  . .  .
-        . L   D   L   # #  . .  .
-      `,
-      difficulty: 5,
-      note: "seq G1/4 — modelos incompletos e espelhados. Um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma.",
-    }),
-    puzzle('twins.mastery.2', {
-      grid: `
-        .   L .   D # ts  .   . .
-        L   D D   L # tl' .   . .
-        D   L Dts . # .   .   . .
-        .   . L   D # .   tm' . .
-        Ltm L D   L # .   .   . .
-        L   D Ltl L # .   .   . .
-      `,
-      difficulty: 5,
-      note: "seq G2/4 — modelos incompletos e espelhados. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.mastery.3', {
-      grid: `
-        D D   L   D   # .  ts' . .
-        L D   L   Ltm # .  .   # .
-        . D   D   D   # .  .   . .
-        D .   L   D   # .  .   . tm
-        L D   Dts .   # .  .   . .
-        L Ltl D   D   # tl .   . .
-      `,
-      difficulty: 6,
-      note: "seq G3/4 — modelos incompletos e espelhados. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.mastery.4', {
-      grid: `
-        L   D Ltm L   # .   . tl .
-        D   L L   D   # .   . .  .
-        L   D L   .   # ts' . .  .
-        .   . D   L   # .   . .  .
-        Ltl L D   Lts # tm  . .  .
-        L   L D   L   # .   . .  .
-      `,
-      difficulty: 7,
-      note: "seq G4/4 — modelos incompletos e espelhados. Um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma.",
-    }),
-    puzzle('twins.mastery.5', {
-      grid: `
-        L   .   .   L # . .   .  td .
-        Lts D   D   D # . .   .  .  ts'
-        D   D   L   D # . tm' .  .  .
-        D   D   Ltm D # . .   .  .  .
-        Ltd L   D   L # . .   tl .  .
-        D   Dtl L   D # . #   .  .  .
-      `,
-      difficulty: 6,
-      note: "seq H1/4 — o lago inteiro: quatro pares. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.mastery.6', {
-      grid: `
-        L   . D L   # tl' . . td' .
-        L   . . Lts # .   . . .   .
-        Dtd D L D   # .   . . tm  .
-        L   L D L   # .   . . .   .
-        Ltm D L L   # #   . . .   ts'
-        D   L D Dtl # .   . # .   .
-      `,
-      difficulty: 6,
-      note: "seq H2/4 — o lago inteiro: quatro pares. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.mastery.7', {
-      grid: `
-        . Dts L   D   # tm' .  . . .
-        L .   D   L   # .   .  . # .
-        D L   Dtm L   # .   td . . .
-        L L   D   Ltd # .   .  . . .
-        D Dtl L   .   # .   .  . . tl'
-        L D   D   L   # ts  .  . . .
-      `,
-      difficulty: 7,
-      note: "seq H3/4 — o lago inteiro: quatro pares. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.mastery.8', {
-      grid: `
-        L Ltd D Ltl # . tl .   . .
-        D D   L L   # . .  tm  . .
-        D Ltm D .   # . .  #   . .
-        . L   L D   # . ts td' . .
-        L D   L D   # . .  .   . .
-        . Dts D L   # . .  .   . .
-      `,
+      target: '111100/100100/101101/110011/011010/001110',
+      targetDisplay: 'world',
       difficulty: 8,
-      note: "seq H4/4 — o lago inteiro: quatro pares. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
+      note: 'O fundo no meio do lago, só visto do alto da torre da ilha, com lodo.',
+    }),
+    puzzle('twins.ice.2', {
+      grid: `
+        .  .  .  .  .  .
+        .  .  .  .  wa .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+      `,
+      target: '111000/101010/101011/110001/010011/011110',
+      targetDisplay: 'world',
+      difficulty: 8,
+      note: 'Quatro camadas de bolhas num bloco grande.',
+    }),
+    puzzle('twins.ice.3', {
+      grid: `
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+        .  .  .  wa .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+      `,
+      target: '011100/110111/100001/110110/011010/001110',
+      targetDisplay: 'world',
+      difficulty: 8,
+      note: 'As redes grandes, muito gastas e muito remendadas.',
+    }),
+    puzzle('twins.ice.4', {
+      grid: `
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  wa .  .
+      `,
+      target: '001111/011001/110111/101100/110000/011100',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'O bloco maior, rachado.',
+    }),
+    puzzle('twins.ice.5', {
+      grid: `
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        wa .  .  .  .  .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+      `,
+      target: '011111/110001/100001/011001/010001/011111',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'O fundo debaixo da ponte, quase todo no lodo.',
     }),
   ],
   heart: [
     puzzle('twins.heart.1', {
       grid: `
-        Ltl L   D L # .  . # .   .
-        D   L   L D # tl . . .   .
-        L   Dtm D L # .  . . tm  .
-        Dts .   D L # .  . . .   .
-        D   D   L . # .  . . ts' .
-        L   L   D D # .  . . .   .
+        .  .  .  .  .  wa .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  wa .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
       `,
-      difficulty: 7,
-      note: "Obra-prima 1/6. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
+      target: '0111011/0101101/1100101/1001101/1000001/1100011/0111110',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: o fundo com lodo, e as redes por cima — só os dois juntos.',
     }),
     puzzle('twins.heart.2', {
       grid: `
-        L Ltm D   D   # . .  .   . .
-        L D   D   L   # . .  tm' . .
-        D .   L   Dts # . .  .   . .
-        L D   L   D   # . .  .   . .
-        L D   Ltl D   # . .  tl  . .
-        . D   D   L   # . ts .   . .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  wa .  .  wa
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
       `,
-      difficulty: 7,
-      note: "Obra-prima 2/6. Um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma.",
+      target: '0001111/0111001/1100111/1000100/1001101/1000011/1111110',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: cinco camadas de bolhas, e o gelo rachado.',
     }),
     puzzle('twins.heart.3', {
       grid: `
-        D   Ltm . L   # .   .   . .   .
-        .   D   D D   # ts' .   . #   .
-        D   D   L L   # .   .   . .   .
-        Lts D   L L   # .   .   . .   .
-        L   L   D D   # .   tl' . tm' .
-        L   .   L Dtl # .   .   . .   .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  wa .  .  .  .
+        .  .  .  .  .  .  wa
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
       `,
-      difficulty: 7,
-      note: "Obra-prima 3/6. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
+      target: '0000111/1111101/1000011/1010110/1011101/1100011/0111110',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: as redes mais gastas e remendadas, uma em cada margem.',
     }),
     puzzle('twins.heart.4', {
       grid: `
-        L   D   D D # .   . .   . .
-        Lts .   D L # tl' . tm' . .
-        D   Dtm L L # .   . .   . .
-        D   L   . D # .   . .   . .
-        Ltl L   D D # .   . .   . ts'
-        L   D   D D # .   . .   . .
+        .  .  .  .  .  .  .
+        wa .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  wa .  .  .  .
       `,
-      difficulty: 7,
-      note: "Obra-prima 4/6. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
+      target: '1110000/1011000/0001100/1110110/1011011/1001101/1110111',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: o fundo inteiro, longe de tudo, quase todo no lodo.',
     }),
     puzzle('twins.heart.5', {
       grid: `
-        D D   L   L   # tl .  .  . .
-        D D   L   D   # .  .  .  . .
-        L Dts L   .   # .  .  tm . .
-        L L   D   Ltm # .  ts .  . .
-        L D   L   L   # .  .  .  . .
-        . D   Dtl L   # .  .  .  . .
+        wa .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  wa .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
       `,
-      difficulty: 8,
-      note: "Obra-prima 5/6. A luz copia a sombra. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; a luz pode copiar a sombra.",
-    }),
-    puzzle('twins.heart.6', {
-      grid: `
-        L   Ltl . L   # . .   .   . tl'
-        L   .   D L   # . .   .   # .
-        Dtd L   D L   # . .   .   . .
-        D   D   L Ltm # . .   td  . .
-        .   Lts D D   # . tm' ts' # .
-        L   L   L L   # . .   .   . .
-      `,
-      difficulty: 9,
-      note: "Obra-prima 6/6. A luz copia a sombra e um par espelhado. Ahá: a cópia só cabe num lugar — e o encaixe de uma decide o espaço da outra; o modelo não está todo travado: a forma também se deduz pelos dois lados; o símbolo espelhado inverte a forma; a luz pode copiar a sombra.",
+      target: '1000111/1110101/0011101/1100001/1011101/1010101/1110111',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: um bloco de gelo enorme, as camadas quase iguais.',
     }),
   ],
   secret: [],
-  // </gen>
 };
 
 export default P;
+
+/** What each panel lets you see (for the world builder): '.' visible, '?' hidden. */
+export const LAKE_SEEN: Record<string, string> = {
+  "twins.pier.2": "..../..../..../....",
+  "twins.shore.3": "....?/...../...../?..../??...",
+  "twins.shore.4": "....?/..?../...??/...?./.....",
+  "twins.shore.5": "...../..??./...../...../..?..",
+  "twins.shore.6": "...?./.?.../??.../...?./.?.?.",
+  "twins.ice.1": "?...../...?../.?..../.?..../.??.../......",
+  "twins.ice.3": "..??../?...../....../??..?./..?.?./......",
+  "twins.ice.4": "....../...?.?/?.?.../....../....../.....?",
+  "twins.ice.5": "?...../..?.?./.?.?../....../?.?.?./?.....",
+  "twins.heart.1": "......?/..?..../.?????./?....../......./..??.../.??..??",
+  "twins.heart.2": ".....?./?...?../?....../......./.....?./.?...../.......",
+  "twins.heart.3": "......./......?/?....../......?/...???./.?..?../..??..?",
+  "twins.heart.4": "?....?./.?.?.../??.?.../..?..../...?.../?..?.../.....?."
+};
+
+/** What the place shows at every cell (for the world builder). */
+export const LAKE_SEEN_LAYOUT: Record<string, string> = {
+  "twins.pier.2": "W1W1/1001/1101/0111;W0W1/1101/1101/0111",
+  "twins.pier.3": "1110/1011/1001/W0W1",
+  "twins.shore.2": "11110/10010/10010/11010/0W01W;00111/00101/01101/01001/0W00W",
+  "twins.shore.3": "11W11/0W111/11001/m1111/1m111;00W1m/0W001/11101/10111/m1100",
+  "twins.shore.5": "0011W/01100/0101W/01110/00000;1111W/10000/1101W/01110/00000",
+  "twins.shore.6": "1001W/1m111/mm10W/11011/0111m;001mW/11110/1101W/110m1/0m1m0",
+  "twins.ice.2": "000000/1110W1/10W001/100001/110011/011110;000000/0000W1/11W001/100111/100100/111100;000000/0000W1/11W001/100001/111101/000111",
+  "twins.ice.3": "111m01/m11111/10001W/mm1W10/01m010/011110;01m110/110111/111m0W/110Wm1/1110m0/m01110",
+  "twins.ice.4": "111110/100011/100001/10W111/100000/111W00;000111/011101/110001/10W111/100000/111W00;111000/101111/110001/01W001/000111/000W00",
+  "twins.heart.1": "111m0Wm/0111111/1100101/1m1W101/10m10m1/1100m11/0111110;01111W1/110mm0m/1100101/1m0W101/1100001/1111111/m11111m",
+  "twins.heart.2": "1111100/1000100/1100100/0101100/110W00W/1000111/1111100;1111100/1000100/1001100/1101000/010W00W/0110001/0011111;0011110/0010010/0110110/1101100/100W00W/1110001/0011111;0011110/0110010/0100010/0101110/110W00W/1000111/1111100",
+  "twins.heart.3": "10mm111/1111101/mmm1011/10W1111/101mmmW/1101111/01m1111;0m00111/11111mm/1000111/11W011m/111111W/1m10m11/m11m11m",
+  "twins.heart.5": "W111111/0000001/0001111/0W01000/0101111/0100001/0111111;W111100/0000110/0000010/1W00011/1011101/1010101/1110111;W111000/0001000/0001111/1W00001/1011101/1010101/1110111;W111100/0000100/0000110/1W00011/1011101/1010101/1110111"
+};

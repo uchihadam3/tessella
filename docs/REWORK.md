@@ -44,7 +44,7 @@ lugar tem as suas próprias ideias, que fazem sentido com ele e nunca repetem as
 6. **O Templo das Areias** — pronto (o sol); é o nível fácil de referência.
 7. **Os Penhascos dos Faróis** — tema: *o tempo e a luz que gira* (feixes, marés, sinais). *(feito)*
 8. **O Vale dos Moinhos** — tema: *o vento e o tear* (cartões perfurados, o avesso do pano, engrenagens). *(feito)*
-9. **O Lago Espelhado** — tema: *a água parada* (sem repetir o reflexo do deserto).
+9. **O Lago Espelhado** — tema: *a água parada guarda* (o fundo visto do alto, o gelo, as redes). *(feito)*
 10. **A Caverna Ressonante (10ª)** — o seu conceito próprio; final normal.
 11. **A Cidadela (9ª)** — junta tudo, inclusive o da Caverna.
 12. **A Torre do Céu (11ª, secreta)** — a mais difícil; final verdadeiro.
@@ -185,3 +185,18 @@ Os moinhos movem uma tecelagem, e o caminho está na tecelagem:
 
 **Coração:** cartões pelo vale inteiro faltando dois; o maior trem; o maior pano mentiroso e dobrado;
 o tear com as fileiras pares e as engrenagens com as ímpares; o avesso coberto e as engrenagens.
+
+## O Lago Espelhado — "a água parada guarda" (mais difícil que o vale)
+
+- *O fundo*: as pedras do caminho no fundo do lago. A água parada só mostra o fundo a quem olha bem de
+  cima — do píer em cima delas, das torres nos deques, da torre da ilha; mais baixo, ela espelha o céu.
+  Lodo cobre algumas (deduzir). Os poços: dois postes saindo da água.
+- *O gelo*: blocos de gelo da casa do gelo, com bolhas presas em várias alturas, cada camada um desenho;
+  o caminho é a camada mais funda, rente às linhas riscadas no chão do bloco — mexer a cabeça para
+  separar as camadas. Rachaduras escondem casas.
+- *As redes dos gêmeos*: o peixe grande atravessou as duas redes; cada uma tem também os seus próprios
+  rasgos. O caminho está rasgado nas duas; uma malha remendada não diz nada (deduzir). As redes ficam
+  longe uma da outra, às vezes em margens opostas.
+
+**Coração:** o fundo com lodo e as redes por cima (só juntos); cinco camadas com rachaduras; as redes
+mais gastas em margens opostas; o fundo quase todo no lodo; um bloco enorme.

@@ -328,7 +328,7 @@ void main() {
 }`;
 
 /** the drawing (rows r0..r1) as a texture: lit cells, wells as rings; mist where `seen` has '?' */
-function drawingTexture(def: PuzzleDef, r0: number, r1: number): THREE.Texture {
+function drawingTexture(def: PuzzleDef, r0: number, r1: number, hideRows: number[] = []): THREE.Texture {
   const px = 64, w = def.w, rows = r1 - r0;
   const cv = document.createElement('canvas');
   cv.width = w * px; cv.height = rows * px;
@@ -337,7 +337,7 @@ function drawingTexture(def: PuzzleDef, r0: number, r1: number): THREE.Texture {
   const { on, wells } = cellsOf(def);
   for (let r = r0; r < r1; r++) for (let c = 0; c < w; c++) {
     const i = r * w + c;
-    if (!on(i)) continue;
+    if (!on(i) || hideRows.includes(r)) continue;
     g.fillStyle = '#fff';
     if (wells.includes(i)) { g.beginPath(); g.arc(c * px + px / 2, (r - r0) * px + px / 2, px * 0.4, 0, Math.PI * 2); g.fill(); g.fillStyle = '#000'; g.beginPath(); g.arc(c * px + px / 2, (r - r0) * px + px / 2, px * 0.18, 0, Math.PI * 2); g.fill(); }
     else g.fillRect(c * px + 3, (r - r0) * px + 3, px - 6, px - 6);
@@ -443,7 +443,7 @@ void main() {
 
 /** a post with a bar of lamps going round it (rows r0..r1 of the drawing), drawing with its trail; the
  * drawing faces `toward` */
-export function trailRotor(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: { rows?: [number, number]; y?: number; period?: number; R?: number } = {}) {
+export function trailRotor(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: { rows?: [number, number]; y?: number; period?: number; R?: number; hideRows?: number[] } = {}) {
   const [r0, r1] = o.rows ?? [0, def.h];
   const rows = r1 - r0, R = o.R ?? 1.5, rh = 0.32, H = rows * rh;
   const y = o.y ?? a.y(C.x, C.z) + 1.3;
@@ -458,7 +458,7 @@ export function trailRotor(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: { r
   // the cylinder faces `toward` with its middle (angle 0 = +z local)
   g.rotation.y = Math.atan2(toward.x, toward.z);
   const span = Math.PI * 0.9;
-  const u = { uMap: { value: drawingTexture(def, r0, r1) }, uA: { value: 0 }, uSpan: { value: span }, uRows: { value: rows }, uH: { value: H } };
+  const u = { uMap: { value: drawingTexture(def, r0, r1, o.hideRows) }, uA: { value: 0 }, uSpan: { value: span }, uRows: { value: rows }, uH: { value: H } };
   const cyl = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 64, 1, true), new THREE.ShaderMaterial({ uniforms: u, vertexShader: trailVert, fragmentShader: trailFrag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
   g.add(cyl);
   // a dark drum inside: the trail shows against it
@@ -490,7 +490,7 @@ export function trailRotor(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: { r
     // the lamps light on the cells of the column the bar is passing
     const col = Math.floor(((thb + span / 2) / span) * def.w);
     for (let k = 0; k < rows; k++) {
-      const lit = col >= 0 && col < def.w && on((r0 + k) * def.w + col);
+      const lit = col >= 0 && col < def.w && on((r0 + k) * def.w + col) && !(o.hideRows ?? []).includes(r0 + k);
       lampMats[k].emissive.set(lit ? '#ffe7a8' : '#000');
     }
   });
@@ -505,4 +505,18 @@ export function trailStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, f
     trailRotor(a, def, C, toward, { rows: [split, def.h], y: base + 1.3, period: 2.9, R: 1.2 });
   }
   return lonePanel(a, def, group, P, face);
+}
+
+/** a turning lens with its beam at the top of a tower that is already there (C, at height y) */
+export function lensHead(a: AreaCtx, C: V2, y: number, period: number): Lens {
+  const head = new THREE.Group();
+  head.position.set(C.x, y, C.z);
+  head.add(new THREE.Mesh(G.cyl(1.2, 1.2, 1.8, 16), new THREE.MeshStandardMaterial({ color: '#fff6d8', emissive: '#ffd66b', emissiveIntensity: 2.6 })));
+  const beamGeo = new THREE.ConeGeometry(4, 90, 20, 1, true).rotateX(-Math.PI / 2).translate(0, 0, 45);
+  const beam = new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ color: '#fff3c4', transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  beam.rotation.x = 0.35;
+  head.add(beam);
+  a.dynamic.add(head);
+  a.onUpdate((dt, t) => (head.rotation.y = ((t / period) * Math.PI * 2) % (Math.PI * 2)));
+  return { C, y, period };
 }

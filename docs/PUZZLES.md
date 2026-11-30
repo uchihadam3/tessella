@@ -524,51 +524,40 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## A Torre do Céu — Tudo (24)
+## A Torre do Céu — Tudo (13)
 
 ### ascent
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| spire.ascent.1 | 7×7 | Forma + Medida + Trama | 1 | 6 | Forma + Medida + Trama: tudo o que a ilha ensinou, junto. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde. |
-| spire.ascent.2 | 6×6 | Gêmeos + Trama | 1 | 6 | Gêmeos + Trama: tudo o que a ilha ensinou, junto. Ahá: a cópia só cabe num lugar; (2 "e se?" no caminho). |
-| spire.ascent.3 | 7×7 | Forma + Farol + Mosaico | 1 | 6 | Forma + Farol + Mosaico: tudo o que a ilha ensinou, junto. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde. |
-| spire.ascent.4 | 6×6 | Contorno + Farol | 1 | 7 | Contorno + Farol: tudo o que a ilha ensinou, junto. Ahá: só um farol alcança aquela luz — o caminho até ela acende; (6 "e se?" no caminho). |
-| spire.ascent.5 | 7×7 | Contorno + Gêmeos + Afinidade | 1 | 8 | Contorno + Gêmeos + Afinidade: tudo o que a ilha ensinou, junto. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; e por fim: a cópia só cabe num lugar. |
-| spire.ascent.6 | 7×7 | Afinidade + Contorno + Medida | 1 | 8 | Afinidade + Contorno + Medida: tudo o que a ilha ensinou, junto. Ahá: um gargalo: o único caminho que liga as gemas; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (5 "e se?" no caminho). |
-| spire.ascent.7 | 6×6 | Medida + Afinidade | 1~ | 8 | Medida + Afinidade: tudo o que a ilha ensinou, junto. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; e por fim: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (um "e se?" no caminho). |
-| spire.ascent.8 | 6×6 | Mosaico + Forma | 1 | 8 | Mosaico + Forma: tudo o que a ilha ensinou, junto. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; e por fim: o molde incompleto só tem uma saída; (4 "e se?" no caminho). |
+| spire.ascent.1 | 7×7 | well + Placa | 1 | 10 | Subida: os cartões, o gelo e o sol — cada um uma parte; nenhum par basta. |
+| spire.ascent.2 | 7×7 | well + Placa | 1 | 10 | Subida: o rastro das lâmpadas, o pano e as folhas. |
+| spire.ascent.3 | 7×7 | well + Placa | 1 | 10 | Subida: os canteiros, o lampejo e os cartões. |
+| spire.ascent.4 | 7×7 | well + Placa | 1 | 10 | Subida: os encaixes, o arrozal e o rastro. |
 
-### drums
+### heights
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| spire.drums.1 | 6×4 | Afinidade + Medida + Tambor | 1~ | 6 | Tambor: a borda esquerda encosta na direita — Afinidade + Medida dando a volta. Ahá: um gargalo: o único caminho que liga as gemas; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz. |
-| spire.drums.2 | 8×5 | Contorno + Forma + Tambor | 1 | 7 | Tambor: a borda esquerda encosta na direita — Contorno + Forma dando a volta. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde; (2 "e se?" no caminho). |
-| spire.drums.3 | 8×5 | Afinidade + Mosaico + Tambor | 1 | 7 | Tambor: a borda esquerda encosta na direita — Afinidade + Mosaico dando a volta. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; e por fim: um gargalo: o único caminho que liga as gemas. |
-| spire.drums.4 | 7×5 | Contorno + Tambor | 1 | 8 | Tambor: a borda esquerda encosta na direita — Contorno dando a volta. Ahá: imagine o ladrilho do outro jeito — uma pista quebraria na hora. |
-| spire.drums.5 | 7×5 | Medida + Tambor | 1~ | 9 | Tambor: a borda esquerda encosta na direita — Medida dando a volta. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (6 "e se?" no caminho). |
-| spire.drums.6 | 8×6 | Afinidade + Medida + Contorno + Tambor | 1 | 9 | Tambor: a borda esquerda encosta na direita — Afinidade + Medida + Contorno dando a volta. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (8 "e se?" no caminho). |
+| spire.heights.1 | 8×8 | well + Placa | 1 | 10 | Alturas: oito por oito — o sol, o pano e o gelo. |
+| spire.heights.2 | 8×8 | well + Placa | 1 | 10 | Alturas: os cartões, os canteiros e as folhas. |
+| spire.heights.3 | 8×8 | well + Placa | 1 | 10 | Alturas: o lampejo, os encaixes e o rastro. |
+| spire.heights.4 | 8×8 | well + Placa | 1 | 10 | Alturas: o arrozal, o gelo, os cartões — e a caverna para o resto. |
 
-### mirrors
+### sky
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| spire.mirrors.1 | 7×7 | Afinidade + Medida + Trama + Espelho | 1 | 6 | Espelho (vertical): cada toque acende também o reflexo, então a resposta é simétrica — Afinidade + Medida + Trama. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; (um "e se?" no caminho). |
-| spire.mirrors.2 | 7×7 | Medida + Afinidade + Mosaico + Espelho | 1 | 6 | Espelho (horizontal): cada toque acende também o reflexo, então a resposta é simétrica — Medida + Afinidade + Mosaico. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: um gargalo: o único caminho que liga as gemas; e por fim: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (2 "e se?" no caminho). |
-| spire.mirrors.3 | 6×6 | Mosaico + Afinidade + Espelho | 1 | 7 | Espelho (horizontal): cada toque acende também o reflexo, então a resposta é simétrica — Mosaico + Afinidade. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; e por fim: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; (um "e se?" no caminho). |
-| spire.mirrors.4 | 6×6 | Contorno + Forma + Espelho | 1 | 7 | Espelho (rotação): cada toque acende também o reflexo, então a resposta é simétrica — Contorno + Forma. Ahá: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); depois: só existe um encaixe para o molde; e por fim: o molde incompleto só tem uma saída; (2 "e se?" no caminho). |
-| spire.mirrors.5 | 7×7 | Forma + Mosaico + Contorno + Espelho | 1 | 7 | Espelho (rotação): cada toque acende também o reflexo, então a resposta é simétrica — Forma + Mosaico + Contorno. Ahá: o molde incompleto só tem uma saída; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde; (4 "e se?" no caminho). |
-| spire.mirrors.6 | 6×6 | Contorno + Medida + Espelho | 1 | 8 | Espelho (vertical): cada toque acende também o reflexo, então a resposta é simétrica — Contorno + Medida. Ahá: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (7 "e se?" no caminho). |
+| spire.sky.1 | 8×8 | well + Placa | 1 | 10 | Céu: quatro jeitos, cada um um pedaço. |
+| spire.sky.2 | 7×7 | well + Placa | 1 | 10 | Céu: os canteiros, o gelo, o lampejo e os encaixes. |
+| spire.sky.3 | 7×7 | well + Placa | 1 | 10 | Céu: os cartões, o arrozal, o sol — e a caverna. |
 
 ### apex
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| spire.apex.1 | 8×8 | Afinidade + Forma + Medida + Contorno + Trama | 1 | 8 | Afinidade + Forma + Medida + Contorno + Trama: tudo o que a ilha ensinou, junto. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (5 "e se?" no caminho). |
-| spire.apex.2 | 9×9 | Afinidade + Farol + Mosaico + Contorno + Forma + Gêmeos + Medida + Trama | 1 | 8 | As oito linguagens de uma só vez (Afinidade + Farol + Mosaico + Contorno + Forma + Gêmeos + Medida + Trama). Ahá: só um farol alcança aquela luz — o caminho até ela acende; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só existe um encaixe para o molde. |
-| spire.apex.3 | 8×8 | Gêmeos + Forma + Afinidade + Farol + Contorno + Mosaico | 1 | 9 | Gêmeos + Forma + Afinidade + Farol + Contorno + Mosaico: tudo o que a ilha ensinou, junto. Ahá: um gargalo: o único caminho que liga as gemas; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: só um farol alcança aquela luz — o caminho até ela acende; (6 "e se?" no caminho). |
-| spire.apex.4 | 7×7 | Afinidade + Contorno + Medida + Mosaico | 1 | 9 | O último painel da Torre — Afinidade + Contorno + Medida + Mosaico: tudo o que a ilha ensinou, junto. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; depois: um gargalo: o único caminho que liga as gemas; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (8 "e se?" no caminho). |
+| spire.apex.1 | 8×8 | well + Placa | 1 | 10 | O ápice: cinco jeitos da ilha, cada um com o seu pedaço. |
+| spire.apex.2 | 8×8 | well + Placa | 1 | 10 | O ápice: tudo — e a caverna responde o que nenhum mostra. |
 
 ### secret
 

@@ -17,12 +17,12 @@ import { leavesStation } from './grove';
 import { fieldStation } from './terraces';
 import { socketStation } from './quarry';
 import { drawFlowers } from './garden';
-import { flashWall, type Lens } from './cliffs';
-import { clothLine } from './vale';
+import { flashWall, trailRotor, type Lens } from './cliffs';
+import { clothLine, scatterCards } from './vale';
 import { iceBlock } from './lake';
 import { echoStation } from './hollow';
 
-export type Way = 'sun' | 'leaves' | 'paddies' | 'sockets' | 'parterre' | 'lens' | 'cloth' | 'ice' | 'echo';
+export type Way = 'sun' | 'leaves' | 'paddies' | 'sockets' | 'parterre' | 'lens' | 'cloth' | 'ice' | 'cards' | 'trail' | 'echo';
 export interface CitadelLayout { ways: Way[]; masks: string[]; echo: boolean; parterre?: string; layers?: string[] }
 
 /** how many spots each way takes (the parterre has two copies) */
@@ -59,6 +59,16 @@ export function citadelStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2,
       } else if (way === 'lens') flashWall(a, def, lens, at, { seen: mask, cs: 0.55 });
       else if (way === 'cloth') clothLine(a, def, at, SOUTH, { front: Array.from({ length: def.h }, () => '0'.repeat(def.w)).join('/'), seen: mask, cs: 0.4 });
       else if (way === 'ice') iceBlock(a, def, at, NORTH, { layers: l.layers ?? [], seen: mask, cs: 0.4 });
+      else if (way === 'cards' || way === 'trail') {
+        const rows = mask.split('/');
+        const hidden = rows.map((r, ri) => (r.includes('?') ? ri : -1)).filter((ri) => ri >= 0);
+        if (way === 'trail') trailRotor(a, def, at, { x: P.x - at.x, z: P.z - at.z }, { hideRows: hidden, y: a.y(at.x, at.z) + 1.0, R: 1.3 });
+        else {
+          // the cards of the rows that are left, lying about the spot (the others are lost)
+          const spotsR = rows.map((_, ri) => (hidden.includes(ri) ? null : { x: at.x + Math.cos(ri * 2.4) * (0.6 + (ri % 3) * 0.7), z: at.z + Math.sin(ri * 2.4) * (0.6 + (ri % 3) * 0.7) }));
+          scatterCards(a, def, spotsR, rows.map((_, ri) => (ri % 3 === 1 ? 'F' : 'R')).join(''), 0.24);
+        }
+      }
     });
     if (l.echo) echoStation(a, def, group, P, face, { show: 'cells', at: spots[k++], far: NORTH, cs: 0.55 });
   } finally {

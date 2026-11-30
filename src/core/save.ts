@@ -4,7 +4,7 @@
  */
 import type { AreaId } from '../data/areas';
 
-export const SAVE_VERSION = 19;
+export const SAVE_VERSION = 20;
 export const SLOT_COUNT = 3;
 const KEY = (slot: number) => `tessella.save.${slot}`;
 const LAST = 'tessella.lastSlot';
@@ -256,6 +256,15 @@ function citadelV19(d: SaveData): SaveData {
   return { ...d, panels };
 }
 
+/** version 20: the Sky Spire became every way at once on its landings (ascent 4, heights 4, sky 3, apex 2); a finished one stays finished. */
+function spireV20(d: SaveData): SaveData {
+  const finished = !!d.panels['spire.apex.4']?.done || !!d.panels['spire.apex.2']?.done;
+  const panels: SaveData['panels'] = {};
+  for (const [id, v] of Object.entries(d.panels)) if (!id.startsWith('spire.')) panels[id] = v;
+  if (finished) for (const [g, n] of Object.entries({ ascent: 4, heights: 4, sky: 3, apex: 2 })) for (let i = 1; i <= n; i++) panels[`spire.${g}.${i}`] = { done: 1 };
+  return { ...d, panels };
+}
+
 function migrate(d: SaveData): SaveData {
   if (d.version < 2) d = { ...migrateV2(d), version: 2 };
   if (d.version < 3) d = { ...remap(d, INTRO_V3), version: 3 };
@@ -275,6 +284,7 @@ function migrate(d: SaveData): SaveData {
   if (d.version < 17) d = { ...lakeV17(d), version: 17 };
   if (d.version < 18) d = { ...hollowV18(d), version: 18 };
   if (d.version < 19) d = { ...citadelV19(d), version: 19 };
+  if (d.version < 20) d = { ...spireV20(d), version: 20 };
   return d;
 }
 

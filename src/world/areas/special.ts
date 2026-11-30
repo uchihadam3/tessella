@@ -12,9 +12,10 @@ import type { Panel, PanelManager } from '../../puzzle/panels';
 import type { PuzzleDef } from '../../puzzle/types';
 import { rng } from '../noise';
 import { echoStation, type EchoOpts } from './hollow';
-import { placeCitadel, type CitadelLayout } from './fortress';
-import { lensTower } from './cliffs';
+import { placeCitadel, citadelStation, spotsFor, type CitadelLayout } from './fortress';
+import { lensTower, lensHead } from './cliffs';
 import { CITADEL_SEEN_LAYOUT } from '../../data/puzzles/citadel';
+import { SPIRE_SEEN_LAYOUT } from '../../data/puzzles/spire';
 import { audio } from '../../audio';
 
 function ring(a: AreaCtx, defs: PuzzleDef[], group: string, cx: number, cz: number, r: number, a0: number, a1: number, y: number, inward = true): Panel[] {
@@ -270,72 +271,68 @@ export function buildSpire(world: World, pm: PanelManager): SpireRuntime {
   b.batch.add(G.cyl(3.2, 7, H, 12), star, mtx(cx, baseY + H / 2, cz));
   world.collision.addBlocker({ x: cx, z: cz, r: 6.2, y0: baseY - 5, y1: baseY + H });
   for (let k = 0; k < 12; k++) b.batch.add(G.torus(6.6 - k * 0.3, 0.18, 32), M.gold(), mtx(cx, baseY + 10 + k * 11.5, cz, 0, 1, 1, 1, Math.PI / 2));
-  // spiral of floating platforms (each a landing with panels); steps of light between them
-  const groups: [string, number][] = [['ascent', 6], ['drums', 4], ['mirrors', 4], ['apex', 3]];
+  // spiral of floating landings, one panel each with its ways round it; steps of light between them
   const order: Panel[] = [];
   let ang = Math.PI / 2;
   let y = baseY;
   const lightStep = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: new THREE.Color('#bfd4ff'), emissiveIntensity: 1.2, transparent: true, opacity: 0.85 });
   const stepMeshes: THREE.Mesh[] = [];
   const landings: { x: number; z: number; y: number; ang: number }[] = [];
-  const nLand = 8;
+  const defs = [...a.group('ascent'), ...a.group('heights'), ...a.group('sky'), ...a.group('apex')];
+  const nLand = defs.length;
+  const RL = 8.4, orbit = 21, rise = 9;
   for (let l = 0; l < nLand; l++) {
-    const r = 16;
-    const x = cx + Math.cos(ang) * r, z = cz + Math.sin(ang) * r;
+    const x = cx + Math.cos(ang) * orbit, z = cz + Math.sin(ang) * orbit;
     landings.push({ x, z, y, ang });
-    b.batch.add(G.cyl(5.6, 4, 1.6, 8), pale, mtx(x, y - 0.8, z));
-    b.batch.add(G.cone(5.2, 7, 7), rock, mtx(x, y - 5.1, z, l * 0.7, 1, 1, 1, Math.PI));
-    b.batch.add(G.torus(5.6, 0.12, 40), M.gold(), mtx(x, y - 0.1, z, 0, 1, 1, 1, Math.PI / 2));
-    world.collision.addFloor({ x, z, r: 5.6, top: y, bottom: y - 1.6, surface: 'crystal' });
+    b.batch.add(G.cyl(RL, RL - 1.6, 1.6, 12), pale, mtx(x, y - 0.8, z));
+    b.batch.add(G.cone(RL - 0.8, 9, 9), rock, mtx(x, y - 6.1, z, l * 0.7, 1, 1, 1, Math.PI));
+    b.batch.add(G.torus(RL, 0.12, 48), M.gold(), mtx(x, y - 0.1, z, 0, 1, 1, 1, Math.PI / 2));
+    world.collision.addFloor({ x, z, r: RL, top: y, bottom: y - 1.6, surface: 'crystal' });
     // steps of light to the next landing
     const nextAng = ang + Math.PI / 2.2;
-    const ny = y + 16;
+    const ny = y + rise;
     if (l < nLand - 1) {
-      const nx = cx + Math.cos(nextAng) * r, nz = cz + Math.sin(nextAng) * r;
-      // the flight leaves this landing at its edge and arrives at the next one at its edge, at the
-      // right height, so no step ever passes underneath a landing
-      const steps = 44; // 16 m / 44 ≈ 0.36 m per step (the player can step up 0.55 m)
-      const edge = 5.0 / r;
+      const steps = 28;
+      const edge = (RL - 0.6) / orbit;
       const a0 = ang + edge, a1 = nextAng - edge;
-      for (let s = 0; s <= steps; s++) {
-        const t = s / steps;
+      for (let st = 0; st <= steps; st++) {
+        const t = st / steps;
         const aa = a0 + (a1 - a0) * t;
-        const sx = cx + Math.cos(aa) * r, sz = cz + Math.sin(aa) * r;
-        const sy = y + (ny - y) * (s + 0.5) / (steps + 1);
+        const sx = cx + Math.cos(aa) * orbit, sz = cz + Math.sin(aa) * orbit;
+        const sy = y + (ny - y) * (st + 0.5) / (steps + 1);
         const m = new THREE.Mesh(G.box(3.0, 0.16, 0.9, 0.03), lightStep);
         m.position.set(sx, sy - 0.08, sz);
         m.rotation.y = -aa;
         a.dynamic.add(m);
         stepMeshes.push(m);
-        // bottom far below: a stair of light is never a "ceiling" for the steps under it
         world.collision.addFloor({ x: sx, z: sz, hw: 1.6, hd: 0.55, rot: -aa, top: sy, bottom: -1000, surface: 'crystal', tag: 'spire.steps' });
       }
-      void nx;
-      void nz;
     }
     ang = nextAng;
     y = ny;
   }
   a.topY = y;
-  // distribute panels over the landings
-  let li = 0;
-  for (const [key] of groups) {
-    const defs = a.group(key);
-    let i = 0;
-    while (i < defs.length) {
-      const L = landings[Math.min(li, landings.length - 1)];
-      const take = Math.min(defs.length - i, key === 'apex' ? 3 : 2);
-      const slice = defs.slice(i, i + take);
-      slice.forEach((d, k) => {
-        const off = (k - (take - 1) / 2) * 3.4;
-        const tx = -Math.sin(L.ang), tz = Math.cos(L.ang);
-        const px = L.x + tx * off + Math.cos(L.ang) * 1.2, pz = L.z + tz * off + Math.sin(L.ang) * 1.2;
-        order.push(a.panel(d, { x: px, z: pz, y: L.y, yaw: yawToward(px, pz, cx, cz) + Math.PI }, key));
-      });
-      i += take;
-      li++;
-    }
-  }
+  // the ways stand on the landings (not on the rock far below); the tower's top turns a lens
+  // (landings lie one over another round the tower: each way measures from its own landing)
+  let curY = 9999;
+  a.y = (x: number, z: number) => world.collision.groundAt(x, z, curY)[0];
+  const lens = lensHead(a, { x: cx, z: cz }, baseY + H + 1, 12);
+  defs.forEach((d, l) => {
+    const L = landings[l];
+    const lay = JSON.parse(SPIRE_SEEN_LAYOUT[d.id]) as CitadelLayout;
+    const n = spotsFor(lay);
+    // the panel at the landing's middle, turned to the tower; its ways round the rim
+    const out = { x: Math.cos(L.ang), z: Math.sin(L.ang) };
+    const P = { x: L.x - out.x * 1.2, z: L.z - out.z * 1.2 };
+    const spots = Array.from({ length: n }, (_, k) => {
+      const t = L.ang + Math.PI * 0.35 + (k / Math.max(1, n - 1)) * Math.PI * 1.3;
+      return { x: L.x + Math.cos(t) * (RL - 3), z: L.z + Math.sin(t) * (RL - 3) };
+    });
+    const key = d.id.split('.')[1];
+    curY = L.y + 0.6;
+    order.push(citadelStation(a, d, key, P, { x: -out.x, z: -out.z }, spots, lay, lens));
+  });
+  void yawToward;
   a.chain(order);
   // the apex: a crown of light on top of the tower
   const crownGlow = new THREE.Mesh(new THREE.OctahedronGeometry(3, 0), M.crystal('#e8f0ff', 0.6));

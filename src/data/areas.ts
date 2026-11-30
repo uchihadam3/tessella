@@ -184,10 +184,10 @@ export const AREAS: AreaSpec[] = [
     rule: { pt: 'Tudo', en: 'Everything' }, glyph: 'mix',
     lit: '#e8f0ff', accent: '#ffd88a', anchor: [0, -95], totem: false,
     groups: [
-      { key: 'ascent', count: 8, role: 'combinations, rising' },
-      { key: 'drums', count: 6, role: 'drum panels: the edges meet (wrap)' },
-      { key: 'mirrors', count: 6, role: 'mirror input' },
-      { key: 'apex', count: 4, role: 'the finale' },
+      { key: 'ascent', count: 4, role: 'three of the island\'s ways per panel (cards and the lamps\' trail too), each showing a part; no two decide, only the three' },
+      { key: 'heights', count: 4, role: 'three or four ways on 8x8 grids (and the crystals)' },
+      { key: 'sky', count: 3, role: 'four ways each (and the crystals)' },
+      { key: 'apex', count: 2, role: 'five and six ways: everything at once' },
     ],
   },
 ];

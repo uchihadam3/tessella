@@ -114,8 +114,8 @@ export function fieldStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, f
   // the terrace: a stone-edged platform of mud, bunds between the paddies
   floorSlab(a.build, M.stone(), A.x, fy, A.z, n * cs + (o.cs ? 1.2 : 4), n * cs + (o.cs ? 1.2 : 4), rot, 2.4);
   floorSlab(a.build, mud(), A.x, fy + 0.02, A.z, n * cs, n * cs, rot, 0.05, 'gravel');
-  // steps down from the terrace on the panel's side, as far as the ground
-  {
+  // steps down from the terrace on the panel's side, as far as the ground (not for a small field)
+  if (!o.cs) {
     const d = { x: P.x - A.x, z: P.z - A.z };
     const alongV = Math.abs(d.x * v.x + d.z * v.z) > Math.abs(d.x * u.x + d.z * u.z);
     const sgn = Math.sign(alongV ? d.x * v.x + d.z * v.z : d.x * u.x + d.z * u.z) || 1;

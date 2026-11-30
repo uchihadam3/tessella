@@ -4,6 +4,9 @@
  * oculus and a painted star ceiling, waits the hardest panel of the island (hub.vault).
  */
 import * as THREE from 'three';
+import { VAULT_SEEN } from '../../data/puzzles/hub';
+import { SHARE } from './desert';
+import { echoStation } from './hollow';
 import { AreaCtx, yawToward } from './common';
 import { G, mtx, column, floorSlab, wall } from '../arch';
 import { M, mat } from '../materials';
@@ -124,6 +127,38 @@ export function buildVault(world: World, pm: PanelManager): VaultRuntime {
     const p = a.panel(def, { x: px, z: pz, y, yaw: yawToward(px, pz, doorG.position.x, doorG.position.z), maxSize: 1.6, tilt: 30 }, 'vault');
     a.vaultPanel = p;
     p.extraPower = () => isOpen;
+    // the star map under the dome: the drawing as stars (on), faint rings (off), clouds (cannot tell)
+    const seen = (VAULT_SEEN[def.id] ?? '').replace(/\//g, '');
+    const t = (def.target ?? '').replace(/\//g, '');
+    const px2 = 64, cv = document.createElement('canvas');
+    cv.width = def.w * px2; cv.height = def.h * px2;
+    const g2 = cv.getContext('2d')!;
+    g2.fillStyle = '#0a0d20'; g2.fillRect(0, 0, cv.width, cv.height);
+    for (let i = 0; i < def.w * def.h; i++) {
+      const x = (i % def.w) * px2 + px2 / 2, yy = Math.floor(i / def.w) * px2 + px2 / 2;
+      if (seen[i] === '?') {
+        g2.fillStyle = 'rgba(120,110,160,0.35)';
+        for (let k = 0; k < 4; k++) { g2.beginPath(); g2.arc(x + (k - 1.5) * 8, yy + ((k * 7) % 11) - 5, 16, 0, Math.PI * 2); g2.fill(); }
+      } else if (def.cells[i].glyph?.kind === 'well') {
+        g2.strokeStyle = '#ffcf5a'; g2.lineWidth = 6; g2.beginPath(); g2.arc(x, yy, 18, 0, Math.PI * 2); g2.stroke();
+      } else if (t[i] === '1') {
+        g2.fillStyle = '#fff4c8'; g2.beginPath();
+        for (let k = 0; k < 10; k++) { const r = k % 2 ? 9 : 22, an = (k / 10) * Math.PI * 2 - Math.PI / 2; g2.lineTo(x + Math.cos(an) * r, yy + Math.sin(an) * r); }
+        g2.fill();
+      } else { g2.strokeStyle = 'rgba(180,190,230,0.35)'; g2.lineWidth = 2; g2.beginPath(); g2.arc(x, yy, 9, 0, Math.PI * 2); g2.stroke(); }
+    }
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const map = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+    // (hung under the dome, read from below; row 0 towards the door)
+    map.position.set(cx, y + 4.4, cz);
+    map.rotation.y = Math.PI / 2 - doorAng + Math.PI;
+    a.dynamic.add(map);
+    // the crystals that count, by the panel
+    SHARE.panel = p;
+    try {
+      echoStation(a, def, 'vault', { x: px, z: pz }, { x: 0, z: 1 }, { show: 'count', at: { x: cx + Math.cos(doorAng + 1.6) * 3.6, z: cz + Math.sin(doorAng + 1.6) * 3.6 }, far: { x: 0, z: -1 }, y });
+    } finally { SHARE.panel = null; }
   }
   // light shaft from the oculus
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.6, 6, 24, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 0.45, 0.35), transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));

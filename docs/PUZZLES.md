@@ -54,7 +54,7 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| hub.vault | 9×9 | Medida + Afinidade + Gêmeos + Contorno + Mosaico + Forma + Farol + Trama | 1 | 10 | O Cofre Escondido — as oito linguagens dos ladrilhos (Farol, Forma, Mosaico, Medida, Afinidade, Gêmeos, Contorno e Trama) num só painel 9×9, solução única, resolvível sem nenhum chute — e quem só lê as regras decide apenas um quarto dele. A resposta desenha um portal simétrico: duas torres finas, a chama ao centro e as muralhas descendo até o chão. Percepções, em ordem: (1) só um farol alcança a primeira luz; (2) a barra de quatro, que gira, não cabe na luz — esculpida na sombra, ela destrava treze ladrilhos de uma vez; (3) o quatro do canto só tem uma saída; (4) outro farol solitário, e então dois gargalos entre as gemas; (5) as luas gêmeas: a cópia só cabe de um jeito, do outro lado; (6) um último farol solitário e mais dois gargalos fecham o portal. Onze percepções de cinco tipos. |
+| hub.vault | 9×9 | well + Placa | 1 | 10 | O Cofre Escondido: o mapa de estrelas do teto mostra parte do caminho (estrela onde ele passa, um anel apagado onde não, nuvem onde não se sabe); os cristais da caverna contam o resto. |
 
 ### secret
 

@@ -33,7 +33,7 @@ import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import type { Panel } from '../../puzzle/panels';
 import type { PuzzleDef } from '../../puzzle/types';
 
-type V2 = { x: number; z: number };
+export type V2 = { x: number; z: number };
 
 /** Which way the sun's light comes from in the desert (high afternoon, from the south-west). */
 export const DESERT_SUN = new THREE.Vector3(-0.42, 0.82, 0.39).normalize();
@@ -41,13 +41,13 @@ export const DESERT_SUN = new THREE.Vector3(-0.42, 0.82, 0.39).normalize();
 const lightMat = () => new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.8, 0.48), transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
 const shadeMat = (o = 0.4) => new THREE.MeshBasicMaterial({ color: '#2a1a0c', transparent: true, opacity: o, depthWrite: false });
 
-function frame(w: number, h: number, c: V2, v: V2, cs: number) {
+export function frame(w: number, h: number, c: V2, v: V2, cs: number) {
   const u = { x: -v.z, z: v.x };
   return (r: number, col: number) => ({ x: c.x + u.x * (col - (w - 1) / 2) * cs + v.x * ((h - 1) / 2 - r) * cs, z: c.z + u.z * (col - (w - 1) / 2) * cs + v.z * ((h - 1) / 2 - r) * cs });
 }
-const flat = (geo: THREE.BufferGeometry) => geo.rotateX(-Math.PI / 2);
-const answer = (def: PuzzleDef) => (def.target ?? '').replace(/\//g, '');
-const isWell = (def: PuzzleDef, i: number) => def.cells[i].glyph?.kind === 'well';
+export const flat = (geo: THREE.BufferGeometry) => geo.rotateX(-Math.PI / 2);
+export const answer = (def: PuzzleDef) => (def.target ?? '').replace(/\//g, '');
+export const isWell = (def: PuzzleDef, i: number) => def.cells[i].glyph?.kind === 'well';
 
 /** the panel on its pedestal, standing to the left of the spot V (looking along v), turned to V */
 function sidePanel(a: AreaCtx, def: PuzzleDef, group: string, V: V2, v: V2, half: number, y?: number): Panel {
@@ -425,20 +425,20 @@ function carvedPlate(a: AreaCtx, def: PuzzleDef, c: V2, y: number, n: V2, size: 
 
 // ───────────────── from the sixth panel on: the drawing is never where you are looking ─────────────────
 
-const unit = (v: V2) => {
+export const unit = (v: V2) => {
   const l = Math.hypot(v.x, v.z);
   return { x: v.x / l, z: v.z / l };
 };
-const rightOf = (f: V2) => ({ x: -f.z, z: f.x });
-const groundY = (a: AreaCtx, x: number, z: number) => a.world.collision.groundAt(x, z, 9999)[0];
+export const rightOf = (f: V2) => ({ x: -f.z, z: f.x });
+export const groundY = (a: AreaCtx, x: number, z: number) => a.world.collision.groundAt(x, z, 9999)[0];
 
 /** a lone panel (its drawing is somewhere around it), turned towards `face` */
-function lonePanel(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, y?: number): Panel {
+export function lonePanel(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, y?: number): Panel {
   return a.panel(def, { x: P.x, z: P.z, ...(y !== undefined ? { y } : {}), yaw: yawToward(P.x, P.z, P.x + face.x, P.z + face.z) }, group);
 }
 
 /** the cells of the path in order, from one well to the other (the first well found is the start) */
-function pathOrder(def: PuzzleDef, from?: number): number[] {
+export function pathOrder(def: PuzzleDef, from?: number): number[] {
   const w = def.w, t = answer(def);
   const wells = [...t].map((_, i) => i).filter((i) => isWell(def, i));
   const out = [from ?? wells[0]];
@@ -453,7 +453,7 @@ function pathOrder(def: PuzzleDef, from?: number): number[] {
 }
 
 /** a ring of stone blocks */
-function stoneRing(a: AreaCtx, stone: THREE.Material, c: V2, y: number, R: number, thick: number, h: number, n = 16) {
+export function stoneRing(a: AreaCtx, stone: THREE.Material, c: V2, y: number, R: number, thick: number, h: number, n = 16) {
   for (let k = 0; k < n; k++) {
     const th = (k / n) * Math.PI * 2;
     a.build.batch.add(G.box((2 * Math.PI * R) / n * 1.06, h, thick, 0.02), stone, mtx(c.x + Math.cos(th) * R, y + h / 2, c.z + Math.sin(th) * R, -th - Math.PI / 2));
@@ -508,7 +508,7 @@ export function cableStation(a: AreaCtx, def: PuzzleDef, group: string, A: V2, f
 }
 
 /** little marks along the four edges of a square, one per cell */
-function notches(a: AreaCtx, A: V2, v: V2, n: number, cs: number, off: number, y: number) {
+export function notches(a: AreaCtx, A: V2, v: V2, n: number, cs: number, off: number, y: number) {
   const u = rightOf(v);
   const notch = new THREE.MeshStandardMaterial({ color: '#a3825a', roughness: 1 });
   for (let k = 0; k < n; k++) {
@@ -527,12 +527,12 @@ function notches(a: AreaCtx, A: V2, v: V2, n: number, cs: number, off: number, y
 
 // ───────────────────────── shared bits for the hidden panels ─────────────────────────
 
-const cellsOf = (def: PuzzleDef) => {
+export const cellsOf = (def: PuzzleDef) => {
   const t = answer(def);
   return { t, on: (i: number) => t[i] === '1', wells: [...t].map((_, i) => i).filter((i) => isWell(def, i)) };
 };
 /** a small deterministic random number generator */
-function rand(seed: number) {
+export function rand(seed: number) {
   let s = seed >>> 0 || 1;
   return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
 }
@@ -543,8 +543,8 @@ function pathEdges(def: PuzzleDef): Set<string> {
   for (let k = 1; k < o.length; k++) e.add(edgeKey(o[k - 1], o[k]));
   return e;
 }
-const edgeKey = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
-function neighbours(def: PuzzleDef, i: number): number[] {
+export const edgeKey = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+export function neighbours(def: PuzzleDef, i: number): number[] {
   const r = Math.floor(i / def.w), c = i % def.w;
   return [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, b]) => a >= 0 && a < def.h && b >= 0 && b < def.w).map(([a, b]) => a * def.w + b);
 }
@@ -588,13 +588,13 @@ function wallFrame(w: number, h: number, c: THREE.Vector3, n: V2, cs: number) {
   return (r: number, col: number) => new THREE.Vector3(c.x + right.x * (col - (w - 1) / 2) * cs, c.y + ((h - 1) / 2 - r) * cs, c.z + right.z * (col - (w - 1) / 2) * cs);
 }
 /** the highest ground under a square (to level a platform on the dunes) */
-function levelOver(a: AreaCtx, A: V2, half: number) {
+export function levelOver(a: AreaCtx, A: V2, half: number) {
   let y = -Infinity;
   for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) y = Math.max(y, groundY(a, A.x + (i / 2) * half, A.z + (j / 2) * half));
   return y;
 }
 /** a dark round well-mouth on the floor (where a well of the panel is) */
-function wellMouth(a: AreaCtx, stone: THREE.Material, q: V2, y: number, r = 0.26) {
+export function wellMouth(a: AreaCtx, stone: THREE.Material, q: V2, y: number, r = 0.26) {
   stoneRing(a, stone, q, y, r, 0.09, 0.1, 10);
   const d = new THREE.Mesh(flat(new THREE.CircleGeometry(r - 0.05, 16)), new THREE.MeshStandardMaterial({ color: '#2a1d10', roughness: 1 }));
   d.position.set(q.x, y + 0.012, q.z);

@@ -71,9 +71,14 @@ export const AREAS: AreaSpec[] = [
   },
   {
     id: 'kinship', number: 1, name: { pt: 'O Bosque Outonal', en: 'The Autumn Grove' },
-    rule: { pt: 'Afinidade', en: 'Kinship' }, glyph: 'gem',
+    rule: { pt: 'A vida do bosque', en: 'The grove\'s life' }, glyph: 'gem',
     lit: '#ffa94d', accent: '#e0622f', anchor: [-190, -110], totem: true,
-    groups: OPEN_GROUPS('learn separate/join', 'three colours, holes', 'four+ colours, tight topology', 'mastery'),
+    groups: [
+      { key: 'leaves', count: 3, role: 'shown openly: red leaves on the path\'s flagstones; mushrooms on the path\'s moss; birds on the path\'s posts (they fly off if you come close)' },
+      { key: 'brook', count: 6, role: 'hidden, each its own way: stepping stones that sink; a trail of tiny ants; the trees that shed leaves; trees leaning to the next; a squirrel\'s run; fireflies' },
+      { key: 'oak', count: 5, role: 'frogs only heard; a flock in formation; bark rubbed by a deer; drips into puddles; thinner fog' },
+      { key: 'heart', count: 5, role: 'two at once: ants over half the firm stones; a squirrel that runs only if the birds are calm; frogs in fog; puddles with both drops and fireflies; the flock and the leaning trees, half each' },
+    ],
   },
   {
     id: 'measure', number: 2, name: { pt: 'Os Terraços', en: 'The Terraces' },

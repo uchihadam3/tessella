@@ -402,6 +402,39 @@ export class Sfx {
     this.burst(this.big.input, t, { noise: 'white', type: 'highpass', f: 3000, f1: 8000, a: 1.2, d: 1.5, g: 0.03 });
   }
 
+  // ───────────────────────────── sounds from a place ─────────────────────────────
+
+  soundAt(kind: 'frog' | 'splash', x: number, y: number, z: number): void {
+    const ctx = this.core.ctx;
+    const t = this.now;
+    const pan = ctx.createPanner();
+    pan.panningModel = 'HRTF';
+    pan.distanceModel = 'inverse';
+    pan.refDistance = 1.5;
+    pan.maxDistance = 60;
+    pan.rolloffFactor = 1.3;
+    if (pan.positionX) {
+      pan.positionX.value = x;
+      pan.positionY.value = y;
+      pan.positionZ.value = z;
+    } else (pan as unknown as { setPosition(a: number, b: number, c: number): void }).setPosition(x, y, z);
+    pan.connect(this.world.input);
+    if (kind === 'frog') {
+      // a throaty croak: a few quick, falling pulses
+      const v = rand(0.9, 1.12);
+      const n = 2 + Math.floor(rand(0, 3));
+      for (let i = 0; i < n; i++) {
+        this.tone(pan, t + i * 0.075, { type: 'sawtooth', f: 210 * v, f1: 150 * v, a: 0.006, d: 0.055, g: 0.22, lp: 900, cat: 'amb' });
+        this.burst(pan, t + i * 0.075, { noise: 'pink', f: 420 * v, q: 4, a: 0.004, d: 0.05, g: 0.08, cat: 'amb' });
+      }
+    } else {
+      this.burst(pan, t, { noise: 'white', f: 1400, q: 0.6, a: 0.01, d: 0.35, g: 0.3, cat: 'amb' });
+      this.burst(pan, t + 0.04, { noise: 'pink', type: 'lowpass', f: 500, a: 0.02, d: 0.3, g: 0.25, cat: 'amb' });
+      waterDrop(this.core, pan, t + 0.12, rand(500, 900), 0.5);
+    }
+    setTimeout(() => pan.disconnect(), 2500);
+  }
+
   // ───────────────────────────── footsteps ─────────────────────────────
 
   footstep(surface: Surface, speed: number): void {

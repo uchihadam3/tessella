@@ -227,6 +227,7 @@ const api: AudioAPI = {
   save: guard('save', () => E.sfx?.save()),
 
   footstep: guard('footstep', (surface: Surface, speed: number) => E.sfx?.footstep(surface, speed)),
+  soundAt: guard('soundAt', (kind: 'frog' | 'splash', x: number, y: number, z: number) => E.sfx?.soundAt(kind, x, y, z)),
   setAmbience: guard('setAmbience', (levels: Partial<Record<AmbienceLayer, number>>) => {
     E.ambience = { ...levels };
     E.amb?.setLevels(levels);

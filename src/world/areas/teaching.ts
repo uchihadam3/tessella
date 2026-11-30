@@ -15,6 +15,7 @@ import { rng } from '../noise';
 import { audio } from '../../audio';
 import { hoodStation, pergolaStation, cableStation, hollowStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, shadowStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
 import { DESERT_SEEN } from '../../data/puzzles/mosaic';
+import { leavesStation, mushroomStation, birdsStation, stonesStation, antsStation, shedStation, leanStation, squirrelStation, firefliesStation, frogsStation, flockStation, flock, barkStation, dripsStation, dripsAndFliesStation, fogStation } from './grove';
 
 // ───────────────────────── station helpers ─────────────────────────
 
@@ -124,9 +125,9 @@ export function buildKinship(world: World, pm: PanelManager): AreaCtx {
   // gate + intro row in front of it
   const gp = ax.at(-46, 0);
   const gate = gateway(a, gp.x, gp.z, ax.ang, 4.4, 6.2, stone, M.woodDark());
-  const ip = ax.at(-55, 0);
-  const intro = introRows(a, ax, ip);
-  // low mossy wall behind the intro row
+  const L = (fw: number, side: number) => ax.at(fw, side);
+  const F = { x: ax.f.x, z: ax.f.z }, nF = { x: -ax.f.x, z: -ax.f.z }, R = { x: ax.r.x, z: ax.r.z }, nR = { x: -ax.r.x, z: -ax.r.z };
+  // low mossy wall behind the first panels
   const w0 = ax.at(-51.5, -13), w1 = ax.at(-51.5, 13);
   wall(b, moss, w0.x, w0.z, ax.at(-51.5, -3).x, ax.at(-51.5, -3).z, a.y(w0.x, w0.z) - 0.5, 1.6, 0.7, { cap: stone });
   wall(b, moss, ax.at(-51.5, 3).x, ax.at(-51.5, 3).z, w1.x, w1.z, a.y(w1.x, w1.z) - 0.5, 1.6, 0.7, { cap: stone });
@@ -154,9 +155,7 @@ export function buildKinship(world: World, pm: PanelManager): AreaCtx {
     const mid = brook.getPoint(0.5);
     audio.addSource('brook', mid.x, a.y(mid.x, mid.z) + 0.3, mid.z, 34);
   }
-  const pr = ax.at(-12, -14);
-  const practice = arc(a, a.group('practice'), 'practice', pr.x, pr.z, 8, ax.ang + Math.PI * 0.55, ax.ang + Math.PI * 1.25, true);
-  // ring of standing stones around the giant tree (trial)
+  // the giant tree in its ring of standing stones
   const tr = ax.at(8, 16);
   world.forest.add('autumn', tr.x, tr.z, 2.6);
   for (let i = 0; i < 9; i++) {
@@ -164,7 +163,6 @@ export function buildKinship(world: World, pm: PanelManager): AreaCtx {
     const x = tr.x + Math.cos(ang) * 11, z = tr.z + Math.sin(ang) * 11;
     solidBox(b, stone, x, a.y(x, z) - 0.4, z, 0.9, 2.6 + (i % 3) * 0.5, 0.7, ang, { walk: false });
   }
-  const trial = arc(a, a.group('trial'), 'trial', tr.x, tr.z, 7.5, ax.ang + Math.PI * 0.75, ax.ang + Math.PI * 1.35, true);
   // the heart: round platform with steps and the totem
   const hp = ax.at(30, -4);
   const hy = a.y(hp.x, hp.z) + 0.9;
@@ -172,10 +170,47 @@ export function buildKinship(world: World, pm: PanelManager): AreaCtx {
   b.col.addFloor({ x: hp.x, z: hp.z, r: 9, top: hy, bottom: hy - 2, surface: 'stone' });
   for (let i = 0; i < 3; i++) b.batch.add(G.cyl(9.6 + i * 0.7, 10 + i * 0.7, 0.3, 40), moss, mtx(hp.x, hy - 0.95 - i * 0.3, hp.z));
   a.exclude(hp.x, hp.z, 12);
-  const heart = arc(a, a.group('heart'), 'heart', hp.x, hp.z, 5.2, ax.ang + Math.PI * 0.7, ax.ang + Math.PI * 1.3, true, undefined, () => hy, 6);
   a.addTotem(hp.x + ax.f.x * 2.5, hp.z + ax.f.z * 2.5, hy);
-  const mastery = masteryArc(a, ax, -10, 30);
-  finishChain(a, [intro, practice, trial, mastery, heart], gate);
+
+  // ── "the life of the grove shows the way": first openly, before the gate ──
+  const slab = mat('groveSlab', { color: '#a89c86', roughness: 0.9, detail: 0.25, scale: 1.4 });
+  const wood = M.woodDark();
+  const lv = a.group('leaves');
+  const leaves = [
+    leavesStation(a, lv[0], 'leaves', L(-57, -4.4), R, L(-57, -8), F, stone, slab),
+    mushroomStation(a, lv[1], 'leaves', L(-57, 4.4), nR, L(-57, 8), F),
+    birdsStation(a, lv[2], 'leaves', L(-57.5, 0), nF, L(-67, 0), F, wood),
+  ];
+  // ── then hidden, each its own way ──
+  const bd = a.group('brook');
+  const brookG = [
+    stonesStation(a, bd[0], 'brook', L(-30, 12.2), nR, L(-30, 16), F, stone),
+    antsStation(a, bd[1], 'brook', L(-36.5, -6.2), R, L(-32, -12), F),
+    shedStation(a, bd[2], 'brook', L(-14, 21.8), nR, L(-14, 30), F, stone),
+    leanStation(a, bd[3], 'brook', L(-14, -21.8), R, L(-14, -30), F, stone),
+    squirrelStation(a, bd[4], 'brook', L(0, -9.4), R, L(0, -14), F),
+    firefliesStation(a, bd[5], 'brook', L(-27, 29.4), nR, L(-27, 34), F, stone),
+  ];
+  const od = a.group('oak');
+  const oakG = [
+    frogsStation(a, od[0], 'oak', L(16, 31.2), nR, L(16, 36), F, stone),
+    flockStation(a, od[1], 'oak', L(8, 10.5), F, L(8, 9), R),
+    barkStation(a, od[2], 'oak', L(18, -19.2), R, L(18, -26), F, stone),
+    dripsStation(a, od[3], 'oak', L(2, -29.8), R, L(2, -34), F, stone),
+    fogStation(a, od[4], 'oak', L(36, 17.2), nR, L(36, 22), F, stone),
+  ];
+  // ── the heart: two of those at once ──
+  const hd = a.group('heart');
+  const h5A = L(14, 57);
+  const heartG = [
+    stonesStation(a, hd[0], 'heart', L(46, -10.9), R, L(46, -16), F, stone, 9),
+    squirrelStation(a, hd[1], 'heart', L(52, -2.4), R, L(52, 4), F, 14, wood),
+    frogsStation(a, hd[2], 'heart', L(48, 20.6), nR, L(48, 26), F, stone, true),
+    dripsAndFliesStation(a, hd[3], 'heart', L(30, -19.2), R, L(30, -24), F, stone),
+    leanStation(a, hd[4], 'heart', L(14, 47.4), nR, h5A, R, stone, [3, 5], true),
+  ];
+  flock(a, hd[4], h5A, R, 24, [0, 2]);
+  finishChain(a, [leaves, brookG, oakG, heartG], gate);
   // lanterns along the path inside
   for (let i = 0; i < 6; i++) {
     const p = ax.at(-40 + i * 12, (i % 2 ? 1 : -1) * 4.5);

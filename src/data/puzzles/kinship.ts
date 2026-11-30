@@ -1,632 +1,273 @@
 /**
- * O Bosque Outonal — Afinidade (gemas).
- * Gemas da mesma cor ficam na mesma região; cores diferentes, em regiões diferentes.
+ * O Bosque Outonal — a vida do bosque mostra o caminho. Cada painel é um caminho de luz entre os
+ * seus dois poços; quem mostra o caminho são as folhas, os bichos e as árvores, cada um de um jeito.
+ * (gerado por tools/build-grove.ts)
  */
 import { puzzle } from '../../puzzle/board';
 import type { AreaPuzzles } from './types';
 
 const P: AreaPuzzles = {
-  // <hand>
-  intro: [
-    puzzle('kinship.intro.1', {
+  leaves: [
+    puzzle('kinship.leaves.1', {
       grid: `
-        @a @b
+        .  .  .  .
+        wa .  .  .
+        .  .  .  .
+        wa .  .  .
       `,
-      difficulty: 1,
-      note: 'Cores diferentes não podem dividir a mesma região: separar.',
+      target: '1111/1001/0011/1110',
+      targetDisplay: 'world',
+      difficulty: 2,
+      note: 'Num piso de pedra com os dois poços, o vento juntou as folhas vermelhas só nas casas do caminho.',
     }),
-    puzzle('kinship.intro.2', {
+    puzzle('kinship.leaves.2', {
       grid: `
-        @a @a @b
+        .  .  .  .
+        .  .  .  .
+        .  .  .  wa
+        .  .  wa .
       `,
-      difficulty: 1,
-      note: 'Duas âmbar juntas e uma azul: a azul fica do outro lado (luz e sombra).',
+      target: '0111/1101/1001/1110',
+      targetDisplay: 'world',
+      difficulty: 2,
+      note: 'Num tapete de musgo entre dois tocos, os cogumelos nascem só nas casas do caminho.',
     }),
-    puzzle('kinship.intro.3', {
+    puzzle('kinship.leaves.3', {
       grid: `
-        @a @b @b
+        .  wa .  .
+        .  .  wa .
+        .  .  .  .
+        .  .  .  .
       `,
-      difficulty: 1,
-      note: 'A azul tem companhia; a âmbar fica do outro lado.',
-    }),
-    puzzle('kinship.intro.4', {
-      grid: `
-        @a .  @a @b
-      `,
-      difficulty: 1,
-      note: 'O meio une as âmbar; a azul fica de fora.',
-    }),
-    puzzle('kinship.intro.5', {
-      grid: `
-        @b @a .  @a
-      `,
-      difficulty: 1,
-      note: 'Do outro lado: o meio une as âmbar.',
-    }),
-    puzzle('kinship.intro.6', {
-      grid: `
-        @a L @a
-      `,
+      target: '1100/1011/1001/1111',
+      targetDisplay: 'world',
       difficulty: 3,
-      note: 'Cores iguais precisam estar juntas: unir pela luz.',
-    }),
-    puzzle('kinship.intro.7', {
-      grid: `
-        L@a . @a
-      `,
-      difficulty: 1,
-      note: 'O rebite acende a âmbar: a família inteira vem para a luz, pelo meio.',
-    }),
-    puzzle('kinship.intro.8', {
-      grid: `
-        @a D  @a @b
-      `,
-      difficulty: 1,
-      note: 'O rebite escuro une as âmbar na sombra; a azul vai para a luz.',
-    }),
-    puzzle('kinship.intro.9', {
-      grid: `
-        @a  .   @a  D@b
-      `,
-      difficulty: 1,
-      note: 'A azul presa na sombra: as âmbar vão juntas para a luz.',
-    }),
-    puzzle('kinship.intro.10', {
-      grid: `
-        @a @a
-        @b @b
-      `,
-      difficulty: 1,
-      note: 'Cada fileira é uma família: uma na luz, outra na sombra.',
-    }),
-    puzzle('kinship.intro.11', {
-      grid: `
-        @a @b
-        @a @b
-      `,
-      difficulty: 1,
-      note: 'Cada coluna é uma família.',
-    }),
-    puzzle('kinship.intro.12', {
-      grid: `
-        @a .
-        @b @a
-      `,
-      difficulty: 1,
-      note: 'As âmbar se unem dando a volta pelo canto livre.',
-    }),
-    puzzle('kinship.intro.13', {
-      grid: `
-        @a @b @a
-        L  L  L
-      `,
-      difficulty: 1,
-      note: 'A azul está no caminho: as âmbar se unem pela fileira acesa de baixo.',
-    }),
-    puzzle('kinship.intro.14', {
-      grid: `
-        @a . @a
-        @b . @b
-      `,
-      difficulty: 4,
-      note: 'Uma família na luz, a outra na sombra.',
-    }),
-    puzzle('kinship.intro.15', {
-      grid: `
-        @a #  @a
-        L  L  L
-      `,
-      difficulty: 1,
-      note: 'O buraco não deixa passar: as âmbar se unem por baixo.',
-    }),
-    puzzle('kinship.intro.16', {
-      grid: `
-        @a @b @c
-      `,
-      difficulty: 1,
-      note: 'Três cores: as pontas acesas são regiões diferentes, porque não se tocam.',
-    }),
-    puzzle('kinship.intro.17', {
-      grid: `
-        L@a . @a . L@b
-      `,
-      difficulty: 1,
-      note: 'A âmbar se une pela luz; entre ela e a azul abre-se um fosso de sombra.',
-    }),
-    puzzle('kinship.intro.18', {
-      grid: `
-        @a .  @b
-        L  @c L
-        @a .  @b
-      `,
-      difficulty: 4,
-      note: 'Duas famílias acesas não podem se tocar: entre elas abre-se um fosso de sombra — e é ali que mora a terceira.',
-    }),
-    puzzle('kinship.intro.19', {
-      grid: `
-        L@a .  @a
-        @c  .  .
-        @b  .  @b
-      `,
-      difficulty: 4,
-      note: 'Uma corrente: o rebite acende a âmbar; a carmim encosta nela e vira sombra; a azul encosta na carmim e só pode ser luz — e o meio vira fosso.',
-    }),
-    puzzle('kinship.intro.20', {
-      grid: `
-        .   @c  @c  .
-        .   .   @a  .
-        .   @a  .   .
-        D@b .   @b  .
-      `,
-      difficulty: 3,
-      note: 'Portão: o rebite apaga a azul, e suas gemas só se unem pela base; a âmbar, encostada nela, vira luz — e a carmim, encostada na âmbar, sombra.',
+      note: 'Pássaros pousados nos mourões do caminho — e eles voam se você chega perto: olhar de longe.',
     }),
   ],
-  // </hand>
-  // <gen> (generated by tools/gen-content.ts — do not edit by hand)
-  practice: [
-    puzzle('kinship.practice.1', {
+  brook: [
+    puzzle('kinship.brook.1', {
       grid: `
-        @c #  . @b .
-        .  @c . @b @b
-        @a .  . @a .
-        .  .  . .  .
-        .  .  . .  @a
+        .  .  .  .  .
+        .  .  .  wa .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  .
       `,
+      target: '11110/10010/11001/01111/00000',
+      targetDisplay: 'world',
       difficulty: 4,
-      note: "seq A1/4 — quem é luz e quem é sombra. Três famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
+      note: 'Pedras para atravessar o riacho: as do caminho são firmes; as outras afundam e te jogam na água.',
     }),
-    puzzle('kinship.practice.2', {
+    puzzle('kinship.brook.2', {
       grid: `
-        @a . .  .  @b
-        .  . #  @b .
-        .  . @b .  .
-        .  . .  @a .
-        @a . .  @c @c
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  wa .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 4,
-      note: "seq A2/4 — quem é luz e quem é sombra. Três famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.practice.3', {
-      grid: `
-        .  @b .  .  @c
-        .  .  @a .  @c
-        .  @b .  @c .
-        @b .  .  .  @a
-        .  #  @a .  .
-      `,
+      target: '00111/00101/00110/01010/01110',
+      targetDisplay: 'world',
       difficulty: 5,
-      note: "seq A3/4 — quem é luz e quem é sombra. Três famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
+      note: 'Uma trilha de formigas, minúsculas, de um formigueiro ao outro pelas lajes — só quem olha para o chão vê.',
     }),
-    puzzle('kinship.practice.4', {
+    puzzle('kinship.brook.3', {
       grid: `
-        @b #  # .  .
-        .  .  . .  .
-        .  @b . .  @a
-        @a .  . @c .
-        .  .  . .  @c
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  wa .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
+      target: '01111/11000/10011/11001/01111',
+      targetDisplay: 'world',
+      difficulty: 5,
+      note: 'Num bosque plantado em fileiras, só as árvores do caminho estão soltando folhas — no meio das folhas que caem por todo lado.',
+    }),
+    puzzle('kinship.brook.4', {
+      grid: `
+        .  .  .  .  .
+        .  wa .  .  .
+        wa .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+      `,
+      target: '01111/01001/10011/10110/11100',
+      targetDisplay: 'world',
+      difficulty: 5,
+      note: 'Árvores inclinadas: cada uma do caminho se inclina para a próxima. Seguir as inclinações de um poço ao outro.',
+    }),
+    puzzle('kinship.brook.5', {
+      grid: `
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  wa
+      `,
+      target: '11100/10100/10110/00011/00001',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq A4/4 — quem é luz e quem é sombra. Três famílias e duas rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; (um \"e se?\" no caminho).",
+      note: 'De tempos em tempos, um esquilo corre de uma toca à outra pulando de toco em toco.',
     }),
-    puzzle('kinship.practice.5', {
+    puzzle('kinship.brook.6', {
       grid: `
-        .  @b @a @c @c
-        .  .  .  .  @c
-        @b .  .  .  .
-        .  .  @a .  .
-        .  .  .  .  @a
+        .  .  wa .  .
+        .  .  .  wa .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 3,
-      note: "seq B1/4 — o gargalo entre as gemas. Três famílias. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.practice.6', {
-      grid: `
-        .  @b @c @c .
-        .  .  .  .  @c
-        .  .  @b .  .
-        @a .  .  .  @b
-        .  .  .  .  @a
-      `,
-      difficulty: 3,
-      note: "seq B2/4 — o gargalo entre as gemas. Três famílias. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.practice.7', {
-      grid: `
-        @b .  .  @b @a
-        .  @b .  .  .
-        #  #  .  @a .
-        #  .  @c .  .
-        @c .  @a .  #
-      `,
+      target: '11100/10011/11001/01011/01110',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq B3/4 — o gargalo entre as gemas. Três famílias e quatro rochas. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.practice.8', {
-      grid: `
-        .  .  #  .  .
-        @b .  @a .  .
-        @j .  .  @c .
-        @j @b .  .  @c
-        .  .  @a .  @a
-      `,
-      difficulty: 6,
-      note: "seq B4/4 — o gargalo entre as gemas. Quatro famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.practice.9', {
-      grid: `
-        . @a @b .  @b
-        . .  .  .  @b
-        . .  .  .  @a
-        . .  .  .  @c
-        . .  @a @c @c
-      `,
-      difficulty: 3,
-      note: "seq C1/4 — duas famílias na mesma luz precisam de um fosso. Três famílias. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.practice.10', {
-      grid: `
-        #  @b .  .  @b
-        .  .  @b .  #
-        .  .  @a .  #
-        @a .  .  .  @c
-        .  .  .  @a @c
-      `,
-      difficulty: 3,
-      note: "seq C2/4 — duas famílias na mesma luz precisam de um fosso. Três famílias e três rochas. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.practice.11', {
-      grid: `
-        .  @b .  #  .
-        @b @b .  .  .
-        .  @c @a .  #
-        @c .  #  .  .
-        .  @c #  @a #
-      `,
-      difficulty: 4,
-      note: "seq C3/4 — duas famílias na mesma luz precisam de um fosso. Três famílias e cinco rochas. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.practice.12', {
-      grid: `
-        @c .  @c .  .
-        .  .  @c .  .
-        @a .  .  #  #
-        .  @b .  .  @a
-        @b @b .  @j @j
-      `,
-      difficulty: 6,
-      note: "seq C4/4 — duas famílias na mesma luz precisam de um fosso. Quatro famílias e duas rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
+      note: 'Vaga-lumes piscam, raros, sobre as moitas do caminho.',
     }),
   ],
-  trial: [
-    puzzle('kinship.trial.1', {
+  oak: [
+    puzzle('kinship.oak.1', {
       grid: `
-        .  @a .   . .
-        @a @a @b  . .
-        .  @b .   . #
-        @c .  L@c . @j
-        @c .  .   . L@j
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
       `,
-      difficulty: 4,
-      note: "seq D1/4 — decidir a cor de cinco famílias. Quatro famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; (um \"e se?\" no caminho).",
-    }),
-    puzzle('kinship.trial.2', {
-      grid: `
-        .  #  .  .  . .
-        .  @b @a .  . .
-        @b @a .  .  . .
-        .  .  @b #  . @a
-        .  @c .  @c . .
-        @c .  @j @j . #
-      `,
-      difficulty: 6,
-      note: "seq D2/4 — decidir a cor de cinco famílias. Quatro famílias e três rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.trial.3', {
-      grid: `
-        @a .   .  .  .  #
-        .  .   .  @j @a .
-        @b D@b .  @j #  .
-        .  .   .  .  .  @c
-        #  .   @a .  #  L@c
-        .  #   .  .  .  .
-      `,
+      target: '01110/11010/10011/00001/11111',
+      targetDisplay: 'world',
       difficulty: 7,
-      note: "seq D3/4 — decidir a cor de cinco famílias. Quatro famílias e cinco rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
+      note: 'Sapos coaxam escondidos nas folhas de lírio do caminho — só se ouvem.',
     }),
-    puzzle('kinship.trial.4', {
+    puzzle('kinship.oak.2', {
       grid: `
-        @c  .   .  @c . .
-        .   D@b @c .  . .
-        .   .   .  .  . .
-        D@j .   @b .  . @a
-        .   .   .  @b . .
-        @j  .   @a .  . @a
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  wa .
       `,
+      target: '00111/00101/00101/11101/10011',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'De tempos em tempos, um bando de pássaros cruza o céu em formação: o caminho.',
+    }),
+    puzzle('kinship.oak.3', {
+      grid: `
+        .  .  .  .  .
+        wa .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  .  .  .
+      `,
+      target: '11110/10011/00001/11101/10111',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'Um cervo roçou a casca só das árvores do caminho, na altura dele.',
+    }),
+    puzzle('kinship.oak.4', {
+      grid: `
+        wa .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  wa .  .  .
+      `,
+      target: '11111/00001/11101/10111/11000',
+      targetDisplay: 'world',
       difficulty: 8,
-      note: "seq D4/4 — decidir a cor de cinco famílias. Quatro famílias. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
+      note: 'Pingos da copa caem só em algumas poças e fazem ondinhas.',
     }),
-    puzzle('kinship.trial.5', {
+    puzzle('kinship.oak.5', {
       grid: `
-        . .  D@b #  .  .
-        . @b .   @c @a .
-        . .  .   .  .  .
-        . .  @c  .  .  .
-        . @c @a  .  .  #
-        . .  @j  @j .  L@j
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        wa .  wa .  .
       `,
-      difficulty: 4,
-      note: "seq E1/4 — gargalos em cadeia. Quatro famílias e duas rochas. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.trial.6', {
-      grid: `
-        @j @i .  @a @b .
-        @j @i .  .  .  #
-        @c .  @a .  .  #
-        @c .  .  .  .  @b
-        @a .  .  .  @b #
-        .  .  #  .  .  .
-      `,
-      difficulty: 5,
-      note: "seq E2/4 — gargalos em cadeia. Cinco famílias e quatro rochas. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.trial.7', {
-      grid: `
-        .  .  .  .  .  @b
-        @i @i .  @b .  .
-        .  .  @i @a .  .
-        .  @a .  .  #  @j
-        .  .  @c .  @c @j
-        @a #  .  @c @j .
-      `,
-      difficulty: 7,
-      note: "seq E3/4 — gargalos em cadeia. Cinco famílias e duas rochas. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro.",
-    }),
-    puzzle('kinship.trial.8', {
-      grid: `
-        @b @a .  . #  .
-        .  .  @b . .  .
-        .  .  .  . #  @a
-        .  .  .  . @c .
-        .  @b .  . .  .
-        @j @j @c . .  .
-      `,
-      difficulty: 7,
-      note: "seq E4/4 — gargalos em cadeia. Quatro famílias e duas rochas. Ahá: um gargalo: o único caminho que liga as gemas; (5 \"e se?\" no caminho).",
-    }),
-    puzzle('kinship.trial.9', {
-      grid: `
-        .   .  @c @c @c .
-        @i  .  @j @j #  #
-        @i  .  .  @a #  D@b
-        L@a .  .  .  #  .
-        .   .  .  .  .  @b
-        .   @a .  .  @b .
-      `,
-      difficulty: 3,
-      note: "seq F1/4 — o rebite decide a família. Cinco famílias e quatro rochas. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.trial.10', {
-      grid: `
-        @a .   .  @a @b  .
-        .  .   .  #  .   @b
-        .  .   @a .  .   @j
-        .  D@c .  .  D@j @j
-        .  .   #  #  .   #
-        @c .   #  .  .   .
-      `,
-      difficulty: 4,
-      note: "seq F2/4 — o rebite decide a família. Quatro famílias e cinco rochas. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.trial.11', {
-      grid: `
-        @b .  .   @b #  .
-        .  .  .   .  .  @b
-        .  @a .   .  .  @a
-        #  .  .   .  .  .
-        .  .  D@c .  @j D@j
-        @a @c @c  .  .  @j
-      `,
-      difficulty: 6,
-      note: "seq F3/4 — o rebite decide a família. Quatro famílias e duas rochas. Ahá: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.trial.12', {
-      grid: `
-        D@c . @b .  .  @a
-        @c  . .  .  @j @j
-        .   . .  @a .  .
-        .   # .  .  #  .
-        .   . .  .  @b .
-        @b  # #  .  .  D@a
-      `,
+      target: '01110/01011/11001/10011/10110',
+      targetDisplay: 'world',
       difficulty: 8,
-      note: "seq F4/4 — o rebite decide a família. Quatro famílias e quatro rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
-    }),
-  ],
-  mastery: [
-    puzzle('kinship.mastery.1', {
-      grid: `
-        .   @a .  D@i @i .  @a
-        .   .  .  .   .  .  .
-        D@c .  .  .   .  .  .
-        .   @c #  @b  .  .  .
-        .   @j @b .   .  @a .
-        #   @j #  .   .  .  .
-      `,
-      difficulty: 5,
-      note: "seq G1/4 — cor e caminho ao mesmo tempo. Cinco famílias e três rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.mastery.2', {
-      grid: `
-        @c .   @c .  . #   .
-        @a .   .  .  # .   .
-        .  @b  #  .  . @j  .
-        .  L@b .  .  . @i  @j
-        .  .   @b .  . L@i .
-        .  .   .  @a . .   .
-      `,
-      difficulty: 5,
-      note: "seq G2/4 — cor e caminho ao mesmo tempo. Cinco famílias e três rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.mastery.3', {
-      grid: `
-        .  .  #  @c @i @i .
-        @b .  #  .  @c @c .
-        .  .  @b #  .  @a @j
-        .  @a .  .  .  .  @j
-        .  .  .  .  .  .  @j
-        .  .  @b .  @a .  #
-      `,
-      difficulty: 7,
-      note: "seq G3/4 — cor e caminho ao mesmo tempo. Cinco famílias e quatro rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; (4 \"e se?\" no caminho).",
-    }),
-    puzzle('kinship.mastery.4', {
-      grid: `
-        @v .  .  @i @i .  @j
-        .  @c .  @i .  #  .
-        @v .  @c .  .  .  @j
-        .  .  @c .  @b @a .
-        .  .  .  .  .  .  .
-        .  @a @b .  .  .  .
-      `,
-      difficulty: 9,
-      note: "seq G4/4 — cor e caminho ao mesmo tempo. Seis famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; (um \"e se?\" no caminho).",
-    }),
-    puzzle('kinship.mastery.5', {
-      grid: `
-        .  .   #  @j .  L@j .
-        .  .   .  @j .  .   .
-        @v L@v .  .  #  .   .
-        @b .   @c @a .  .   .
-        .  .   .  .  .  .   .
-        @i @b  .  .  @c .   #
-        @i .   .  .  .  .   @a
-      `,
-      difficulty: 7,
-      note: "seq H1/4 — seis famílias num bosque apertado. Seis famílias e três rochas. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; (2 \"e se?\" no caminho).",
-    }),
-    puzzle('kinship.mastery.6', {
-      grid: `
-        .  @a .  .  @c .  @c
-        .  .  @j .  .  @v .
-        .  @a .  @c #  @v .
-        @a .  .  @j .  .  .
-        .  @i .  @b @j #  .
-        @i .  .  .  #  .  .
-        .  @b .  .  #  .  .
-      `,
-      difficulty: 7,
-      note: "seq H2/4 — seis famílias num bosque apertado. Seis famílias e quatro rochas. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro.",
-    }),
-    puzzle('kinship.mastery.7', {
-      grid: `
-        @i .  .  .  @a .  .
-        .  @i @a .  .  .  #
-        @i @c @b .  @b .  @j
-        @c .  .  #  .  @a .
-        .  .  .  .  .  #  .
-        .  .  @c @b @v #  .
-        .  .  .  @v @v .  @j
-      `,
-      difficulty: 8,
-      note: "seq H3/4 — seis famílias num bosque apertado. Seis famílias e quatro rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.mastery.8', {
-      grid: `
-        .  .  .  @a @j @j #
-        @b .  .  .  .  @j .
-        .  .  .  .  .  .  .
-        .  @b @v .  .  .  @i
-        #  @v @v @b .  #  @i
-        .  #  @c .  .  .  @a
-        #  .  .  @c .  #  .
-      `,
-      difficulty: 9,
-      note: "seq H4/4 — seis famílias num bosque apertado. Seis famílias e seis rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
+      note: 'A neblina rasteira é mais rala onde corre água por baixo — o caminho.',
     }),
   ],
   heart: [
     puzzle('kinship.heart.1', {
       grid: `
-        .  .   .  .  .  @c .
-        .  L@a .  .  #  .  @c
-        .  .   .  @i @i .  .
-        .  .   .  .  @i #  @c
-        @a .   @b .  @j .  L@j
-        .  .   .  .  .  .  #
-        #  .   @a .  .  @b #
+        .  wa .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      difficulty: 6,
-      note: "Obra-prima 1/6. Cinco famílias e cinco rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
+      target: '110111/101101/101001/100111/100100/111100',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'Coração: pedras no riacho, e formigas atravessando pelas firmes — só até a metade.',
     }),
     puzzle('kinship.heart.2', {
       grid: `
-        .  #  #  . @a # .
-        @j @j .  . .  . .
-        .  @b .  . @i . .
-        .  .  .  . @i . .
-        .  @a .  . .  . .
-        @b .  .  . @c . @a
-        .  .  @b . @c . @c
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  wa .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      difficulty: 6,
-      note: "Obra-prima 2/6. Cinco famílias e três rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; (3 \"e se?\" no caminho).",
+      target: '001000/111000/100111/110101/011001/001111',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'Coração: o esquilo só corre quando os pássaros estão calmos — e eles só ficam calmos se você está longe.',
     }),
     puzzle('kinship.heart.3', {
       grid: `
-        @a .  .  .  .   @j  .
-        .  .  .  .  @a  .   .
-        .  .  .  .  .   D@j .
-        .  .  .  @b .   .   .
-        .  #  .  .  D@b .   #
-        @c .  .  .  .   .   @b
-        .  @c @a .  @i  @i  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  wa .
+        .  .  .  .  .  wa
+        .  .  .  .  .  .
       `,
-      difficulty: 6,
-      note: "Obra-prima 3/6. Cinco famílias e duas rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
+      target: '111000/101100/100100/110110/011001/001111',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'Coração: sapos coaxando dentro da neblina.',
     }),
     puzzle('kinship.heart.4', {
       grid: `
-        .  .  .  @j  . . @j
-        .  .  .  D@b # . .
-        .  .  .  .   # . .
-        .  @b .  @c  . . D@c
-        .  .  @c .   # . .
-        .  @a .  .   . . @a
-        @i @i .  @a  . . .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
       `,
-      difficulty: 7,
-      note: "Obra-prima 4/6. Cinco famílias e três rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
+      target: '111100/100110/100011/101101/100101/111101',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: vaga-lumes sobre as poças, e pingos que caem só em algumas.',
     }),
     puzzle('kinship.heart.5', {
       grid: `
-        @b .   .  .  L@c #  @a
-        .  L@b .  .  .   .  .
-        .  .   .  @c #   .  .
-        @b .   .  .  .   .  .
-        .  .   .  .  @i  .  .
-        #  #   .  @a @i  @i .
-        @j .   @j @j .   .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      difficulty: 7,
-      note: "Obra-prima 5/6. Cinco famílias e quatro rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas.",
-    }),
-    puzzle('kinship.heart.6', {
-      grid: `
-        .  .  @b .  .  .  @a
-        .  .  .  .  @b .  .
-        .  .  .  @c .  .  .
-        @b @j .  .  .  @c .
-        .  @i .  .  .  .  .
-        @i .  .  @j @a .  .
-        @i .  .  .  #  .  .
-      `,
-      difficulty: 8,
-      note: "Obra-prima 6/6. Cinco famílias e uma rocha. Ahá: um gargalo: o único caminho que liga as gemas; (um \"e se?\" no caminho).",
+      target: '111000/101000/100111/100101/101100/111000',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: o bando mostra a primeira metade; as árvores inclinadas, a partir do outro poço, a outra.',
     }),
   ],
   secret: [],
-  // </gen>
 };
 
 export default P;
+
+/** What each panel lets you see (for the world builder): '.' visible, '?' hidden. */
+export const GROVE_SEEN: Record<string, string> = {};

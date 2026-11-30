@@ -7,6 +7,7 @@ import { PanelView, type PanelOptions } from './panelView';
 import { check, geometryOf } from './rules';
 import { initialState, isPressable, pressSet } from './board';
 import type { PuzzleDef } from './types';
+import { solve } from './solver';
 import type { AreaId } from '../data/areas';
 import { audio } from '../audio';
 
@@ -94,6 +95,15 @@ export class Panel {
   }
 
   load(stateStr: string | undefined, solved: boolean) {
+    if (!(stateStr && stateStr.length === this.state.length) && solved) {
+      // (solved, but its drawing was not kept — the panel changed since: show an answer)
+      const t = this.def.target?.replace(/\//g, '');
+      if (t && t.length === this.state.length) stateStr = t.replace(/[^1]/g, '0');
+      else {
+        const r = solve(this.def, { maxSolutions: 1, maxNodes: 20000, timeLimitMs: 200 });
+        if (r.solutions[0]) stateStr = Array.from(r.solutions[0], (v) => (v ? '1' : '0')).join('');
+      }
+    }
     if (stateStr && stateStr.length === this.state.length) {
       for (let i = 0; i < this.state.length; i++) {
         const c = this.def.cells[i];

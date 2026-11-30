@@ -86,6 +86,8 @@ export interface AudioAPI {
   /** Target levels 0..1 for each ambience layer (missing layers fade to 0). Smoothly crossfaded. */
   setAmbience(levels: Partial<Record<AmbienceLayer, number>>): void;
   setListener(x: number, y: number, z: number, fx: number, fy: number, fz: number): void;
+  /** A short sound from a point in the world (a frog's croak, a splash). */
+  soundAt(kind: 'frog' | 'splash', x: number, y: number, z: number): void;
   /** Looping positional source (waterfall, windmill, fountain, brook, surf, crystal hum). */
   addSource(kind: 'waterfall' | 'windmill' | 'fountain' | 'brook' | 'surf' | 'crystal' | 'fire', x: number, y: number, z: number, radius: number): SpatialHandle;
 }

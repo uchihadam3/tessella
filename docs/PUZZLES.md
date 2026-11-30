@@ -24,24 +24,24 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| prologue.cave.1 | 1×1 | Placa | 1 | 1 | Primeira luz: clicar no ladrilho acende; o selo confirma. |
-| prologue.cave.2 | 3×1 | Placa | 1 | 1 | Só o que a placa mostra: acender demais também é errar. |
-| prologue.cave.3 | 3×2 | Placa | 1 | 1 | Rebites não mudam — e fazem parte do desenho. |
-| prologue.cave.4 | 3×3 | Placa | 1 | 1 | Buracos não têm ladrilho: o desenho contorna o vazio. |
-| prologue.cave.5 | 3×3 | Placa | 1 | 1 | Não há placa: a luz que entra pela janela desenha a resposta no chão. |
+| prologue.cave.1 | 3×1 | well | 1 | 1 | Dois poços: acender o que os liga. |
+| prologue.cave.2 | 3×3 | well | 3+ | 1 | Vários jeitos de ligar — qualquer um serve, desde que seja um caminho fino que não encosta em si mesmo. |
+| prologue.cave.3 | 3×3 | well | 1 | 1 | Buracos não têm ladrilho: o caminho dá a volta. |
+| prologue.cave.4 | 3×3 | well | 1 | 1 | Cada cor com o seu par; dois caminhos não podem se encostar. |
+| prologue.cave.5 | 3×3 | well + Placa | 1 | 1 | O mesmo painel de antes — mas agora a luz que entra pela janela desenha no chão o caminho que vale. |
 
 ### shore
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| prologue.shore.1 | 4×4 | Placa | 1 | 1 | O círculo de pedras de pé na praia é o desenho. |
+| prologue.shore.1 | 4×4 | well + Placa | 1 | 1 | As pedras de pé na praia, vistas do painel como um mapa, são o caminho. |
 
 ### gate
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| prologue.gate.1 | 3×3 | Placa | 1 | 1 | A placa mostra só as bordas: a luz preenche o que a linha cerca. |
-| prologue.gate.2 | 4×4 | Placa | 1 | 1 | Bordas por dentro e por fora: um anel, não um bloco. |
+| prologue.gate.1 | 4×4 | well | 3+ | 2 | Dois pares, e o meio esburacado: cada um tem que achar a sua volta sem encostar no outro. |
+| prologue.gate.2 | 4×4 | well | 1 | 2 | Um corredor entre buracos: só há um jeito de passar. |
 
 ### secret
 
@@ -61,90 +61,46 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## O Bosque Outonal — Afinidade (58)
+## O Bosque Outonal — A vida do bosque (19)
 
-### intro
-
-| id | tamanho | linguagens | soluções | dif. | percepção |
-|---|---|---|---|---|---|
-| kinship.intro.1 | 2×1 | Afinidade | 1~ | 1 | Cores diferentes não podem dividir a mesma região: separar. |
-| kinship.intro.2 | 3×1 | Afinidade | 1~ | 1 | Duas âmbar juntas e uma azul: a azul fica do outro lado (luz e sombra). |
-| kinship.intro.3 | 3×1 | Afinidade | 1~ | 1 | A azul tem companhia; a âmbar fica do outro lado. |
-| kinship.intro.4 | 4×1 | Afinidade | 1~ | 1 | O meio une as âmbar; a azul fica de fora. |
-| kinship.intro.5 | 4×1 | Afinidade | 1~ | 1 | Do outro lado: o meio une as âmbar. |
-| kinship.intro.6 | 3×1 | Afinidade | 1 | 3 | Cores iguais precisam estar juntas: unir pela luz. |
-| kinship.intro.7 | 3×1 | Afinidade | 1 | 1 | O rebite acende a âmbar: a família inteira vem para a luz, pelo meio. |
-| kinship.intro.8 | 4×1 | Afinidade | 1 | 1 | O rebite escuro une as âmbar na sombra; a azul vai para a luz. |
-| kinship.intro.9 | 4×1 | Afinidade | 1 | 1 | A azul presa na sombra: as âmbar vão juntas para a luz. |
-| kinship.intro.10 | 2×2 | Afinidade | 1~ | 1 | Cada fileira é uma família: uma na luz, outra na sombra. |
-| kinship.intro.11 | 2×2 | Afinidade | 1~ | 1 | Cada coluna é uma família. |
-| kinship.intro.12 | 2×2 | Afinidade | 1~ | 1 | As âmbar se unem dando a volta pelo canto livre. |
-| kinship.intro.13 | 3×2 | Afinidade | 1 | 1 | A azul está no caminho: as âmbar se unem pela fileira acesa de baixo. |
-| kinship.intro.14 | 3×2 | Afinidade | 1~ | 4 | Uma família na luz, a outra na sombra. |
-| kinship.intro.15 | 3×2 | Afinidade | 1 | 1 | O buraco não deixa passar: as âmbar se unem por baixo. |
-| kinship.intro.16 | 3×1 | Afinidade | 1~ | 1 | Três cores: as pontas acesas são regiões diferentes, porque não se tocam. |
-| kinship.intro.17 | 5×1 | Afinidade | 1 | 1 | A âmbar se une pela luz; entre ela e a azul abre-se um fosso de sombra. |
-| kinship.intro.18 | 3×3 | Afinidade | 1 | 4 | Duas famílias acesas não podem se tocar: entre elas abre-se um fosso de sombra — e é ali que mora a terceira. |
-| kinship.intro.19 | 3×3 | Afinidade | 1 | 4 | Uma corrente: o rebite acende a âmbar; a carmim encosta nela e vira sombra; a azul encosta na carmim e só pode ser luz — e o meio vira fosso. |
-| kinship.intro.20 | 4×4 | Afinidade | 3+ | 3 | Portão: o rebite apaga a azul, e suas gemas só se unem pela base; a âmbar, encostada nela, vira luz — e a carmim, encostada na âmbar, sombra. |
-
-### practice
+### leaves
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| kinship.practice.1 | 5×5 | Afinidade | 3+~ | 4 | seq A1/4 — quem é luz e quem é sombra. Três famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.practice.2 | 5×5 | Afinidade | 3+~ | 4 | seq A2/4 — quem é luz e quem é sombra. Três famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.practice.3 | 5×5 | Afinidade | 3+~ | 5 | seq A3/4 — quem é luz e quem é sombra. Três famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.practice.4 | 5×5 | Afinidade | 3+~ | 6 | seq A4/4 — quem é luz e quem é sombra. Três famílias e duas rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; (um "e se?" no caminho). |
-| kinship.practice.5 | 5×5 | Afinidade | 3+~ | 3 | seq B1/4 — o gargalo entre as gemas. Três famílias. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.practice.6 | 5×5 | Afinidade | 3+~ | 3 | seq B2/4 — o gargalo entre as gemas. Três famílias. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.practice.7 | 5×5 | Afinidade | 3+~ | 6 | seq B3/4 — o gargalo entre as gemas. Três famílias e quatro rochas. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.practice.8 | 5×5 | Afinidade | 3+~ | 6 | seq B4/4 — o gargalo entre as gemas. Quatro famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.practice.9 | 5×5 | Afinidade | 3+~ | 3 | seq C1/4 — duas famílias na mesma luz precisam de um fosso. Três famílias. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.practice.10 | 5×5 | Afinidade | 3+~ | 3 | seq C2/4 — duas famílias na mesma luz precisam de um fosso. Três famílias e três rochas. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.practice.11 | 5×5 | Afinidade | 3+~ | 4 | seq C3/4 — duas famílias na mesma luz precisam de um fosso. Três famílias e cinco rochas. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.practice.12 | 5×5 | Afinidade | 3+~ | 6 | seq C4/4 — duas famílias na mesma luz precisam de um fosso. Quatro famílias e duas rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
+| kinship.leaves.1 | 4×4 | well + Placa | 1 | 2 | Num piso de pedra com os dois poços, o vento juntou as folhas vermelhas só nas casas do caminho. |
+| kinship.leaves.2 | 4×4 | well + Placa | 1 | 2 | Num tapete de musgo entre dois tocos, os cogumelos nascem só nas casas do caminho. |
+| kinship.leaves.3 | 4×4 | well + Placa | 1 | 3 | Pássaros pousados nos mourões do caminho — e eles voam se você chega perto: olhar de longe. |
 
-### trial
+### brook
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| kinship.trial.1 | 5×5 | Afinidade | 3+ | 4 | seq D1/4 — decidir a cor de cinco famílias. Quatro famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; (um "e se?" no caminho). |
-| kinship.trial.2 | 6×6 | Afinidade | 3+~ | 6 | seq D2/4 — decidir a cor de cinco famílias. Quatro famílias e três rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.trial.3 | 6×6 | Afinidade | 3+ | 7 | seq D3/4 — decidir a cor de cinco famílias. Quatro famílias e cinco rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.trial.4 | 6×6 | Afinidade | 3+ | 8 | seq D4/4 — decidir a cor de cinco famílias. Quatro famílias. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.trial.5 | 6×6 | Afinidade | 3+ | 4 | seq E1/4 — gargalos em cadeia. Quatro famílias e duas rochas. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.trial.6 | 6×6 | Afinidade | 3+~ | 5 | seq E2/4 — gargalos em cadeia. Cinco famílias e quatro rochas. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.trial.7 | 6×6 | Afinidade | 3+~ | 7 | seq E3/4 — gargalos em cadeia. Cinco famílias e duas rochas. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro. |
-| kinship.trial.8 | 6×6 | Afinidade | 3+~ | 7 | seq E4/4 — gargalos em cadeia. Quatro famílias e duas rochas. Ahá: um gargalo: o único caminho que liga as gemas; (5 "e se?" no caminho). |
-| kinship.trial.9 | 6×6 | Afinidade | 3+ | 3 | seq F1/4 — o rebite decide a família. Cinco famílias e quatro rochas. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.trial.10 | 6×6 | Afinidade | 3+ | 4 | seq F2/4 — o rebite decide a família. Quatro famílias e cinco rochas. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.trial.11 | 6×6 | Afinidade | 3+ | 6 | seq F3/4 — o rebite decide a família. Quatro famílias e duas rochas. Ahá: um gargalo: o único caminho que liga as gemas. |
-| kinship.trial.12 | 6×6 | Afinidade | 3+ | 8 | seq F4/4 — o rebite decide a família. Quatro famílias e quatro rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
+| kinship.brook.1 | 5×5 | well + Placa | 1 | 4 | Pedras para atravessar o riacho: as do caminho são firmes; as outras afundam e te jogam na água. |
+| kinship.brook.2 | 5×5 | well + Placa | 1 | 5 | Uma trilha de formigas, minúsculas, de um formigueiro ao outro pelas lajes — só quem olha para o chão vê. |
+| kinship.brook.3 | 5×5 | well + Placa | 1 | 5 | Num bosque plantado em fileiras, só as árvores do caminho estão soltando folhas — no meio das folhas que caem por todo lado. |
+| kinship.brook.4 | 5×5 | well + Placa | 1 | 5 | Árvores inclinadas: cada uma do caminho se inclina para a próxima. Seguir as inclinações de um poço ao outro. |
+| kinship.brook.5 | 5×5 | well + Placa | 1 | 6 | De tempos em tempos, um esquilo corre de uma toca à outra pulando de toco em toco. |
+| kinship.brook.6 | 5×5 | well + Placa | 1 | 6 | Vaga-lumes piscam, raros, sobre as moitas do caminho. |
 
-### mastery
+### oak
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| kinship.mastery.1 | 7×6 | Afinidade | 3+ | 5 | seq G1/4 — cor e caminho ao mesmo tempo. Cinco famílias e três rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.mastery.2 | 7×6 | Afinidade | 3+ | 5 | seq G2/4 — cor e caminho ao mesmo tempo. Cinco famílias e três rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.mastery.3 | 7×6 | Afinidade | 3+~ | 7 | seq G3/4 — cor e caminho ao mesmo tempo. Cinco famílias e quatro rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; (4 "e se?" no caminho). |
-| kinship.mastery.4 | 7×6 | Afinidade | 3+~ | 9 | seq G4/4 — cor e caminho ao mesmo tempo. Seis famílias e uma rocha. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; (um "e se?" no caminho). |
-| kinship.mastery.5 | 7×7 | Afinidade | 3+ | 7 | seq H1/4 — seis famílias num bosque apertado. Seis famílias e três rochas. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro; (2 "e se?" no caminho). |
-| kinship.mastery.6 | 7×7 | Afinidade | 3+~ | 7 | seq H2/4 — seis famílias num bosque apertado. Seis famílias e quatro rochas. Ahá: um gargalo: o único caminho que liga as gemas; depois: uma família que não consegue se unir de um lado da luz tem de estar do outro. |
-| kinship.mastery.7 | 7×7 | Afinidade | 3+~ | 8 | seq H3/4 — seis famílias num bosque apertado. Seis famílias e quatro rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.mastery.8 | 7×7 | Afinidade | 3+~ | 9 | seq H4/4 — seis famílias num bosque apertado. Seis famílias e seis rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
+| kinship.oak.1 | 5×5 | well + Placa | 1 | 7 | Sapos coaxam escondidos nas folhas de lírio do caminho — só se ouvem. |
+| kinship.oak.2 | 5×5 | well + Placa | 1 | 7 | De tempos em tempos, um bando de pássaros cruza o céu em formação: o caminho. |
+| kinship.oak.3 | 5×5 | well + Placa | 1 | 7 | Um cervo roçou a casca só das árvores do caminho, na altura dele. |
+| kinship.oak.4 | 5×5 | well + Placa | 1 | 8 | Pingos da copa caem só em algumas poças e fazem ondinhas. |
+| kinship.oak.5 | 5×5 | well + Placa | 1 | 8 | A neblina rasteira é mais rala onde corre água por baixo — o caminho. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| kinship.heart.1 | 7×7 | Afinidade | 3+ | 6 | Obra-prima 1/6. Cinco famílias e cinco rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.heart.2 | 7×7 | Afinidade | 3+~ | 6 | Obra-prima 2/6. Cinco famílias e três rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; (3 "e se?" no caminho). |
-| kinship.heart.3 | 7×7 | Afinidade | 3+ | 6 | Obra-prima 3/6. Cinco famílias e duas rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.heart.4 | 7×7 | Afinidade | 3+ | 7 | Obra-prima 4/6. Cinco famílias e três rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.heart.5 | 7×7 | Afinidade | 3+ | 7 | Obra-prima 5/6. Cinco famílias e quatro rochas. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas. |
-| kinship.heart.6 | 7×7 | Afinidade | 3+~ | 8 | Obra-prima 6/6. Cinco famílias e uma rocha. Ahá: um gargalo: o único caminho que liga as gemas; (um "e se?" no caminho). |
+| kinship.heart.1 | 6×6 | well + Placa | 1 | 9 | Coração: pedras no riacho, e formigas atravessando pelas firmes — só até a metade. |
+| kinship.heart.2 | 6×6 | well + Placa | 1 | 9 | Coração: o esquilo só corre quando os pássaros estão calmos — e eles só ficam calmos se você está longe. |
+| kinship.heart.3 | 6×6 | well + Placa | 1 | 9 | Coração: sapos coaxando dentro da neblina. |
+| kinship.heart.4 | 6×6 | well + Placa | 1 | 10 | Coração: vaga-lumes sobre as poças, e pingos que caem só em algumas. |
+| kinship.heart.5 | 6×6 | well + Placa | 1 | 10 | Coração: o bando mostra a primeira metade; as árvores inclinadas, a partir do outro poço, a outra. |
 
 ### secret
 

@@ -104,9 +104,14 @@ export const AREAS: AreaSpec[] = [
   },
   {
     id: 'contour', number: 4, name: { pt: 'O Jardim de Sebes', en: 'The Hedge Garden' },
-    rule: { pt: 'Contorno', en: 'Contour' }, glyph: 'contour',
+    rule: { pt: 'Ler o jardim', en: 'Reading the garden' }, glyph: 'contour',
     lit: '#56e3a4', accent: '#2f9d6b', anchor: [-141, 169], totem: true,
-    groups: OPEN_GROUPS('count glowing sides; outside is dark', 'chains of deduction', 'sparse clues', 'mastery'),
+    groups: [
+      { key: 'beds', count: 3, role: 'shown openly: a low hedge from fountain to fountain; every bed with its piece of hedge (one whole hedge joins them); two flower parterres, mirrored, differing on the path' },
+      { key: 'parterre', count: 6, role: 'hedge beds grown over (deduce); pieces raked in a dry garden; twin parterres a quarter turned, far apart; a knot garden; twins with urns; a bigger hedge bed with dead ends' },
+      { key: 'mirante', count: 5, role: 'read from the raised walk: a tall knot; a parterre walled in hedge and its far mirrored twin; a dry garden with rocks; a tall knot with box balls; twins upside down with urns' },
+      { key: 'heart', count: 5, role: 'two at once: twin hedge beds each grown over somewhere else; a knot raked in gravel; big turned twins far apart with urns; the biggest knot under box balls; twin hedge beds, one walled in (seen from the raised walk)' },
+    ],
   },
   {
     id: 'mosaic', number: 5, name: { pt: 'O Templo das Areias', en: 'The Sand Temple' },

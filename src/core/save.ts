@@ -4,7 +4,7 @@
  */
 import type { AreaId } from '../data/areas';
 
-export const SAVE_VERSION = 13;
+export const SAVE_VERSION = 14;
 export const SLOT_COUNT = 3;
 const KEY = (slot: number) => `tessella.save.${slot}`;
 const LAST = 'tessella.lastSlot';
@@ -202,6 +202,15 @@ function quarryV13(d: SaveData): SaveData {
   return { ...d, panels };
 }
 
+/** version 14: the Hedge Garden became "reading the garden" (beds 3, parterre 6, mirante 5, heart 5); a finished one stays finished. */
+function gardenV14(d: SaveData): SaveData {
+  const finished = !!d.panels['contour.heart.6']?.done || !!d.panels['contour.heart.5']?.done;
+  const panels: SaveData['panels'] = {};
+  for (const [id, v] of Object.entries(d.panels)) if (!id.startsWith('contour.')) panels[id] = v;
+  if (finished) for (const [g, n] of Object.entries({ beds: 3, parterre: 6, mirante: 5, heart: 5 })) for (let i = 1; i <= n; i++) panels[`contour.${g}.${i}`] = { done: 1 };
+  return { ...d, panels };
+}
+
 function migrate(d: SaveData): SaveData {
   if (d.version < 2) d = { ...migrateV2(d), version: 2 };
   if (d.version < 3) d = { ...remap(d, INTRO_V3), version: 3 };
@@ -215,6 +224,7 @@ function migrate(d: SaveData): SaveData {
   if (d.version < 11) d = { ...groveV11(prologueV11(d)), version: 11 };
   if (d.version < 12) d = { ...terracesV12(d), version: 12 };
   if (d.version < 13) d = { ...quarryV13(d), version: 13 };
+  if (d.version < 14) d = { ...gardenV14(d), version: 14 };
   return d;
 }
 

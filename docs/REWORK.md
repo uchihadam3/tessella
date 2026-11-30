@@ -124,19 +124,25 @@ misturadas de dois painéis; peças no fundo do poço de água; peças pendurada
 
 ## O Jardim de Sebes — "ler o jardim" (mais difícil que a pedreira)
 
-No jardim o caminho não aparece nem em peças nem em números: está **na lógica do jardim**, e cada
-canteiro pede um jeito de ler.
+No jardim o caminho não aparece nem em peças nem em números: está **no desenho do próprio jardim**, e
+cada canteiro pede um jeito de ler. Três jeitos, cada um conferido para dar uma resposta só
+(`tools/build-garden.ts`):
 
-- *Flores-cano*: cada flor diz por onde o caminho passa por ela — vermelha em linha reta de frente,
-  amarela em linha reta de lado, e quatro cores para as quatro curvas. Fora do caminho as flores
-  são das mesmas cores, soltas: só uma corrente de flores liga um poço ao outro.
-- *Os sete erros*: dois canteiros iguais, um espelho do outro — o caminho são as casas onde eles
-  diferem (de longe parecem idênticos).
-- *O nó*: num jardim de nós, várias fitas de sebe se cruzam por cima e por baixo; o caminho é a fita
-  que sai de um poço e chega ao outro.
-- *A trepadeira*: na treliça coberta de trepadeiras emaranhadas, a de flor branca vai de um vaso ao
-  outro.
+- *Pedaços de sebe*: todo canteiro de um parterre tem um pedaço de sebe baixa — reto, dobrado, ou uma
+  ponta com uma bola podada. Os do caminho se juntam numa sebe só, de um chafariz ao outro; os outros
+  estão soltos. Onde o jardineiro deixou crescer (uma moita), deduzir o que há por baixo. No jardim
+  seco, os mesmos pedaços estão riscados a ancinho no cascalho, e as pedras escondem alguns.
+- *O nó*: no jardim de nós, fitas de sebe se cruzam (uma passa, a outra é cortada); o caminho é a fita
+  que sai de um chafariz e chega ao outro. Os nós altos só se leem do alto do mirante; bolas de buxo
+  escondem alguns cruzamentos.
+- *Os gêmeos*: dois parterres de flores, um feito do outro (espelhado, girado de um quarto, de cabeça
+  para baixo), às vezes longe um do outro: o caminho é onde diferem. Vasos de pedra tapam canteiros —
+  outros em cada cópia — e o que fica tapado nos dois se deduz.
 
-**Ensino:** flores abertas só no caminho; flores-cano com poucas soltas; os sete erros pequenos.
-**Escondidos e coração:** os mesmos jeitos de ler, maiores, com partes murchas, com cópias giradas
-em vez de espelhadas, com mais fitas e mais trepadeiras — e dois juntos no coração.
+**Ensino:** a sebe de chafariz a chafariz (às claras); todos os canteiros com pedaço; dois parterres
+espelhados. **Escondidos:** sebes crescidas; o jardim seco; gêmeos girados nas pontas da alameda; o
+nó; gêmeos com vasos; sebes maiores. **Do mirante:** nó alto; um gêmeo murado de sebe alta (só se vê
+de cima) e o outro longe; jardim seco com pedras; nó com bolas de buxo; gêmeos de cabeça para baixo.
+**Coração (dois de uma vez):** dois canteiros de sebe gêmeos, cada um crescido num lugar (o que um
+esconde o outro mostra); um nó riscado no cascalho; gêmeos grandes girados e longe, cheios de vasos;
+o maior nó sob bolas de buxo; sebes gêmeas, uma murada (vista do mirante).

@@ -18,6 +18,8 @@ import { DESERT_SEEN } from '../../data/puzzles/mosaic';
 import { fieldStation } from './terraces';
 import { socketStation, piecesStation, placePieces, railsStation, crane, pit } from './quarry';
 import { TERRACES_SEEN } from '../../data/puzzles/measure';
+import { bedStation, twinStation, mirante } from './garden';
+import { GARDEN_SEEN_LAYOUT } from '../../data/puzzles/contour';
 import { leavesStation, mushroomStation, birdsStation, stonesStation, antsStation, shedStation, leanStation, squirrelStation, firefliesStation, frogsStation, flockStation, flock, barkStation, dripsStation, dripsAndFliesStation, fogStation } from './grove';
 
 // ───────────────────────── station helpers ─────────────────────────
@@ -418,67 +420,89 @@ export function buildContour(world: World, pm: PanelManager): AreaCtx {
   const stone = mat('contourStone', { color: '#e8e2d6', roughness: 0.8, detail: 0.15, scale: 1.4 });
   a.frame = stone;
   const ax = axes('contour');
+  const L = (fw: number, side: number) => ax.at(fw, side);
+  const F = { x: ax.f.x, z: ax.f.z }, nF = { x: -ax.f.x, z: -ax.f.z }, R = { x: ax.r.x, z: ax.r.z }, nR = { x: -ax.r.x, z: -ax.r.z };
   const gp = ax.at(-44, 0);
-  const gate = gateway(a, gp.x, gp.z, ax.ang, 4.2, 6.0, stone, M.iron());
+  gateway(a, gp.x, gp.z, ax.ang, 4.2, 6.0, stone, M.iron(), false);
   // hedge wall along the garden front (with the gate opening)
   const hw = (s0: number, s1: number, fw: number, h = 2.4) => {
     const p0 = ax.at(fw, s0), p1 = ax.at(fw, s1);
     const y = Math.min(a.y(p0.x, p0.z), a.y(p1.x, p1.z));
     wall(b, hedge, p0.x, p0.z, p1.x, p1.z, y - 0.3, h, 1.4);
   };
-  hw(-34, -3.2, -44);
-  hw(3.2, 34, -44);
-  const ip = ax.at(-52, 0);
-  const intro = introRows(a, ax, ip);
-  // gravel avenue + parterres (low hedges in a geometric pattern)
+  hw(-40, -3.2, -44);
+  hw(3.2, 40, -44);
+  // the gravel avenue up the middle, and the cross avenue
   const g0 = ax.at(-10, 0);
-  floorSlab(b, white, g0.x, a.y(g0.x, g0.z) + 0.05, g0.z, 8, 64, -ax.ang + Math.PI / 2, 0.3, 'gravel');
-  for (const side of [-1, 1]) {
-    for (let k = 0; k < 3; k++) {
-      const c = ax.at(-30 + k * 16, side * 14);
-      const y = a.y(c.x, c.z);
-      for (let e = 0; e < 4; e++) {
-        const ang = ax.ang + (e * Math.PI) / 2;
-        const p0 = { x: c.x + Math.cos(ang) * 5 - Math.sin(ang) * 5, z: c.z + Math.sin(ang) * 5 + Math.cos(ang) * 5 };
-        const p1 = { x: c.x + Math.cos(ang) * 5 + Math.sin(ang) * 5, z: c.z + Math.sin(ang) * 5 - Math.cos(ang) * 5 };
-        wall(b, hedge, p0.x, p0.z, p1.x, p1.z, y - 0.2, 0.9, 0.8);
-      }
-      world.forest.add('cypress', c.x, c.z, 0.7);
+  floorSlab(b, white, g0.x, a.y(g0.x, g0.z) + 0.04, g0.z, 5, 68, -ax.ang + Math.PI / 2, 0.3, 'gravel');
+  const g1 = ax.at(-14, 0);
+  floorSlab(b, white, g1.x, a.y(g1.x, g1.z) + 0.03, g1.z, 64, 3.6, -ax.ang + Math.PI / 2, 0.3, 'gravel');
+  const lay = (id: string) => GARDEN_SEEN_LAYOUT[id];
+  const one = (id: string) => lay(id).split(';')[0];
+  // ── shown openly: what the garden does ──
+  const bd = a.group('beds');
+  const beds = [
+    bedStation(a, bd[0], 'beds', L(-35.6, -4.2), nF, L(-34, -8), F, { kind: 'hedge', lay: one(bd[0].id), cs: 1.1 }),
+    bedStation(a, bd[1], 'beds', L(-35.6, 4.2), nF, L(-34, 8), F, { kind: 'hedge', lay: one(bd[1].id), cs: 1.1 }),
+    twinStation(a, bd[2], 'beds', L(-29.6, -3.4), nF, L(-25.5, -8), F, { lay: lay(bd[2].id), B: L(-25.5, 8), farB: F, xf: 'mirror', cs: 1.1 }),
+  ];
+  // ── hidden: about the garden's ground ──
+  const pt = a.group('parterre');
+  const parterre = [
+    bedStation(a, pt[0], 'parterre', L(-17.5, -7.6), nF, L(-16, -12), F, { kind: 'hedge', lay: one(pt[0].id), cs: 1.1 }),
+    bedStation(a, pt[1], 'parterre', L(-18, 6.4), nR, L(-16, 12.5), F, { kind: 'rake', lay: one(pt[1].id), cs: 1.25 }),
+    twinStation(a, pt[2], 'parterre', L(-16.6, -26), nF, L(-12, -32), F, { lay: lay(pt[2].id), B: L(-12, 32), farB: F, xf: 'rot90', cs: 1.0 }),
+    bedStation(a, pt[3], 'parterre', L(-5.5, -7.4), nF, L(-4, -12), F, { kind: 'knot', lay: one(pt[3].id), cs: 1.15 }),
+    twinStation(a, pt[4], 'parterre', L(-8.2, 4), nF, L(-4, 8.5), F, { lay: lay(pt[4].id), B: L(-4, 16), farB: F, xf: 'mirror', cs: 1.0 }),
+    bedStation(a, pt[5], 'parterre', L(-3.5, -21.5), nF, L(-1.5, -26), F, { kind: 'hedge', lay: one(pt[5].id), cs: 1.1 }),
+  ];
+  // the dry garden: a low wall round the raked bed, a few rocks outside it
+  {
+    const c = L(-16, 12.5), half = 4.6;
+    const yy = a.y(c.x, c.z);
+    for (const [s0, s1] of [[[-half, -half], [-half, half]], [[half, -half], [half, half]], [[-half, half], [half, half]]] as [number, number][][]) {
+      const p0 = L(-16 + s0[0], 12.5 + s0[1]), p1 = L(-16 + s1[0], 12.5 + s1[1]);
+      wall(b, stone, p0.x, p0.z, p1.x, p1.z, yy - 0.2, 0.9, 0.4, { cap: stone });
     }
   }
-  // practice: inside a small maze of hedges
-  const pr = ax.at(-14, 14);
-  const practice = row(a, a.group('practice'), 'practice', pr.x, pr.z, ax.ang, 3.6, pr.x - ax.r.x * 6, pr.z - ax.r.z * 6);
-  // fountain (trial ring)
-  const fp = ax.at(6, -8);
-  const fy = a.y(fp.x, fp.z);
-  b.batch.add(G.cyl(4.6, 4.9, 0.8, 40), stone, mtx(fp.x, fy + 0.4, fp.z));
-  b.col.addBlocker({ x: fp.x, z: fp.z, r: 4.7, y0: fy - 1, y1: fy + 0.8 });
-  b.batch.add(G.cyl(0.6, 0.9, 2.2, 16), stone, mtx(fp.x, fy + 1.1, fp.z));
-  b.batch.add(G.cyl(1.8, 0.4, 0.4, 24), stone, mtx(fp.x, fy + 2.3, fp.z));
-  const water = new THREE.Mesh(new THREE.CircleGeometry(4.3, 40), new THREE.MeshStandardMaterial({ color: '#6cc6d8', roughness: 0.05, metalness: 0.3 }));
-  water.rotation.x = -Math.PI / 2;
-  water.position.set(fp.x, fy + 0.7, fp.z);
-  a.dynamic.add(water);
-  audio.addSource('fountain', fp.x, fy + 1.2, fp.z, 26);
-  const trial = arc(a, a.group('trial'), 'trial', fp.x, fp.z, 8.2, ax.ang + Math.PI * 0.2, ax.ang + Math.PI * 0.8, true);
-  // gazebo (heart)
-  const hp = ax.at(26, 4);
+  // ── from the raised walk (the panels stand on it) ──
+  const MC = L(14, 0), MH = 5.6, MS = 10;
+  mirante(a, MC, nF, MH, MS);
+  const top = a.y(MC.x, MC.z) - 0.2 + MH + 0.2;
+  const onTop = (fw: number, side: number) => L(14 + fw, side);
+  const mr = a.group('mirante');
+  const mir = [
+    bedStation(a, mr[0], 'mirante', onTop(-1.5, -3.6), R, L(14, -13.5), F, { kind: 'knot', lay: one(mr[0].id), cs: 1.3, tall: true }),
+    twinStation(a, mr[1], 'mirante', onTop(1.5, 3.6), nR, L(14, 13.5), F, { lay: lay(mr[1].id), B: L(-27, 25), farB: F, xf: 'mirror', cs: 1.05, hidden: 'A' }),
+    bedStation(a, mr[2], 'mirante', onTop(3.6, -1.5), nF, L(27.5, -9), F, { kind: 'rake', lay: one(mr[2].id), cs: 1.25 }),
+    bedStation(a, mr[3], 'mirante', onTop(3.6, 1.5), nF, L(27.5, 9), F, { kind: 'knot', lay: one(mr[3].id), cs: 1.3, tall: true }),
+    twinStation(a, mr[4], 'mirante', onTop(-3.4, 2.2), nR, L(1, 28), F, { lay: lay(mr[4].id), B: L(-26, -26), farB: F, xf: 'rot180', cs: 1.0 }),
+  ];
+  void top;
+  // ── heart: the gazebo, two ways at once ──
+  const hp = ax.at(44, 0);
   const hy = a.y(hp.x, hp.z) + 0.5;
-  b.batch.add(G.cyl(8, 8.4, 1.0, 40), stone, mtx(hp.x, hy - 0.5, hp.z));
-  b.col.addFloor({ x: hp.x, z: hp.z, r: 8, top: hy, bottom: hy - 2 });
+  b.batch.add(G.cyl(7, 7.4, 1.0, 40), stone, mtx(hp.x, hy - 0.5, hp.z));
+  b.col.addFloor({ x: hp.x, z: hp.z, r: 7, top: hy, bottom: hy - 2 });
   for (let i = 0; i < 8; i++) {
-    const ang = (i / 8) * Math.PI * 2;
-    column(b, stone, hp.x + Math.cos(ang) * 7.2, hy, hp.z + Math.sin(ang) * 7.2, 5, 0.26);
+    const ang = (i / 8) * Math.PI * 2 + Math.PI / 8;
+    column(b, stone, hp.x + Math.cos(ang) * 6.3, hy, hp.z + Math.sin(ang) * 6.3, 5, 0.26);
   }
-  b.batch.add(G.torus(7.2, 0.35, 48), stone, mtx(hp.x, hy + 5.1, hp.z, 0, 1, 1, 1, Math.PI / 2));
-  const dome = new THREE.SphereGeometry(7.6, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+  b.batch.add(G.torus(6.3, 0.35, 48), stone, mtx(hp.x, hy + 5.1, hp.z, 0, 1, 1, 1, Math.PI / 2));
+  const dome = new THREE.SphereGeometry(6.7, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2);
   b.batch.add(dome, M.roofTeal(), mtx(hp.x, hy + 5.2, hp.z, 0, 1, 0.45, 1));
-  a.exclude(hp.x, hp.z, 11);
-  const heart = arc(a, a.group('heart'), 'heart', hp.x, hp.z, 4.4, ax.ang + Math.PI * 0.65, ax.ang + Math.PI * 1.35, true, undefined, () => hy, 6);
+  a.exclude(hp.x, hp.z, 9);
   a.addTotem(hp.x + ax.f.x * 1.6, hp.z + ax.f.z * 1.6, hy);
-  const mastery = masteryArc(a, ax, -22, -20);
-  finishChain(a, [intro, practice, trial, mastery, heart], gate);
+  const ht = a.group('heart');
+  const onG = (fw: number, side: number) => L(44 + fw, side);
+  const heart = [
+    twinStation(a, ht[0], 'heart', onG(-2.6, -3.4), R, L(44, -17), F, { lay: lay(ht[0].id), B: L(44, 17), farB: F, xf: 'mirror', cs: 1.1, pieces: true }),
+    bedStation(a, ht[1], 'heart', onG(-4.2, 0), nF, L(29, -26), F, { kind: 'rake', lay: one(ht[1].id), cs: 1.15 }),
+    twinStation(a, ht[2], 'heart', onG(-2.6, 3.4), nR, L(2, 40), F, { lay: lay(ht[2].id), B: L(-31, -38), farB: F, xf: 'rot90', cs: 1.0 }),
+    bedStation(a, ht[3], 'heart', onG(2.6, -3.4), R, L(14, -31), F, { kind: 'knot', lay: one(ht[3].id), cs: 1.15 }),
+    twinStation(a, ht[4], 'heart', onG(2.6, 3.4), nR, L(30, 23), F, { lay: lay(ht[4].id), B: L(30, -42), farB: F, xf: 'rot90', cs: 1.05, pieces: true, hidden: 'A' }),
+  ];
+  finishChain(a, [beds, parterre, mir, heart]);
   addParticles(a, ax.A.x, ax.A.z, 40, 12, ['#ffffff', '#ffd1dc'], 'pollen');
   return a;
 }

@@ -1,641 +1,311 @@
-/** O Jardim de Sebes — Contorno: N dos 4 lados são bordas (fora e buracos contam como escuro). */
+/**
+ * O Jardim de Sebes — ler o jardim. Cada painel é um caminho de luz entre os seus dois poços; aqui ele
+ * está no desenho do próprio jardim: pedaços de sebe que se juntam, o jardim de nós, canteiros gêmeos que
+ * diferem. (gerado por tools/build-garden.ts)
+ */
 import { puzzle } from '../../puzzle/board';
 import type { AreaPuzzles } from './types';
 
 const P: AreaPuzzles = {
-  // <hand>
-  intro: [
-    puzzle('contour.intro.1', {
+  beds: [
+    puzzle('contour.beds.1', {
       grid: `
-        c4
+        .  .  .  .
+        .  .  .  wa
+        .  .  wa .
+        .  .  .  .
       `,
-      difficulty: 1,
-      note: 'Quatro lados brilhando: acender o ladrilho sozinho.',
+      target: '1111/1001/1010/1110',
+      targetDisplay: 'world',
+      difficulty: 3,
+      note: 'Num canteiro de cascalho, a sebe baixa vai de um chafariz ao outro: o desenho, às claras.',
     }),
-    puzzle('contour.intro.2', {
+    puzzle('contour.beds.2', {
       grid: `
-        c4 .
+        .  .  .  .
+        .  .  .  .
+        .  .  .  .
+        wa .  wa .
       `,
-      difficulty: 1,
-      note: 'Para manter os quatro lados, o vizinho precisa ficar escuro.',
+      target: '1110/1011/1001/1011',
+      targetDisplay: 'world',
+      difficulty: 4,
+      note: 'Agora todo canteiro tem o seu pedaço de sebe, reto ou dobrado: só uma sebe inteira liga um chafariz ao outro.',
     }),
-    puzzle('contour.intro.3', {
+    puzzle('contour.beds.3', {
       grid: `
-        c3 .
+        .  .  .  .
+        wa .  .  .
+        .  .  .  .
+        wa .  .  .
       `,
-      difficulty: 1,
-      note: 'Três lados: acesos os dois — o lado entre eles não é borda.',
-    }),
-    puzzle('contour.intro.4', {
-      grid: `
-        .  c3
-      `,
-      difficulty: 1,
-      note: 'Três lados: os dois acesos, do outro lado também.',
-    }),
-    puzzle('contour.intro.5', {
-      grid: `
-        c1 .
-      `,
-      difficulty: 1,
-      note: 'Um lado só: o ladrilho apagado, com um vizinho aceso.',
-    }),
-    puzzle('contour.intro.6', {
-      grid: `
-        c4 . c4
-      `,
-      difficulty: 1,
-      note: 'Duas ilhas acesas, separadas por um escuro.',
-    }),
-    puzzle('contour.intro.7', {
-      grid: `
-        c3 .  c3
-      `,
-      difficulty: 1,
-      note: 'As pontas com três lados: tudo aceso.',
-    }),
-    puzzle('contour.intro.8', {
-      grid: `
-        c3 c2 c3
-      `,
-      difficulty: 1,
-      note: 'No meio de três acesos, só sobram dois lados de borda.',
-    }),
-    puzzle('contour.intro.9', {
-      grid: `
-        . c2 .
-      `,
-      difficulty: 2,
-      note: 'Conta-se a borda de luz, não a luz: o próprio ladrilho pode estar apagado.',
-    }),
-    puzzle('contour.intro.10', {
-      grid: `
-        L c3 .
-      `,
-      difficulty: 1,
-      note: 'Aceso, com o rebite aceso de um lado e o escuro do outro.',
-    }),
-    puzzle('contour.intro.11', {
-      grid: `
-        D  c4 .
-      `,
-      difficulty: 1,
-      note: 'Entre o rebite escuro e o vizinho apagado: uma ilha de luz.',
-    }),
-    puzzle('contour.intro.12', {
-      grid: `
-        c4 #  c4
-      `,
-      difficulty: 1,
-      note: 'O buraco conta como escuro: duas ilhas.',
-    }),
-    puzzle('contour.intro.13', {
-      grid: `
-        c4 .
-        .  c4
-      `,
-      difficulty: 1,
-      note: 'Duas ilhas em cantos opostos.',
-    }),
-    puzzle('contour.intro.14', {
-      grid: `
-        c3 c3
-        .  .
-      `,
-      difficulty: 1,
-      note: 'Os de cima acesos; os de baixo apagados.',
-    }),
-    puzzle('contour.intro.15', {
-      grid: `
-        c2 .
-        c2 .
-      `,
-      difficulty: 1,
-      note: 'A coluna da esquerda pede luz no painel todo.',
-    }),
-    puzzle('contour.intro.16', {
-      grid: `
-        c2 c2
-        c2 c2
-      `,
-      difficulty: 1,
-      note: 'Cada canto com dois lados para fora: todos acesos.',
-    }),
-    puzzle('contour.intro.17', {
-      grid: `
-        D L  D
-        . c0 .
-        D .  D
-      `,
-      difficulty: 1,
-      note: 'Zero bordas: igual a todos os vizinhos — a luz do rebite se espalha em cruz.',
-    }),
-    puzzle('contour.intro.18', {
-      grid: `
-        c3 D  c3
-        .  #  .
-        c3 .  c3
-      `,
-      difficulty: 1,
-      note: 'Fora do painel é escuro: um canto com 3 só pode estar aceso.',
-    }),
-    puzzle('contour.intro.19', {
-      grid: `
-        .  .  c2 .
-        c1 .  c2 .
-        .  c2 c0 c2
-        .  c0 .  .
-      `,
-      difficulty: 1,
-      note: 'Uma corrente: os zeros copiam os vizinhos e cada dedução acende a próxima.',
-    }),
-    puzzle('contour.intro.20', {
-      grid: `
-        c0 c2 .  .
-        .  c3 .  c4
-        c3 .  c3 .
-        .  .  c3 .
-      `,
-      difficulty: 1,
-      note: 'Portão: o 4 é uma ilha, o zero no canto é sombra, os 3 se apoiam na borda.',
+      target: '0111/1101/0011/1110',
+      targetDisplay: 'world',
+      difficulty: 4,
+      note: 'Dois canteiros de flores, um espelho do outro: o caminho é onde eles diferem.',
     }),
   ],
-  // </hand>
-  // <gen> (generated by tools/gen-content.ts — do not edit by hand)
-  practice: [
-    puzzle('contour.practice.1', {
+  parterre: [
+    puzzle('contour.parterre.1', {
       grid: `
-        .  c0 .  . c2
-        .  .  c1 . c2
-        c0 .  .  . c1
-        .  c0 c1 . .
-        .  c1 c3 . c3
+        wa .  .  .  .
+        .  .  wa .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 3,
-      note: "seq A1/4 — o zero copia todos os vizinhos. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.2', {
-      grid: `
-        c0 .  . c0 c0
-        c1 c3 . #  .
-        .  .  # .  .
-        .  c0 . c0 c1
-        .  c1 . .  c2
-      `,
-      difficulty: 3,
-      note: "seq A2/4 — o zero copia todos os vizinhos. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.3', {
-      grid: `
-        c2 c1 .  c1 .
-        .  .  c0 .  #
-        .  c0 .  c3 c3
-        .  c0 .  .  c3
-        #  .  .  c1 .
-      `,
-      difficulty: 3,
-      note: "seq A3/4 — o zero copia todos os vizinhos. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.4', {
-      grid: `
-        .  .  c2 .  c3
-        c1 .  c2 c2 c1
-        .  c1 .  .  c1
-        c1 c0 c0 .  .
-        .  .  .  c1 c2
-      `,
-      difficulty: 4,
-      note: "seq A4/4 — o zero copia todos os vizinhos. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.5', {
-      grid: `
-        .  #  c3 .  c1
-        c1 .  c3 c2 .
-        .  .  c1 .  .
-        c3 c2 c1 c2 c3
-        .  .  .  c4 .
-      `,
-      difficulty: 3,
-      note: "seq B1/4 — o quatro é uma ilha. Uma ilha de quatro lados. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.6', {
-      grid: `
-        c4 .  c0 c2 .
-        .  c4 .  c2 .
-        c1 .  .  .  .
-        c3 c3 c3 c3 c2
-        c2 .  .  c3 .
-      `,
-      difficulty: 4,
-      note: "seq B2/4 — o quatro é uma ilha. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.7', {
-      grid: `
-        .  c2 .  .  .
-        c3 c3 .  c4 c2
-        .  .  c3 c3 .
-        c2 c1 c2 c3 .
-        .  .  .  .  c4
-      `,
-      difficulty: 3,
-      note: "seq B3/4 — o quatro é uma ilha. Uma ilha de quatro lados. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.8', {
-      grid: `
-        c2 c2 .  c2 .
-        .  .  .  c2 c3
-        .  c1 c1 c3 c1
-        c2 c4 .  .  c2
-        .  .  c3 .  .
-      `,
-      difficulty: 4,
-      note: "seq B4/4 — o quatro é uma ilha. Uma ilha de quatro lados. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.9', {
-      grid: `
-        c3 .  c1 c2 .
-        .  .  c3 .  c1
-        c1 c2 .  .  .
-        .  c0 .  c1 c1
-        c0 .  .  c2 .
-      `,
-      difficulty: 3,
-      note: "seq C1/4 — fora do painel é escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.10', {
-      grid: `
-        c0 . c3 .  .
-        c1 . c1 .  c2
-        c2 . .  .  c0
-        c2 . c3 .  c2
-        .  . c2 c2 .
-      `,
-      difficulty: 4,
-      note: "seq C2/4 — fora do painel é escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.11', {
-      grid: `
-        .  c1 .  .  c2
-        .  c0 .  .  c1
-        c1 c0 .  c1 .
-        .  .  .  .  c1
-        c3 .  c1 .  c0
-      `,
-      difficulty: 3,
-      note: "seq C3/4 — fora do painel é escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.practice.12', {
-      grid: `
-        c3 . .  c2 .
-        c1 . .  c1 c1
-        c2 . .  c4 .
-        c2 . c3 c3 c2
-        c3 . c1 .  .
-      `,
-      difficulty: 4,
-      note: "seq C4/4 — fora do painel é escuro. Uma ilha de quatro lados. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-  ],
-  trial: [
-    puzzle('contour.trial.1', {
-      grid: `
-        c0 .  #  c0 .  c3
-        .  c0 .  .  c1 .
-        c0 c0 .  #  c2 c2
-        .  .  c2 .  .  .
-        c2 .  c1 .  c2 .
-        c2 .  .  c2 c0 .
-      `,
-      difficulty: 4,
-      note: "seq D1/4 — \"e se?\" de um passo. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.trial.2', {
-      grid: `
-        .  .  .  .  #  c1
-        c2 c3 c2 c0 .  c2
-        c3 c1 #  .  .  c2
-        .  c1 c1 .  c2 .
-        .  .  .  .  c4 c1
-        c4 .  .  c3 .  .
-      `,
-      difficulty: 4,
-      note: "seq D2/4 — \"e se?\" de um passo. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.trial.3', {
-      grid: `
-        .  .  .  c1 .  c2
-        c1 c0 .  c0 .  c1
-        .  .  .  .  .  c1
-        c1 .  c1 .  .  .
-        c0 .  c1 .  c1 c1
-        .  .  c2 .  c2 c3
-      `,
-      difficulty: 4,
-      note: "seq D3/4 — \"e se?\" de um passo. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.trial.4', {
-      grid: `
-        .  c2 .  c1 .  .
-        c3 c3 c3 c0 c2 c2
-        .  .  .  .  .  .
-        c3 .  c1 c3 .  .
-        .  .  .  .  c4 c2
-        #  c1 .  c2 c2 .
-      `,
+      target: '10111/10101/10011/11010/01110',
+      targetDisplay: 'world',
       difficulty: 5,
-      note: "seq D4/4 — \"e se?\" de um passo. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      note: 'Um canteiro de sebes em que o jardineiro deixou alguns pedaços crescerem: deduzir o que está por baixo.',
     }),
-    puzzle('contour.trial.5', {
+    puzzle('contour.parterre.2', {
       grid: `
-        .  .  .  #  .  .
-        c0 c0 c0 .  c2 c2
-        .  .  .  .  .  .
-        .  .  .  c0 c0 c0
-        c0 c0 .  .  .  .
-        .  #  c0 .  c0 .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 3,
-      note: "seq E1/4 — pistas esparsas: cada borda conta. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.trial.6', {
-      grid: `
-        .  #  .  c0 c0 .
-        c0 .  .  c0 c0 .
-        .  .  c1 .  .  .
-        c0 .  .  c2 .  c0
-        .  .  .  c2 .  .
-        .  c0 .  .  c0 .
-      `,
-      difficulty: 3,
-      note: "seq E2/4 — pistas esparsas: cada borda conta. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.trial.7', {
-      grid: `
-        .  c0 .  .  c2 c2
-        .  #  c0 c1 .  .
-        c4 .  .  .  c1 .
-        .  .  c0 .  .  c0
-        .  .  c0 .  .  .
-        c0 #  .  .  c0 .
-      `,
-      difficulty: 5,
-      note: "seq E3/4 — pistas esparsas: cada borda conta. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.trial.8', {
-      grid: `
-        .  c0 c0 .  .  c0
-        .  c0 .  .  .  .
-        .  .  .  c3 c2 .
-        c0 .  .  c0 .  .
-        .  .  .  c0 .  c1
-        .  c0 .  .  .  c2
-      `,
-      difficulty: 4,
-      note: "seq E4/4 — pistas esparsas: cada borda conta. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.trial.9', {
-      grid: `
-        .  c1 .  #  c2 .
-        #  .  c3 .  c0 .
-        .  c2 c2 c2 c3 #
-        .  #  .  .  c1 c0
-        c0 #  c2 c2 .  .
-        .  c1 .  .  .  c3
-      `,
-      difficulty: 4,
-      note: "seq F1/4 — rochas contam como escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.trial.10', {
-      grid: `
-        #  c3 c1 c0 .  .
-        .  c2 .  .  c3 c1
-        #  c1 .  c2 .  .
-        c0 .  #  c2 c0 .
-        c1 .  c1 .  .  #
-        .  c3 .  c1 .  c0
-      `,
-      difficulty: 4,
-      note: "seq F2/4 — rochas contam como escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.trial.11', {
-      grid: `
-        .  .  #  .  .  .
-        c4 c2 .  c3 c1 c3
-        .  #  .  .  c2 c3
-        .  c4 c2 c1 .  .
-        c0 .  .  c3 .  #
-        .  .  c4 .  #  c0
-      `,
-      difficulty: 5,
-      note: "seq F3/4 — rochas contam como escuro. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.trial.12', {
-      grid: `
-        #  .  .  c0 .  .
-        c0 c0 #  .  .  c1
-        .  .  c2 .  c1 c2
-        c1 .  c1 c1 .  #
-        .  .  c1 c2 .  c0
-        c3 .  c3 c2 .  .
-      `,
+      target: '00111/11100/10011/10110/11100',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq F4/4 — rochas contam como escuro. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      note: 'O jardim seco: os pedaços estão riscados com ancinho no cascalho, quase invisíveis de cima.',
     }),
-  ],
-  mastery: [
-    puzzle('contour.mastery.1', {
+    puzzle('contour.parterre.3', {
       grid: `
-        c0 .  .  #  .  c3 .
-        .  .  c4 c3 .  c4 .
-        .  c4 c3 .  .  .  .
-        .  .  c2 .  c3 c2 c4
-        c4 .  #  .  .  .  .
-        .  .  .  c2 c4 .  c3
-        .  c2 c0 .  .  c3 .
+        .  .  wa .  .
+        .  wa .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
       `,
-      difficulty: 5,
-      note: "seq G1/4 — correntes longas de deduções. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.mastery.2', {
-      grid: `
-        .  .  .  .  .  .  c1
-        c1 c0 c0 c0 c0 .  .
-        .  .  .  .  .  .  c2
-        c1 .  .  c0 c0 c0 c2
-        .  c0 .  .  .  .  .
-        #  .  .  c0 .  .  c1
-        .  c1 c1 .  c1 .  c2
-      `,
-      difficulty: 5,
-      note: "seq G2/4 — correntes longas de deduções. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.mastery.3', {
-      grid: `
-        .  .  c0 .  .  .  c2
-        c0 .  .  .  c1 .  c1
-        .  c2 c3 c1 .  .  .
-        .  .  .  c1 .  c1 .
-        c1 .  c2 .  .  c2 .
-        .  c1 c1 c0 c0 #  .
-        .  c2 #  .  .  .  c0
-      `,
+      target: '00111/01001/11001/10011/11110',
+      targetDisplay: 'world',
       difficulty: 6,
-      note: "seq G3/4 — correntes longas de deduções. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      note: 'Dois canteiros nas duas pontas da alameda; um está girado de um quarto de volta.',
     }),
-    puzzle('contour.mastery.4', {
+    puzzle('contour.parterre.4', {
       grid: `
-        .  .  c1 .  .  c0 c1
-        c1 .  .  c1 c2 .  .
-        c1 .  c3 .  c1 .  .
-        c2 c3 .  c0 .  .  c2
-        .  c1 .  .  .  c2 c2
-        .  .  .  .  c0 .  .
-        c1 .  c4 .  .  .  c0
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  wa .
+        .  .  wa .  .
       `,
+      target: '01111/11001/10001/10011/11100',
+      targetDisplay: 'world',
+      difficulty: 6,
+      note: 'O jardim de nós: fitas de sebe se cruzam; o caminho é a fita que sai de um chafariz e chega no outro.',
+    }),
+    puzzle('contour.parterre.5', {
+      grid: `
+        .  .  .  .  .
+        .  .  .  .  .
+        .  .  .  .  wa
+        .  .  .  wa .
+        .  .  .  .  .
+      `,
+      target: '01110/01011/11001/10110/11100',
+      targetDisplay: 'world',
       difficulty: 7,
-      note: "seq G4/4 — correntes longas de deduções. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      note: 'Os canteiros gêmeos com vasos de pedra por cima de alguns — vasos diferentes em cada um.',
     }),
-    puzzle('contour.mastery.5', {
+    puzzle('contour.parterre.6', {
       grid: `
-        .  c0 c0 c0 .  c1 .  c0
-        #  .  .  .  .  .  c1 #
-        c0 .  .  .  c0 .  c1 .
-        c0 .  c0 .  .  .  c1 .
-        .  .  .  .  c0 c0 .  .
-        c0 c0 .  .  .  .  c2 c1
-        .  .  .  c4 .  c3 .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  wa
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  wa .  .  .  .
       `,
-      difficulty: 5,
-      note: "seq H1/4 — o jardim inteiro com poucas placas. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      target: '011100/110100/101101/101001/101101/110111',
+      targetDisplay: 'world',
+      difficulty: 7,
+      note: 'Um canteiro de sebes maior, com pontas soltas e muita coisa crescida.',
     }),
-    puzzle('contour.mastery.6', {
+  ],
+  mirante: [
+    puzzle('contour.mirante.1', {
       grid: `
-        c2 c1 .  .  c0 c0 .  .
-        .  .  .  .  .  .  .  c0
-        .  c0 c2 c1 c0 .  .  .
-        .  .  .  c0 .  .  c0 .
-        c1 .  .  c0 .  .  c0 .
-        c2 c3 .  .  .  .  c0 .
-        c2 .  .  c1 c0 .  .  c0
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        wa .  .  wa .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      difficulty: 6,
-      note: "seq H2/4 — o jardim inteiro com poucas placas. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      target: '011111/010001/011001/101101/100001/111111',
+      targetDisplay: 'world',
+      difficulty: 8,
+      note: 'Um jardim de nós grande, que só se lê do alto do mirante.',
     }),
-    puzzle('contour.mastery.7', {
+    puzzle('contour.mirante.2', {
       grid: `
-        .  c3 .  .  c0 .  .  c0
-        c1 .  c2 .  .  .  .  .
-        c2 .  c1 .  .  c0 c0 .
-        c1 .  .  c2 c1 .  c0 .
-        c1 .  .  .  .  .  .  .
-        .  .  c0 c3 c1 c0 c0 c0
-        .  c1 .  .  .  .  .  .
+        .  wa .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
       `,
-      difficulty: 6,
-      note: "seq H3/4 — o jardim inteiro com poucas placas. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      target: '110111/101101/101011/100110/101100/111000',
+      targetDisplay: 'world',
+      difficulty: 8,
+      note: 'Um canteiro no jardim afundado, o gêmeo longe dele, espelhado.',
     }),
-    puzzle('contour.mastery.8', {
+    puzzle('contour.mirante.3', {
       grid: `
-        .  c2 c1 . .  .  c1 c2
-        .  c3 .  . c0 .  .  .
-        .  c1 c2 . c3 .  c2 .
-        c1 .  .  . c1 .  c0 .
-        .  .  c0 . c0 .  .  .
-        c1 .  c0 . .  .  .  c4
-        .  .  c0 . .  c0 .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  wa .  .
+        .  .  .  .  .  .
+        .  .  .  .  wa .
       `,
-      difficulty: 6,
-      note: "seq H4/4 — o jardim inteiro com poucas placas. Uma ilha de quatro lados e zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      target: '011100/010111/110001/101101/101011/111010',
+      targetDisplay: 'world',
+      difficulty: 8,
+      note: 'O jardim seco grande: o ancinho desvia das pedras, e por baixo delas é preciso deduzir.',
+    }),
+    puzzle('contour.mirante.4', {
+      grid: `
+        .  .  .  .  .  .
+        .  .  .  .  wa .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        wa .  .  .  .  .
+        .  .  .  .  .  .
+      `,
+      target: '111100/100110/110000/011111/100001/111111',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'Um jardim de nós com bolas de buxo podadas por cima de alguns cruzamentos.',
+    }),
+    puzzle('contour.mirante.5', {
+      grid: `
+        wa .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  .  .  .  .
+        .  .  wa .  .  .
+      `,
+      target: '111111/000001/111101/100101/110111/011000',
+      targetDisplay: 'world',
+      difficulty: 9,
+      note: 'Canteiros gêmeos de quatro cores, um de cabeça para baixo do outro, com vasos.',
     }),
   ],
   heart: [
     puzzle('contour.heart.1', {
       grid: `
-        c3 c2 .  .  c1 .  .  c3
-        .  .  .  c0 .  c1 .  #
-        c2 c1 c1 .  .  c0 .  c0
-        .  c2 .  .  #  .  .  .
-        #  .  .  c0 .  .  c0 c0
-        .  c0 .  .  c0 .  .  .
-        .  .  c0 .  .  .  c1 c2
-        c2 c1 .  .  c1 c1 .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  wa .  .  .  .
+        .  .  .  .  .  .  wa
+        .  .  .  .  .  .  .
       `,
-      difficulty: 7,
-      note: "Obra-prima 1/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      target: '1110111/1010101/1011101/1000011/1011110/1100001/0111111',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: dois canteiros de sebes gêmeos, cada um crescido num lugar — o que um esconde o outro mostra.',
     }),
     puzzle('contour.heart.2', {
       grid: `
-        c2 c2 .  .  c0 .  c0 .
-        c1 .  c1 .  .  .  c0 .
-        .  .  c0 .  .  c0 .  .
-        .  .  .  .  .  c2 .  c2
-        c1 c0 c0 c0 c0 .  .  c1
-        .  .  .  .  .  c0 .  .
-        .  .  .  c0 .  .  .  c1
-        c2 c1 .  .  .  c2 c1 c0
+        .  wa .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  wa
       `,
-      difficulty: 6,
-      note: "Obra-prima 2/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      target: '1101110/1011011/1010001/1011011/1001010/1001011/1111001',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: um jardim de nós riscado no cascalho do jardim seco.',
     }),
     puzzle('contour.heart.3', {
       grid: `
-        c0 .  .  c1 .  #  c2 .
-        .  c2 .  .  c0 .  c0 .
-        .  c3 .  c3 .  .  c0 .
-        .  .  .  c0 .  c2 .  .
-        c0 c1 c3 .  .  c2 .  c1
-        .  c2 .  .  .  .  c0 .
-        .  .  .  c0 c0 .  c0 .
-        c1 .  c1 c1 .  .  c1 .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  wa .  .
+        .  .  .  .  .  .  wa
+        .  .  .  .  .  .  .
       `,
-      difficulty: 6,
-      note: "Obra-prima 3/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      target: '1111110/1000011/1110001/0010111/1110100/1000011/1111110',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: canteiros gêmeos grandes, girados, longe um do outro, cheios de vasos.',
     }),
     puzzle('contour.heart.4', {
       grid: `
-        c0 .  .  .  .  .  c1 c2
-        .  .  c0 c0 c0 .  .  .
-        c0 c2 .  .  .  c3 .  .
-        .  .  .  c0 .  c1 c2 c3
-        .  .  c2 c1 .  .  .  c1
-        c0 .  .  .  c0 c2 .  .
-        #  c2 .  .  .  c0 .  .
-        .  c1 .  c1 .  c1 .  c3
+        wa .  .  .  .  .  .
+        .  .  .  .  .  .  wa
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
       `,
-      difficulty: 6,
-      note: "Obra-prima 4/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      target: '1101110/0101011/1101000/1001111/1000001/1011101/1110111',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: o maior jardim de nós, com muitas bolas de buxo por cima.',
     }),
     puzzle('contour.heart.5', {
       grid: `
-        c1 c1 .  .  c1 .  c1 .
-        .  .  .  .  .  c1 c2 #
-        .  c0 c0 c0 .  .  c0 .
-        .  .  .  .  .  .  c0 c1
-        c1 .  c0 .  c0 .  .  .
-        c1 .  c0 .  .  .  c0 .
-        .  .  c0 c0 .  .  c0 .
-        c2 c2 .  c1 .  .  c1 .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  wa .  .
+        .  .  .  .  .  .  .
+        .  .  .  .  .  .  .
+        wa .  .  .  .  .  .
       `,
-      difficulty: 6,
-      note: "Obra-prima 5/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
-    }),
-    puzzle('contour.heart.6', {
-      grid: `
-        .  .  .  c1 .  .  c1 .
-        c1 c2 c0 .  .  c1 c2 .
-        .  .  c0 .  c0 .  c0 .
-        .  c1 .  .  .  c1 .  .
-        .  c0 .  c0 .  .  .  c0
-        .  c0 .  .  c1 .  c0 .
-        .  c0 .  c0 c1 .  .  c0
-        .  c2 #  c2 .  c1 .  .
-      `,
-      difficulty: 6,
-      note: "Obra-prima 6/6. Zeros que copiam os vizinhos. Ahá: imagine o ladrilho aceso — a pista vizinha ganharia bordas demais.",
+      target: '1111111/1000001/1111001/0001101/1110011/1010110/1011100',
+      targetDisplay: 'world',
+      difficulty: 10,
+      note: 'Coração: sebes gêmeas, uma delas só vista do mirante, as duas muito crescidas.',
     }),
   ],
   secret: [],
-  // </gen>
 };
 
 export default P;
+
+/** What each panel lets you see (for the world builder): '.' visible, '?' hidden. */
+export const GARDEN_SEEN: Record<string, string> = {
+  "contour.parterre.5": ".??../?.?../..??./...../...?.",
+  "contour.mirante.5": "....../.?.?.?/...??./...?../??.??./....?.",
+  "contour.heart.3": ".??..../.?.????/?..?.../.....?./.?...../..?.?../.?...?."
+};
+
+/** What the place shows at every cell (for the world builder). */
+export const GARDEN_SEEN_LAYOUT: Record<string, string> = {
+  "contour.beds.1": "r--7/|..W/|.W./L-J.",
+  "contour.beds.2": "r-7|/|JL7/|J7|/WrWJ",
+  "contour.beds.3": "aaba/Waab/baab/Wbaa;abab/Wbaa/baba/Waba",
+  "contour.parterre.1": "W-r-?/|-W-?/||r?J/L7J||/r??JJ",
+  "contour.parterre.2": "7nr-W/r-Jrr/||erW/|erJw/L-J-r",
+  "contour.parterre.3": "abWbb/cWcac/acaba/caaab/aabbc;abWcc/cWcaa/caabb/aaacc/cbacc",
+  "contour.parterre.4": ".r--7/rJ..|/|r7.|/|nnWJ/L-W..",
+  "contour.parterre.5": "abcba/?abaa/ac??W/cabWc/ccc?a;a??aa/ac?cc/ca?cW/baaWc/bbbba",
+  "contour.parterre.6": "Jr-?|r/r?J|7?/|LrJ|W/|?|-s|/|J??L|/?W-L-J",
+  "contour.mirante.1": "sr---7/L+--7|/.L7eJ|/W.LW.|/|e--w|/L----J",
+  "contour.mirante.2": "aWaccc/baccba/bcWbab/bccabb/cbcbaa/bcacac;cWaaaa/caabbc/ccWbca/acccab/bbbaaa/cbbcac",
+  "contour.mirante.3": "Lr-7--/L|?L?7/rJr-J?/|rrWe|/|n|?rJ/??JJWL",
+  "contour.mirante.4": "?--7e7/?.sLW|/L?|.rJ/.L+?+7/W.?.n|/L---?J",
+  "contour.mirante.5": "Wabddc/dbc?cc/cda??a/ddccad/d?c?bd/cdWb?c;Wddbcb/d?cbc?/dabadb/adc?ab/??cc?b/ccWbac",
+  "contour.heart.1": "?-77r-7/|??L?r?/|LL??7|/|w-JLrJ/|?W-?J?/L7rJ?7W/n????-?;?-?7r-7/|?|L???/|LL?J7?/?w-JL?J/|?W?-JL/?7rJ?7W/??----J",
+  "contour.heart.2": "rW.r-7./|.rJsL7/|r+-+w|/||L7|rJ/|nr+++w/|.n||L7/L--JLwW",
+  "contour.heart.3": "b??badd/a?ab??d/?cb?ada/cababdc/bcccWdb/ab?ccdW/c?ccaaa;cbdcbad/b?a??a?/cdadadb/cadad?a/c?bcWdb/cb?c?bW/ddabd?a",
+  "contour.heart.4": "W7.r-7./.?e+7LW/?J.?n../?..L-?7/?e---7|/|.r-?n|/L-?.L-?",
+  "contour.heart.5": "r-----?/?J-????/L????J|/L?7LW??/r??|sr?/?n|-?J?/WrL-Je?;?----??/??-Le?|/L--77?|/?w7LWe|/r-?|???/|n???J?/W??-??w"
+};

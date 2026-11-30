@@ -39,7 +39,7 @@ lugar tem as suas próprias ideias, que fazem sentido com ele e nunca repetem as
    primeira leitura do mundo (a luz da janela, as pedras da praia). *(feito)*
 2. **O Bosque Outonal** — tema: *a vida do bosque mostra o caminho* (folhas, bichos, árvores). *(feito)*
 3. **Os Terraços** — tema: *a medida* (números, alturas, comprimentos — deduzir). *(feito)*
-4. **A Pedreira** — tema: *a pedra* (cortes, camadas, poeira, guindastes).
+4. **A Pedreira** — tema: *as peças* (o caminho cortado em peças de pedra; trilhos e agulhas). *(feito)*
 5. **O Jardim de Sebes** — tema: *o jardim* (sebes, flores, ancinho, chafarizes).
 6. **O Templo das Areias** — pronto (o sol); é o nível fácil de referência.
 7. **Os Penhascos dos Faróis** — tema: *o tempo e a luz que gira* (feixes, marés, sinais).
@@ -121,3 +121,22 @@ uma peça que falta (deduzir a última); trilhos com mais agulhas e voltas; peç
 misturadas de dois painéis; peças no fundo do poço de água; peças penduradas no guindaste.
 
 **Coração:** peças e trilhos juntos; peças faltando e trilhos.
+
+## O Jardim de Sebes — "ler o jardim" (mais difícil que a pedreira)
+
+No jardim o caminho não aparece nem em peças nem em números: está **na lógica do jardim**, e cada
+canteiro pede um jeito de ler.
+
+- *Flores-cano*: cada flor diz por onde o caminho passa por ela — vermelha em linha reta de frente,
+  amarela em linha reta de lado, e quatro cores para as quatro curvas. Fora do caminho as flores
+  são das mesmas cores, soltas: só uma corrente de flores liga um poço ao outro.
+- *Os sete erros*: dois canteiros iguais, um espelho do outro — o caminho são as casas onde eles
+  diferem (de longe parecem idênticos).
+- *O nó*: num jardim de nós, várias fitas de sebe se cruzam por cima e por baixo; o caminho é a fita
+  que sai de um poço e chega ao outro.
+- *A trepadeira*: na treliça coberta de trepadeiras emaranhadas, a de flor branca vai de um vaso ao
+  outro.
+
+**Ensino:** flores abertas só no caminho; flores-cano com poucas soltas; os sete erros pequenos.
+**Escondidos e coração:** os mesmos jeitos de ler, maiores, com partes murchas, com cópias giradas
+em vez de espelhadas, com mais fitas e mais trepadeiras — e dois juntos no coração.

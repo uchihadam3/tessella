@@ -11,6 +11,7 @@ import type { World } from '../world';
 import type { Panel, PanelManager } from '../../puzzle/panels';
 import type { PuzzleDef } from '../../puzzle/types';
 import { rng } from '../noise';
+import { echoStation, type EchoOpts } from './hollow';
 import { audio } from '../../audio';
 
 function ring(a: AreaCtx, defs: PuzzleDef[], group: string, cx: number, cz: number, r: number, a0: number, a1: number, y: number, inward = true): Panel[] {
@@ -200,24 +201,65 @@ export function buildEcho(world: World, pm: PanelManager): AreaCtx {
   world.collision.addBlocker({ x: cx - 1.7, z: (zA + zB) / 2, hw: 0.09, hd: (zA - zB) / 2 - 1.5, rot: 0, y0: causeY - 0.5, y1: causeY + 0.8 });
   world.collision.addBlocker({ x: cx + 1.7, z: (zA + zB) / 2, hw: 0.09, hd: (zA - zB) / 2 - 1.5, rot: 0, y0: causeY - 0.5, y1: causeY + 0.8 });
   floorSlab(b, mat('echoIsle', { color: '#3e3c52', roughness: 0.6, detail: 0.2, scale: 1.5 }), isl.x, F + 1.2, isl.z, 26, 26, Math.PI / 4, 4, 'crystal');
-  // the stations stand on the dry ring between the lake and the crater wall (r ≈ 43)
-  const ringR = 43;
+  // the stations stand on the dry ring between the lake and the crater wall
   const groundY = (x: number, z: number) => world.terrain.heightAt(x, z);
-  const onRing = (defs: typeof a.puzzles[string], key: string, a0: number, a1: number) =>
-    defs.map((d, i) => {
-      const t = defs.length === 1 ? 0.5 : i / (defs.length - 1);
-      const ang = a0 + (a1 - a0) * t;
-      const x = cx + Math.cos(ang) * ringR, z = cz + Math.sin(ang) * ringR;
-      return a.panel(d, { x, z, y: groundY(x, z), yaw: yawToward(x, z, cx, cz) }, key);
-    });
+  const pol = (th: number, r: number) => ({ x: cx + Math.cos(th) * r, z: cz + Math.sin(th) * r });
+  const out = (th: number) => ({ x: Math.cos(th), z: Math.sin(th) });
+  /** a station at angle th: its bed (or pillar) on the ring, its panel beside it, turned away from it */
+  const st = (d: PuzzleDef, key: string, th: number, o: Omit<EchoOpts, 'at' | 'far'> & { bedTh?: number; cs?: number }) => {
+    const bedTh = o.bedTh ?? th;
+    const at = pol(bedTh, o.show === 'count' || o.show === 'misses' ? 45 : 44);
+    const P = pol(th + 5.2 / 43, 43.2);
+    const near = pol(th, 44);
+    const face = { x: P.x - near.x, z: P.z - near.z };
+    const l = Math.hypot(face.x, face.z);
+    return echoStation(a, d, key, P, { x: face.x / l, z: face.z / l }, { ...o, at, far: out(bedTh), y: groundY(at.x, at.z) - 0.05, pillar: o.pillar ? pol(bedTh + 4.4 / 45, 45) : undefined });
+  };
   const S = Math.PI / 2; // south: where the gorge comes in
-  const intro = onRing(a.group('intro'), 'intro', S + 0.22, S + 1.25);
-  const practice = onRing(a.group('practice'), 'practice', S + 1.45, S + 2.95);
-  const trial = onRing(a.group('trial'), 'trial', S - 0.22, S - 1.75);
-  const heart = ring(a, a.group('heart'), 'heart', isl.x, isl.z, 7.5, Math.PI * 0.25, Math.PI * 0.75, F + 1.2);
+  const eg = a.group('echoes');
+  const echoes = [
+    st(eg[0], 'echoes', S + 0.42, { show: 'cells', cs: 0.8 }),
+    st(eg[1], 'echoes', S + 0.68, { show: 'count' }),
+    st(eg[2], 'echoes', S + 0.94, { show: 'cells', cs: 0.8, mirror: true, bedTh: S + 0.94 + Math.PI }),
+  ];
+  const gl = a.group('gallery');
+  const gallery = [
+    st(gl[0], 'gallery', S + 1.22, { show: 'cells', cs: 0.75, bedTh: S + 2.9 }),
+    st(gl[1], 'gallery', S + 1.5, { show: 'count' }),
+    st(gl[2], 'gallery', S + 1.78, { show: 'cells', cs: 0.75, mirror: true, bedTh: S - 1.3 }),
+    st(gl[3], 'gallery', S + 2.06, { show: 'count', delay: 7 }),
+    st(gl[4], 'gallery', S + 2.34, { show: 'turns', cs: 0.75 }),
+    st(gl[5], 'gallery', S + 2.62, { show: 'misses' }),
+  ];
+  const dp = a.group('deep');
+  const deep = [
+    st(dp[0], 'deep', S - 0.42, { show: 'cells', cs: 0.7, mirror: true, delay: 6, bedTh: S + 3.25 }),
+    st(dp[1], 'deep', S - 0.7, { show: 'count' }),
+    st(dp[2], 'deep', S - 0.98, { show: 'turns', cs: 0.7 }),
+    st(dp[3], 'deep', S - 1.6, { show: 'misses' }),
+    st(dp[4], 'deep', S - 1.88, { show: 'half', cs: 0.7 }),
+  ];
+  // ── heart: on the island, round the spire's foot ──
+  const isY = F + 1.2;
+  const ipol = (th: number, r: number) => ({ x: isl.x + Math.cos(th) * r, z: isl.z + Math.sin(th) * r });
+  const ist = (d: PuzzleDef, th: number, o: Omit<EchoOpts, 'at' | 'far' | 'y'> & { bedAt?: { x: number; z: number }; bedFar?: { x: number; z: number } }) => {
+    const at = o.bedAt ?? ipol(th, o.show === 'count' || o.show === 'misses' ? 9.2 : 10.4);
+    const P = ipol(th + 0.42, 9.6);
+    const face = { x: P.x - at.x, z: P.z - at.z };
+    const l = Math.hypot(face.x, face.z);
+    return echoStation(a, d, 'heart', P, { x: face.x / l, z: face.z / l }, { ...o, at, far: o.bedFar ?? out(th), y: o.bedAt ? undefined : isY, cs: o.cs ?? 0.55, pillar: o.pillar ? ipol(th - 0.4, 9.2) : undefined });
+  };
+  const ht = a.group('heart');
+  const heart = [
+    ist(ht[0], Math.PI * 0.1, { show: 'count' }),
+    ist(ht[1], Math.PI * 0.5 + 0.9, { show: 'turns', mirror: true }),
+    ist(ht[2], Math.PI * 1.1, { show: 'misses', delay: 6 }),
+    ist(ht[3], Math.PI * 1.5, { show: 'count', delay: 6, bedAt: pol(-Math.PI / 2, 45) }),
+    ist(ht[4], Math.PI * 1.85, { show: 'half', pillar: { x: 0, z: 0 } }),
+  ];
   a.addTotem(isl.x - 6, isl.z - 2, F + 1.2);
   audio.addSource('crystal', cx, F + 3, cz, 55);
-  a.chain([...intro, ...practice, ...trial, ...heart]);
+  a.chain([...echoes, ...gallery, ...deep, ...heart]);
   // the hollow needs the great door open (set by the game)
   return a;
 }

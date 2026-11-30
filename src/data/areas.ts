@@ -170,13 +170,13 @@ export const AREAS: AreaSpec[] = [
   },
   {
     id: 'echo', number: 10, name: { pt: 'A Caverna Ressonante', en: 'The Resonant Hollow' },
-    rule: { pt: 'Eco', en: 'Echo' }, glyph: 'echo',
+    rule: { pt: 'A caverna responde', en: 'The cave answers' }, glyph: 'echo',
     lit: '#63f0ff', accent: '#8a6bff', anchor: [0, -60], totem: true,
     groups: [
-      { key: 'intro', count: 7, role: 'pressing echoes; mute tiles; copy crystal plates' },
-      { key: 'practice', count: 9, role: 'echo puzzles with plates, bigger' },
-      { key: 'trial', count: 9, role: 'echo + a known language' },
-      { key: 'heart', count: 5, role: 'mastery' },
+      { key: 'echoes', count: 3, role: 'shown openly: a wrong path sent is echoed cell by cell (right in blue, wrong in red); only counted (rings of a pillar); echoed mirrored on the far wall' },
+      { key: 'gallery', count: 6, role: 'the echo far off in another gallery; counted only; far and mirrored; counted late; only where the path turns; the wrong ones counted' },
+      { key: 'deep', count: 5, role: 'far, mirrored and late; counted 6x6; turns 6x6; wrong ones 6x6; half the crystals broken' },
+      { key: 'heart', count: 5, role: 'on the island: counted 7x7; turns and mirrored; wrong ones, late; counted far and late; half broken and a count of the whole' },
     ],
   },
   {

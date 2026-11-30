@@ -338,6 +338,12 @@ export class Game {
       if (lit >= TOTEMS_TO_OPEN_ECHO && !this.save.flags.hollowOpen) setTimeout(() => this.openHollow(), 6000);
       if (lit === 8) this.unlock('all_totems');
     }
+    if (id === 'echo' && !this.save.flags.normalEnding) {
+      // the Resonant Hollow is the end of the journey (the normal ending); the Citadel is still there
+      this.save.flags.normalEnding = true;
+      this.saveNow();
+      setTimeout(() => { this.state = 'ending'; void playMainEnding(this, { crown: false }); }, 2600);
+    }
     if (id === 'citadel') {
       this.save.flags.citadelDone = true;
       this.world.sky.setTarget(skyForProgress(this.dayProgress()), 30);

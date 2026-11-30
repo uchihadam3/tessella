@@ -498,57 +498,46 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 
-## A Caverna Ressonante — Eco (30)
+## A Caverna Ressonante — A caverna responde (19)
 
-### intro
-
-| id | tamanho | linguagens | soluções | dif. | percepção |
-|---|---|---|---|---|---|
-| echo.intro.1 | 3×1 | Placa + Eco | 1 | 1 | Tocar um cristal faz os vizinhos marcados ressoarem junto: o do meio acende os três. |
-| echo.intro.2 | 3×1 | Placa + Eco | 1 | 1 | Tocar de novo desfaz; a ordem não importa: os três toques deixam só o meio. |
-| echo.intro.3 | 3×1 | Placa + Eco | 1 | 1 | O cristal mudo não aceita toque: só os vizinhos o alcançam — e duas ressonâncias se anulam. |
-| echo.intro.4 | 3×3 | Placa + Eco | 1 | 1 | Marcas diagonais: o eco salta para os cantos. |
-| echo.intro.5 | 3×3 | Placa + Eco | 1 | 1 | Todos ressoam em cruz: acender tudo exige pensar em que toques se somam. |
-| echo.intro.6 | 3×3 | Placa + Eco | 1 | 1 | Marcas longas: um toque vira a linha inteira, outro a coluna inteira. |
-| echo.intro.7 | 3×3 | Placa + Eco | 1 | 1 | Portão: o centro mudo só acende pelos vizinhos verticais — conte quantas vezes ele ressoa. |
-
-### practice
+### echoes
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| echo.practice.1 | 4×4 | Placa + Eco | 1 | 2 | seq A1/3 — toques que se somam. Ahá: tocar duas vezes desfaz e a ordem não importa — cada cristal é tocado zero ou uma vez. |
-| echo.practice.2 | 4×4 | Placa + Eco | 1 | 2 | seq A2/3 — toques que se somam. Ahá: tocar duas vezes desfaz e a ordem não importa — cada cristal é tocado zero ou uma vez. |
-| echo.practice.3 | 4×4 | Placa + Eco | 1 | 2 | seq A3/3 — toques que se somam. Ahá: tocar duas vezes desfaz e a ordem não importa — cada cristal é tocado zero ou uma vez. |
-| echo.practice.4 | 4×4 | Placa + Eco | 1 | 2 | seq B1/3 — cristais mudos. Ahá: o cristal mudo só muda pela soma das ressonâncias dos vizinhos. |
-| echo.practice.5 | 4×4 | Placa + Eco | 1 | 2 | seq B2/3 — cristais mudos. Ahá: o cristal mudo só muda pela soma das ressonâncias dos vizinhos. |
-| echo.practice.6 | 4×4 | Placa + Eco | 1 | 2 | seq B3/3 — cristais mudos. Ahá: os cristais mudos só mudam pela soma das ressonâncias dos vizinhos. |
-| echo.practice.7 | 5×5 | Placa + Eco | 1 | 2 | seq C1/3 — ecos longos de linha e coluna. Ahá: um toque vira a linha inteira — comece pelas linhas que só um cristal alcança. |
-| echo.practice.8 | 5×5 | Placa + Eco | 1 | 2 | seq C2/3 — ecos longos de linha e coluna. Ahá: um toque vira a linha inteira — comece pelas linhas que só um cristal alcança. |
-| echo.practice.9 | 5×5 | Placa + Eco | 1 | 2 | seq C3/3 — ecos longos de linha e coluna. Ahá: um toque vira a linha inteira — comece pelas linhas que só um cristal alcança. |
+| echo.echoes.1 | 4×4 | well + Placa | 1 | 4 | Mande um caminho errado: os cristais ecoam cada casa dele — azul onde acertou, vermelho onde errou. |
+| echo.echoes.2 | 4×4 | well + Placa | 1 | 5 | Este eco só conta: quantos anéis da coluna acendem é quantas casas do seu caminho estavam certas. |
+| echo.echoes.3 | 4×4 | well + Placa | 1 | 5 | O eco bate na parede e volta: os cristais da parede em frente mostram o seu caminho espelhado. |
 
-### trial
+### gallery
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| echo.trial.1 | 6×5 | Medida + Eco | 1 | 5 | seq D1/3 — eco + Medida: o tamanho pedido tem de ser alcançável. Eco + Medida. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz. |
-| echo.trial.2 | 5×5 | Medida + Eco | 1 | 6 | seq D2/3 — eco + Medida: o tamanho pedido tem de ser alcançável. Eco + Medida. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: um número que não cabe de um lado da luz só pode estar do outro; e por fim: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (um "e se?" no caminho). |
-| echo.trial.3 | 5×5 | Medida + Eco | 1 | 8 | seq D3/3 — eco + Medida: o tamanho pedido tem de ser alcançável. Eco + Medida. Ahá: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; depois: o espaço que sobra é exatamente o tamanho pedido: tudo nele é da mesma luz; (4 "e se?" no caminho). |
-| echo.trial.4 | 5×5 | Contorno + Eco | 1 | 4 | seq E1/3 — eco + Contorno: bordas que os ecos conseguem desenhar. Eco + Contorno. Ahá: imagine o ladrilho do outro jeito — uma pista quebraria na hora. |
-| echo.trial.5 | 5×5 | Contorno + Eco | 1 | 4 | seq E2/3 — eco + Contorno: bordas que os ecos conseguem desenhar. Eco + Contorno. Ahá: imagine o ladrilho do outro jeito — uma pista quebraria na hora. |
-| echo.trial.6 | 6×5 | Contorno + Eco | 1 | 4 | seq E3/3 — eco + Contorno: bordas que os ecos conseguem desenhar. Eco + Contorno. Ahá: imagine o ladrilho do outro jeito — uma pista quebraria na hora. |
-| echo.trial.7 | 5×5 | Mosaico + Eco | 1 | 6 | seq F1/3 — eco + Mosaico: janelas alcançáveis. Eco + Mosaico. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; (3 "e se?" no caminho). |
-| echo.trial.8 | 5×5 | Mosaico + Eco | 1 | 7 | seq F2/3 — eco + Mosaico: janelas alcançáveis. Eco + Mosaico. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; (4 "e se?" no caminho). |
-| echo.trial.9 | 6×5 | Mosaico + Eco | 1 | 8 | seq F3/3 — eco + Mosaico: janelas alcançáveis. Eco + Mosaico. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; (4 "e se?" no caminho). |
+| echo.gallery.1 | 5×5 | well + Placa | 1 | 6 | O eco responde longe, noutra galeria da caverna. |
+| echo.gallery.2 | 5×5 | well + Placa | 1 | 7 | Só a contagem, numa grade maior. |
+| echo.gallery.3 | 5×5 | well + Placa | 1 | 7 | Longe e espelhado. |
+| echo.gallery.4 | 5×5 | well + Placa | 1 | 7 | A contagem chega atrasada: é preciso esperar o eco. |
+| echo.gallery.5 | 5×5 | well + Placa | 1 | 8 | O eco só soa onde o seu caminho vira. |
+| echo.gallery.6 | 5×5 | well + Placa | 1 | 8 | Este conta os erros, não os acertos. |
+
+### deep
+
+| id | tamanho | linguagens | soluções | dif. | percepção |
+|---|---|---|---|---|---|
+| echo.deep.1 | 6×6 | well + Placa | 1 | 8 | Longe, espelhado e atrasado. |
+| echo.deep.2 | 6×6 | well + Placa | 1 | 9 | Só a contagem, seis por seis. |
+| echo.deep.3 | 6×6 | well + Placa | 1 | 9 | Só onde vira, seis por seis. |
+| echo.deep.4 | 6×6 | well + Placa | 1 | 9 | Conta os erros, seis por seis. |
+| echo.deep.5 | 6×6 | well + Placa | 1 | 9 | Metade dos cristais quebrou: o eco só se vê de um lado. |
 
 ### heart
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| echo.heart.1 | 7×7 | Afinidade + Contorno + Trama + Eco | 1 | 6 | Obra-prima 1/5. Eco + Afinidade + Contorno + Trama: a resposta precisa obedecer às regras e ser alcançável pelos ecos. Ahá: um gargalo: o único caminho que liga as gemas; (2 "e se?" no caminho). |
-| echo.heart.2 | 6×6 | Contorno + Afinidade + Eco | 1 | 6 | Obra-prima 2/5. Eco + Afinidade + Contorno: a resposta precisa obedecer às regras e ser alcançável pelos ecos. Ahá: uma família que não consegue se unir de um lado da luz tem de estar do outro; depois: um gargalo: o único caminho que liga as gemas; (um "e se?" no caminho). |
-| echo.heart.3 | 6×6 | Mosaico + Contorno + Eco | 1 | 7 | Obra-prima 3/5. Eco + Contorno + Mosaico: a resposta precisa obedecer às regras e ser alcançável pelos ecos. Ahá: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; (5 "e se?" no caminho). |
-| echo.heart.4 | 6×6 | Forma + Medida + Eco | 1 | 8 | Obra-prima 4/5. Eco + Medida + Forma: a resposta precisa obedecer às regras e ser alcançável pelos ecos. Ahá: um número que não cabe de um lado da luz só pode estar do outro; depois: na luz o molde não cabe — ele é esculpido na sombra (ou o contrário); e por fim: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (4 "e se?" no caminho). |
-| echo.heart.5 | 7×6 | Mosaico + Medida + Eco | 1 | 9 | Obra-prima 5/5. Eco + Mosaico + Medida: a resposta precisa obedecer às regras e ser alcançável pelos ecos. Ahá: um número que não cabe de um lado da luz só pode estar do outro; depois: duas janelas vizinhas: a diferença mora na faixa que só uma delas enxerga; e por fim: uma região que ainda precisa crescer tem uma só saída — ela passa por ali; (6 "e se?" no caminho). |
+| echo.heart.1 | 7×7 | well + Placa | 1 | 10 | Coração: só a contagem, sete por sete. |
+| echo.heart.2 | 7×7 | well + Placa | 1 | 10 | Coração: só onde vira, e espelhado. |
+| echo.heart.3 | 7×7 | well + Placa | 1 | 10 | Coração: conta os erros, atrasado. |
+| echo.heart.4 | 7×7 | well + Placa | 1 | 10 | Coração: a contagem, longe e atrasada. |
+| echo.heart.5 | 7×7 | well + Placa | 1 | 10 | Coração: metade dos cristais quebrados, e a contagem da grade inteira. |
 
 ### secret
 

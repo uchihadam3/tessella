@@ -45,10 +45,10 @@ lugar tem as suas próprias ideias, que fazem sentido com ele e nunca repetem as
 7. **Os Penhascos dos Faróis** — tema: *o tempo e a luz que gira* (feixes, marés, sinais). *(feito)*
 8. **O Vale dos Moinhos** — tema: *o vento e o tear* (cartões perfurados, o avesso do pano, engrenagens). *(feito)*
 9. **O Lago Espelhado** — tema: *a água parada guarda* (o fundo visto do alto, o gelo, as redes). *(feito)*
-10. **A Caverna Ressonante (10ª)** — o seu conceito próprio; final normal.
+10. **A Caverna Ressonante (10ª)** — *a caverna responde* (o eco das tentativas); final normal. *(feito)*
 11. **A Cidadela (9ª)** — junta tudo, inclusive o da Caverna.
 12. **A Torre do Céu (11ª, secreta)** — a mais difícil; final verdadeiro.
-13. Ajustar o avanço no código: hoje a Caverna abre com sete totens (certo), mas o final está na Torre
+13. *(feito)* Ajustar o avanço no código: hoje a Caverna abre com sete totens (certo), mas o final está na Torre
     e a Torre abre com a Cidadela — mudar para: Caverna = final normal; Cidadela abre a Torre; Torre =
     final verdadeiro.
 
@@ -200,3 +200,13 @@ o tear com as fileiras pares e as engrenagens com as ímpares; o avesso coberto 
 
 **Coração:** o fundo com lodo e as redes por cima (só juntos); cinco camadas com rachaduras; as redes
 mais gastas em margens opostas; o fundo quase todo no lodo; um bloco enorme.
+
+## A Caverna Ressonante — "a caverna responde" (10ª, final normal)
+
+A única área em que o mundo responde ao que se tenta: nada mostra o caminho; mande um caminho de
+verdade (de poço a poço, sem encostar) e errado, e a caverna ecoa — num canteiro de cristais (azul onde
+a casa acertou, vermelho onde errou), ou só contando os acertos nos anéis de um pilar, ou só onde o seu
+caminho vira, ou contando os erros; às vezes espelhado (o eco bate na parede), longe (noutra galeria),
+atrasado, ou com metade dos cristais quebrados. Terminar a Caverna é o final normal (a luz sobe da
+cratera ao amanhecer, a Torre ainda escura). Terminar a Cidadela abre a Torre; terminar a Torre é o final
+verdadeiro (a coroa acende e a onda de luz corre a ilha).

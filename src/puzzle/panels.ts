@@ -23,6 +23,8 @@ export class Panel {
   extraPower: (() => boolean) | null = null;
   private undo: Uint8Array[] = [];
   readonly onSolved: ((p: Panel) => void)[] = [];
+  /** a drawing sent and found wrong (the Resonant Hollow answers it) */
+  readonly onFailed: ((p: Panel) => void)[] = [];
   readonly cablesOut: Cable[] = [];
   /** cables feeding this panel; it powers once all of them have finished flowing */
   readonly cablesIn: Cable[] = [];
@@ -508,6 +510,7 @@ export class PanelManager {
       }
       p.view.blink([...tiles], rows, cols);
       audio.panelFailed();
+      for (const f of p.onFailed) f(p);
       this.events.failed?.(p);
     }
   }

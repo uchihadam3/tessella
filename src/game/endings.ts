@@ -58,7 +58,12 @@ function lightWave(scene: THREE.Scene, center: THREE.Vector3, color: string) {
   };
 }
 
-export async function playMainEnding(game: Game) {
+/**
+ * The endings: the Resonant Hollow's (crown: false) — the normal one: the cave's light rises out of the
+ * caldera at dawn, the Spire still dark above it; and the Spire's (crown: true) — the true one: its
+ * crown ignites and the wave of light runs over the whole island.
+ */
+export async function playMainEnding(game: Game, o: { crown: boolean } = { crown: true }) {
   const ui = game.ui;
   const scene = game.engine.scene;
   game.state = 'ending';
@@ -75,10 +80,10 @@ export async function playMainEnding(game: Game) {
     { pos: new THREE.Vector3(SPIRE.x + 70, 175, SPIRE.z + 95), look: top, dur: 7 },
   ];
   const pA = runShots(game, shotsA);
-  game.spireCrown(1);
+  if (o.crown) game.spireCrown(1);
   await wait(4200);
   // 2 — the wave and the dawn
-  const wave = lightWave(scene, new THREE.Vector3(SPIRE.x, CALDERA.floor + 20, SPIRE.z), '#ffe7b0');
+  const wave = lightWave(scene, new THREE.Vector3(SPIRE.x, CALDERA.floor + (o.crown ? 20 : 4), SPIRE.z), o.crown ? '#ffe7b0' : '#9ff2ff');
   const start = performance.now();
   const waveTick = setInterval(() => {
     const t = (performance.now() - start) / 1000;

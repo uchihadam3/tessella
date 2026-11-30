@@ -244,7 +244,7 @@ const P: AreaPuzzles = {
       target: '111000/101100/110110/011011/101001/111001',
       targetDisplay: 'world',
       difficulty: 8,
-      note: 'Coração: um labirinto com vários caminhos de um poço ao outro. Olhando ao longo dos corredores, a miragem só brilha no chão do caminho certo.',
+      note: 'Coração: um labirinto com vários caminhos de um poço ao outro. A areia do vento cobre o chão de todos, menos do certo — a pedra limpa, quase da cor da areia.',
     }),
     puzzle('mosaic.heart.3', {
       grid: `

@@ -253,7 +253,7 @@ faz sentido quando se percebe o truque — e o truque de cada um é diferente. N
 | 15 | pátio | **as peças**: blocos sobre hastes, espalhados; de um ponto só se encaixam no caminho |
 | 16 | fora do pátio | **o labirinto**: a planta é o painel; o único jeito de atravessar é o caminho |
 | 17 | coração | furos + reflexo: o ponto onde os furos se alinham fica sobre a água — só se vê no reflexo |
-| 18 | coração | labirinto + miragem: vários caminhos atravessam; olhando ao longo dos corredores, a miragem só brilha no certo |
+| 18 | coração | labirinto + areia: vários caminhos atravessam; a areia do vento cobre todos menos o certo, de pedra limpa quase da mesma cor |
 | 19 | coração | peças + altura: blocos nas dunas que só se encaixam vistos do alto do santuário |
 | 20 | coração | água + dedução: os canais secaram; pelas comportas, por onde ela correria |
 | 21 | coração | mica + miragem: metade do caminho brilha do lado oposto ao sol, a outra metade só aparece de longe, rente ao chão |

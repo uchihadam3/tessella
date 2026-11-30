@@ -1295,19 +1295,32 @@ export function ruinsAlignStation(a: AreaCtx, def: PuzzleDef, group: string, P: 
 /**
  * A roofless ruin of corridors taller than you, its plan the panel's grid: you go in at one well
  * and the only way through to the other well is the path. With `loops` there are several ways
- * through — then only the right one's floor shows a mirage, looking along a corridor.
+ * through — then sand lies over every cell but the right way's (bare stone, near the same colour).
  */
 export function mazeStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, floorM: THREE.Material, loops = 0): Panel {
   const v = unit(far), u = rightOf(v);
   const cs = 2.3, t = 0.32, WH = 2.6, n = Math.max(def.w, def.h), half = (n * cs) / 2;
   const rot = Math.atan2(-v.x, -v.z);
   const fy = levelOver(a, A, half + 1.5) + 0.1;
-  floorSlab(a.build, floorM, A.x, fy, A.z, n * cs + 3, n * cs + 3, rot, 2.2);
+  floorSlab(a.build, loops ? stone : floorM, A.x, fy, A.z, n * cs + 3, n * cs + 3, rot, 2.2);
   const at = frame(def.w, def.h, A, v, cs);
   const open = treeAround(def, def.id.length * 17 + 3, 1, loops);
   const { on, wells } = cellsOf(def);
   // with loops there are other ways through: only the right way's floor shows a mirage, looking along a corridor
-  if (loops) mirage(a, [...Array(def.w * def.h).keys()].filter((i) => on(i) && !wells.includes(i)).map((i) => at(Math.floor(i / def.w), i % def.w)), fy + 0.012, cs, rot, 5, 0.22);
+  // with loops there are other ways through: wind-blown sand lies in drifts over every cell but
+  // the right way's, whose stone floor is bare (sand and stone near the same colour: look closely)
+  if (loops) {
+    const sandM = M.sandSmooth();
+    const rnd = rand(def.id.length * 7 + 11);
+    for (let i = 0; i < def.w * def.h; i++) {
+      if (on(i)) continue;
+      const q = at(Math.floor(i / def.w), i % def.w);
+      for (let k = 0; k < 3; k++) {
+        const s0 = cs * (0.32 + rnd() * 0.12);
+        a.build.batch.add(G.sphere(1, 10), sandM, mtx(q.x + (rnd() - 0.5) * cs * 0.4, fy - 0.03, q.z + (rnd() - 0.5) * cs * 0.4, rnd() * 3, s0, 0.09 + rnd() * 0.05, s0 * 1.2));
+      }
+    }
+  }
   const wall = (p: V2, along: V2, len: number) => {
     const ry = Math.atan2(along.x, along.z);
     a.build.batch.add(G.box(t, WH, len + t, 0.02), stone, mtx(p.x, fy + WH / 2, p.z, ry));

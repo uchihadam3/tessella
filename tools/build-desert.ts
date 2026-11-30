@@ -36,7 +36,7 @@ const G: Record<string, Spec[]> = {
     { path: '11100/10110/110W0/0110W/00111', difficulty: 8, note: 'Coração: dois muros furados atrás de um tanque. O ponto onde os furos se alinham fica no ar, sobre a água — só se vê no reflexo.' },
     { path: '111000/101100/110110/011011/W01001/11100W', difficulty: 8, floor: true, note: 'Coração: um labirinto com vários caminhos de um poço ao outro. A areia do vento cobre o chão de todos, menos do certo — a pedra limpa, quase da cor da areia.' },
     { path: '01W000/110000/100111/111101/000011/W11110', difficulty: 8, note: 'Coração: blocos escuros sobre tocos nas dunas. Só se encaixam vistos do alto da escada do santuário.' },
-    { path: '111111/100001/11000W/011110/000011/00000W', difficulty: 9, floor: true, note: 'Coração: os mesmos canais, mas a água secou. Pelas comportas, deduzir por onde ela correria de um poço ao outro — sem se perder nos becos.' },
+    { path: '111111/100001/11000W/011110/000011/00000W', difficulty: 9, floor: true, note: 'Coração: os mesmos canais, a água secou e algumas comportas sumiram. Onde cada uma ficava sobrou uma marca, que só se vê lá de cima, do telhado do templo, olhando para baixo.' },
     { path: '00000/01111/1100W/101W0/11100', difficulty: 9, floor: true, note: 'Coração: um canteiro de areia onde metade do caminho é mica (só brilha do lado oposto ao sol) e a outra metade é miragem (só de longe, rente ao chão). Ver as duas, de lugares bem diferentes, e juntar.' },
   ],
 };

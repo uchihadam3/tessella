@@ -559,7 +559,7 @@ export function neighbours(def: PuzzleDef, i: number): number[] {
  * into `fill` of the other cells (the path stays the only way through). Extra edges (`loops`)
  * close loops — then there are other ways through too.
  */
-function treeAround(def: PuzzleDef, seed: number, fill = 1, loops = 0): Set<string> {
+export function treeAround(def: PuzzleDef, seed: number, fill = 1, loops = 0): Set<string> {
   const rnd = rand(seed);
   const { t, wells } = cellsOf(def);
   const edges = pathEdges(def);
@@ -1106,7 +1106,7 @@ export function glintStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, f
  * most of the channels. Water rises in one well and runs through every open channel — into dead
  * ends too. The path is the water's way from the one well to the other.
  */
-export function channelsStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, y: number, water = true): Panel {
+export function channelsStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, y: number, water = true, missing = 0): Panel {
   const v = unit(far), u = rightOf(v);
   const cs = 1.0, n = Math.max(def.w, def.h);
   const rot = Math.atan2(-v.x, -v.z);
@@ -1136,6 +1136,10 @@ export function channelsStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2
   }
   for (const i of wells) wellMouth(a, stone, at(Math.floor(i / def.w), i % def.w), top - 0.01, 0.3);
   const gateM = stone;
+  // gates that are gone: only the mark where each stood is left, seen only from high above
+  const gone = missing ? goneGates(def, open, missing) : new Set<string>();
+  const markM = new THREE.ShaderMaterial({ vertexShader: mirageVert, fragmentShader: markFrag, transparent: true, depthWrite: false });
+  const markGeo = flat(new THREE.PlaneGeometry(0.34, 0.11));
   for (let i = 0; i < def.w * def.h; i++) for (const j of neighbours(def, i)) {
     if (j < i) continue;
     const p = at(Math.floor(i / def.w), i % def.w), q = at(Math.floor(j / def.w), j % def.w);
@@ -1146,12 +1150,65 @@ export function channelsStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2
     ch.position.set(mid.x, top, mid.z);
     ch.rotation.y = ry;
     a.dynamic.add(ch);
-    if (!open.has(edgeKey(i, j))) a.build.batch.add(G.box(0.3, 0.2, 0.06, 0.01), gateM, mtx(mid.x, top + 0.1, mid.z, ry));
+    if (gone.has(edgeKey(i, j))) {
+      const mk = new THREE.Mesh(markGeo, markM);
+      mk.position.set(mid.x, top + 0.004, mid.z);
+      mk.rotation.y = ry;
+      mk.renderOrder = 4;
+      a.dynamic.add(mk);
+    } else if (!open.has(edgeKey(i, j))) a.build.batch.add(G.box(0.3, 0.2, 0.06, 0.01), gateM, mtx(mid.x, top + 0.1, mid.z, ry));
   }
   void u;
   const panel = lonePanel(a, def, group, P, face, y);
   panel.view.root.userData.clue = { x: A.x + v.x * (n * cs / 2 + 1.4), z: A.z + v.z * (n * cs / 2 + 1.4), tx: A.x, tz: A.z, look: 'down' };
   return panel;
+}
+
+/** the mark a gone gate left: shown only to an eye well above it (a roof), looking down */
+const markFrag = /* glsl */ `
+varying vec3 vW;
+void main() {
+  vec3 V = cameraPosition - vW;
+  float up = smoothstep(3.2, 4.4, V.y) * smoothstep(0.45, 0.7, normalize(V).y);
+  gl_FragColor = vec4(0.78, 0.68, 0.52, 0.95 * up);
+}`;
+
+/** how many ways (up to max) join the wells through the open channels, keeping the path's rules */
+export function channelRoutes(def: PuzzleDef, open: Set<string>, max = 3): number {
+  const { wells } = cellsOf(def);
+  const [A, B] = wells;
+  const on = new Set<number>([A]);
+  let n = 0;
+  const go = (i: number) => {
+    if (n >= max) return;
+    for (const j of neighbours(def, i)) {
+      if (on.has(j) || !open.has(edgeKey(i, j))) continue;
+      if (neighbours(def, j).some((k) => k !== i && on.has(k))) continue;
+      if (j === B) { n++; continue; }
+      if (wells.includes(j)) continue;
+      on.add(j);
+      if (!neighbours(def, j).includes(B) || open.has(edgeKey(j, B))) go(j);
+      on.delete(j);
+    }
+  };
+  go(A);
+  return n;
+}
+
+/** `k` closed channels whose gates are gone: with them open, the way is no longer one */
+export function goneGates(def: PuzzleDef, open: Set<string>, k: number): Set<string> {
+  const closed: string[] = [];
+  for (let i = 0; i < def.w * def.h; i++) for (const j of neighbours(def, i)) if (j > i && !open.has(edgeKey(i, j))) closed.push(edgeKey(i, j));
+  let best = new Set<string>(), bestN = 0;
+  for (let s = 1; s < 400; s++) {
+    const rnd = rand(def.id.length * 977 + s);
+    const pick = new Set<string>();
+    while (pick.size < Math.min(k, closed.length)) pick.add(closed[Math.floor(rnd() * closed.length)]);
+    const n = channelRoutes(def, new Set([...open, ...pick]), 4);
+    if (n > bestN) { best = pick; bestN = n; }
+    if (n >= 4) break;
+  }
+  return best;
 }
 
 // ───────────────────────── two pierced walls ─────────────────────────

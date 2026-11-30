@@ -85,7 +85,9 @@ function axes(id: AreaId) {
 }
 
 /** A stone gateway arch with a door that sinks when the intro chain is done. */
-function gateway(a: AreaCtx, x: number, z: number, faceAng: number, w: number, h: number, stoneMat: THREE.Material, doorMat: THREE.Material) {
+function gateway(a: AreaCtx, x: number, z: number, faceAng: number, w: number, h: number, stoneMat: THREE.Material, doorMat: THREE.Material): ReturnType<AreaCtx['stoneDoor']>;
+function gateway(a: AreaCtx, x: number, z: number, faceAng: number, w: number, h: number, stoneMat: THREE.Material, doorMat: THREE.Material, withDoor: false): null;
+function gateway(a: AreaCtx, x: number, z: number, faceAng: number, w: number, h: number, stoneMat: THREE.Material, doorMat: THREE.Material, withDoor = true) {
   const b = a.build;
   const y = a.y(x, z);
   const ry = -faceAng + Math.PI / 2; // arch spans perpendicular to the approach
@@ -94,6 +96,8 @@ function gateway(a: AreaCtx, x: number, z: number, faceAng: number, w: number, h
   a.world.collision.addBlocker({ x: x + px, z: z + pz, r: 0.9, y0: y - 1, y1: y + h + 2 });
   a.world.collision.addBlocker({ x: x - px, z: z - pz, r: 0.9, y0: y - 1, y1: y + h + 2 });
   a.exclude(x, z, w);
+  // (an open arch: the place has no door to open)
+  if (!withDoor) return null;
   return a.stoneDoor(`${a.id}.gate`, x, y - 0.3, z, w - 0.1, h - w / 2 + 0.2, ry, doorMat, 0.45);
 }
 
@@ -327,7 +331,7 @@ export function buildMold(world: World, pm: PanelManager): AreaCtx {
   a.frame = mat('moldFrame', { color: '#ddd5c4', roughness: 0.6, detail: 0.15, scale: 1.2, pattern: 'veins' });
   const ax = axes('mold');
   const gp = ax.at(-40, 0);
-  const gate = gateway(a, gp.x, gp.z, ax.ang, 4.6, 6.4, marble, M.woodDark());
+  gateway(a, gp.x, gp.z, ax.ang, 4.6, 6.4, marble, M.woodDark(), false);
   const L = (fw: number, side: number) => ax.at(fw, side);
   const F = { x: ax.f.x, z: ax.f.z }, nF = { x: -ax.f.x, z: -ax.f.z }, R = { x: ax.r.x, z: ax.r.z }, nR = { x: -ax.r.x, z: -ax.r.z };
   // heart: a tower of stacked blocks with stairs, totem on top
@@ -382,7 +386,6 @@ export function buildMold(world: World, pm: PanelManager): AreaCtx {
   ];
   placePieces(a, ht[1], { how: 'hanging', sizes: [5, 4, 4, 4, 7], spots: [null, null, null, L(1, -16), L(3.4, -17) ] });
   placePieces(a, ht[3], { how: 'flush', sizes: [8, 5, 6], spots: [null, L(4, 12), L(16, 10.4)] });
-  gate.openNow(false);
   // the quarry's own giant blocks (where nothing else stands) — the giant pieces hide among them
   const rnd = rng(77);
   for (let i = 0; i < 14; i++) {
@@ -567,7 +570,7 @@ export function buildMosaic(world: World, pm: PanelManager): AreaCtx {
     pierceStation(a, hd[0], 'heart', L(14.2, -1.2), nF, new THREE.Vector3(hEye.x, 2 * hWater - (cy + 1.62), hEye.z), nF, sand, cy, { tilt: 0.46, dA: 4.6, dB: 8.4, csB: 0.6, pool: { y: hWater, from: 0.45, to: 4.25, width: 5.2 } }),
     mazeStation(a, hd[1], 'heart', L(-5, -24.6), nR, L(-5, -33.5), nR, sand, sandS, 3),
     ruinsAlignStation(a, hd[2], 'heart', L(30.5, -18.2), nF, new THREE.Vector3(L(30.5, -8.35).x, roofY + 1.62, L(30.5, -8.35).z), nR, M.stoneDark(), M.iron(), cy, { tilt: -0.42, D0: 14, cs: 1.25, kMin: 0.62, kMax: 1.3 }),
-    channelsStation(a, hd[3], 'heart', L(21.2, 16), nF, L(26.2, 16), F, sand, lvl(L(26.2, 16), 3.6), false),
+    channelsStation(a, hd[3], 'heart', L(21.2, 16), nF, L(26.2, 16), F, sand, lvl(L(26.2, 16), 3.6), false, 6),
     glintStation(a, hd[4], 'heart', L(4.6, -11.4), R, L(1, -14.2), R, sand, sandS, cy, true),
   ];
   a.addTotem(S.x, S.z, roofY + 4.8);

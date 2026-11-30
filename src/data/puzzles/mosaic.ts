@@ -272,7 +272,7 @@ const P: AreaPuzzles = {
       target: '111111/100001/110001/011110/000011/000001',
       targetDisplay: 'world',
       difficulty: 9,
-      note: 'Coração: os mesmos canais, mas a água secou. Pelas comportas, deduzir por onde ela correria de um poço ao outro — sem se perder nos becos.',
+      note: 'Coração: os mesmos canais, a água secou e algumas comportas sumiram. Onde cada uma ficava sobrou uma marca, que só se vê lá de cima, do telhado do templo, olhando para baixo.',
     }),
     puzzle('mosaic.heart.5', {
       grid: `

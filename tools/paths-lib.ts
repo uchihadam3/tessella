@@ -10,7 +10,7 @@ import { solve } from '../src/puzzle/solver';
 import { solvePaths } from '../src/puzzle/pathsolver';
 
 /** path: W = well, 1 = path, 0 = dark. floor: read from any side. seen: '.' visible, '?' hidden */
-export type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean; measure?: Measure[]; /** the path cut into pieces: how many cells each piece has, in order from the first well */ pieces?: number[]; /** which of the pieces is missing from the place (deduce it) */ missing?: number; /** what the visible cells show: whether they are on the path (default), or only the measures */ seenShows?: 'path' | 'measure' };
+export type Spec = { path: string; note: string; difficulty: number; seen?: string; floor?: boolean; measure?: Measure[]; /** the path cut into pieces: how many cells each piece has, in order from the first well */ pieces?: number[]; /** which of the pieces is missing from the place (deduce it) */ missing?: number; /** what the visible cells show: whether they are on the path (default), or only the measures */ seenShows?: 'path' | 'measure'; /** what the place shows at every cell, for the world builder (exported as <seenName>_LAYOUT) */ layout?: string; /** the layout is pieces of a way (see `layoutPaths`): checked to leave one path */ pieceLayout?: boolean };
 
 /**
  * What the place gives instead of a drawing (checked to leave one answer, with `seen` if any):
@@ -123,11 +123,20 @@ for (const [group, list] of Object.entries(G)) {
       const same = all.solutions.filter((sol) => sol.reduce((x, y) => x + y, 0) === st.reduce((x, y) => x + y, 0) && cutsInto(orderOf(sol, w, def.h, firstWell), w, want, wild)).length;
       if (same !== 1) throw new Error(`${id}: the pieces fit ${same} paths among ${all.solutions.length}`);
     }
+    if (sp.layout && sp.pieceLayout) {
+      const wells = def.cells.map((c, j) => (c.glyph?.kind === 'well' ? j : -1)).filter((j) => j >= 0) as [number, number];
+      const lay = sp.layout.replace(/\//g, '');
+      const n = layoutPaths(w, def.h, wells, lay, 3);
+      if (n !== 1) throw new Error(`${id}: the pieces shown allow ${n} paths`);
+      const mine = typeOfPath(st, w, def.h, wells[0]);
+      for (const [j, t] of mine) if (!allows(lay[j], t)) throw new Error(`${id}: the layout does not hold its own path at ${j} (${lay[j]} vs ${t})`);
+    }
     out += `    puzzle('${id}', {\n      grid: \`\n${grid}\n      \`,\n      target: '${target}',\n      targetDisplay: 'world',\n      difficulty: ${sp.difficulty},\n      note: '${sp.note.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}',\n    }),\n`;
   });
   out += '  ],\n';
 }
 out += '  secret: [],\n};\n\nexport default P;\n\n/** What each panel lets you see (for the world builder): \'.\' visible, \'?\' hidden. */\nexport const ' + seenName + ': Record<string, string> = ' + JSON.stringify(Object.fromEntries(Object.entries(G).flatMap(([g, l]) => l.map((s, i) => [`${area}.${g}.${i + 1}`, s.seen ?? ''])).filter(([, v]) => v)), null, 2) + ';\n';
+  if (Object.values(G).some((l) => l.some((s) => s.layout))) out += '\n/** What the place shows at every cell (for the world builder). */\nexport const ' + seenName + '_LAYOUT: Record<string, string> = ' + JSON.stringify(Object.fromEntries(Object.entries(G).flatMap(([g, l]) => l.map((s, i) => [`${area}.${g}.${i + 1}`, s.layout ?? ''])).filter(([, v]) => v)), null, 2) + ';\n';
   writeFileSync(file, out);
   console.log('written', file);
 }
@@ -201,4 +210,55 @@ export function cutsInto(order: number[], w: number, want: string[], wild = 0): 
     return rec(0);
   };
   return tryFrom(order) || tryFrom([...order].reverse());
+}
+
+/**
+ * Pieces of a way, one character a cell: | - (straight), L J r 7 (bends: north+east, north+west,
+ * south+east, south+west), + (two ways crossing: the path goes straight either way), n s e w (a
+ * dead end going that way), ? (hidden: anything), . (nothing), W (a well).
+ */
+export type PathType = '|' | '-' | 'L' | 'J' | 'r' | '7';
+export const allows = (ch: string, t: PathType) => ch === '?' || ch === t || (ch === '+' && (t === '|' || t === '-'));
+/** the type of a cell of the path from the directions to its two neighbours on the path */
+export function typeOf(w: number, i: number, a: number, b: number): PathType {
+  const dir = (j: number) => (j === i - w ? 'N' : j === i + w ? 'S' : j === i + 1 ? 'E' : 'W');
+  const d = [dir(a), dir(b)].sort().join('');
+  return ({ NS: '|', EW: '-', EN: 'L', NW: 'J', ES: 'r', SW: '7' } as Record<string, PathType>)[d];
+}
+/** the type of every (non-well) cell of a path */
+export function typeOfPath(lit: Uint8Array | number[], w: number, h: number, from: number): [number, PathType][] {
+  const o = orderOf(lit, w, h, from);
+  const out: [number, PathType][] = [];
+  for (let k = 1; k < o.length - 1; k++) out.push([o[k], typeOf(w, o[k], o[k - 1], o[k + 1])]);
+  return out;
+}
+/** how many paths (up to `max`) join the wells going only through pieces that allow them */
+export function layoutPaths(w: number, h: number, wells: [number, number], lay: string, max = 2): number {
+  const [A, B] = wells;
+  const on = new Uint8Array(w * h);
+  const nb = (i: number) => { const r = Math.floor(i / w), c = i % w; const o: number[] = []; if (r > 0) o.push(i - w); if (r < h - 1) o.push(i + w); if (c > 0) o.push(i - 1); if (c < w - 1) o.push(i + 1); return o; };
+  let count = 0;
+  on[A] = 1;
+  const go = (prev: number, i: number) => {
+    if (count >= max) return;
+    for (const j of nb(i)) {
+      if (j === prev || on[j]) continue;
+      if (i !== A && !allows(lay[i], typeOf(w, i, prev, j))) continue;
+      if (j === B) {
+        // the end: nothing else of the path may touch it
+        if (nb(B).every((k) => k === i || !on[k])) count++;
+        continue;
+      }
+      if (lay[j] === 'W' || lay[j] === '.' || 'nsew'.includes(lay[j])) continue;
+      // nothing of the path but i may touch j, and j may not touch the end unless it goes there next
+      if (nb(j).some((k) => k !== i && on[k])) continue;
+      on[j] = 1;
+      if (nb(j).includes(B)) {
+        if (allows(lay[j], typeOf(w, j, i, B)) && nb(B).every((k) => k === j || !on[k])) count++;
+      } else go(i, j);
+      on[j] = 0;
+    }
+  };
+  go(-1, A);
+  return count;
 }

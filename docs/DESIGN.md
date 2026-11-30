@@ -242,7 +242,7 @@ faz sentido quando se percebe o truque — e o truque de cada um é diferente. N
 | 4 | avenida | a luz da pérgola cai num chão com a grade e os poços |
 | 5 | avenida | uma estela faz sombra; atrás dela está gravado |
 | 6 | avenida | **o cabo**: o cabo que liga o painel sai de um poço no chão, dobra pelas casas e entra no outro |
-| 7 | avenida | **o som**: lajes todas iguais; as do caminho soam ocas quando se anda por cima |
+| 7 | avenida | **a miragem**: uma placa de areia lisa; de perto nada, de longe e rente ao chão a miragem de água brilha nas casas do caminho |
 | 8 | avenida | **o que se mexe**: tiras de pano sobre cada casa; as de fora estão amarradas, as do caminho o vento balança |
 | 9 | avenida | **o rastro**: pegadas de um bicho de um poço d'água ao outro; o vento cobriu um trecho (deduzir) |
 | 10 | pátio | **o reflexo completa**: pedras saltadas num muro param na linha d'água; a outra metade é o reflexo |
@@ -253,7 +253,7 @@ faz sentido quando se percebe o truque — e o truque de cada um é diferente. N
 | 15 | pátio | **as peças**: blocos sobre hastes, espalhados; de um ponto só se encaixam no caminho |
 | 16 | fora do pátio | **o labirinto**: a planta é o painel; o único jeito de atravessar é o caminho |
 | 17 | coração | furos + reflexo: o ponto onde os furos se alinham fica sobre a água — só se vê no reflexo |
-| 18 | coração | labirinto + som: vários caminhos atravessam; só o chão de um soa oco |
+| 18 | coração | labirinto + miragem: vários caminhos atravessam; olhando ao longo dos corredores, a miragem só brilha no certo |
 | 19 | coração | peças + altura: blocos nas dunas que só se encaixam vistos do alto do santuário |
 | 20 | coração | água + dedução: os canais secaram; pelas comportas, por onde ela correria |
 | 21 | coração | sombra + duas lamparinas: cada pedra faz duas sombras; o caminho é só onde as duas caem juntas |
@@ -262,7 +262,7 @@ Nos desenhos de chão os dois poços nunca ficam em posições simétricas: dá 
 ambiguidade (`tools/build-desert.ts` confere).
 
 **Erro:** o painel inteiro pisca (como nos painéis de ambiente do Witness — mostrar quadrados entregaria a
-resposta). **Técnica:** `src/world/areas/desert.ts` (cobertura, pérgola, cabo, piso oco, tiras ao vento, rastro, reflexo, vidro vermelho, sombra, canais, muros furados, peças, labirinto);
+resposta). **Técnica:** `src/world/areas/desert.ts` (cobertura, pérgola, cabo, miragem, tiras ao vento, rastro, reflexo, vidro vermelho, sombra, canais, muros furados, peças, labirinto);
 `tools/build-desert.ts` escreve os painéis e confere que cada desenho é um caminho e que, nos de
 dedução, o que se vê basta para uma resposta só (`src/puzzle/pathsolver.ts`).
 

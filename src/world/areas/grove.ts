@@ -11,7 +11,7 @@
  *   lean       each tree of the path leans towards the next; the others lean any which way
  *   squirrel   now and then a squirrel runs from one hole to the other, stump to stump
  *   fireflies  fireflies blink, rarely, over the path's bushes
- *   frogs      frogs croak, unseen, under the path's lily pads (only heard)
+ *   frogs      now and then a frog climbs onto one of the path's lily pads, then slips back
  *   flock      now and then a flock flies over in the path's formation
  *   bark       a deer has rubbed the bark of the path's trees, at its height
  *   drips      drops from the canopy fall only into the path's puddles
@@ -609,7 +609,7 @@ export function firefliesStation(a: AreaCtx, def: PuzzleDef, group: string, P: V
 
 // ───────────────────────── 10. frogs (heard) ─────────────────────────
 
-/** a pond of lily pads; under the path's pads frogs croak, never seen. `fog`: a ground fog lies on it */
+/** a pond of lily pads; now and then a frog climbs up onto one of the path's pads, croaks and slips back. `fog`: a ground fog lies on it */
 export function frogsStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, fog = false): Panel {
   const v = unit(far);
   const cs = 1.25, n = Math.max(def.w, def.h), half = (n * cs) / 2;
@@ -632,7 +632,18 @@ export function frogsStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, f
   const rnd = rand(def.id.length * 23 + 1);
   const pad = new THREE.CircleGeometry(0.38, 16, 0.3, Math.PI * 2 - 0.3);
   const padM = new THREE.MeshStandardMaterial({ color: '#4f7a2e', roughness: 0.6, side: THREE.DoubleSide });
-  const croakers: { q: V2; next: number }[] = [];
+  const croakers: { q: V2; next: number; frog: THREE.Group; up: number }[] = [];
+  const frogM = new THREE.MeshStandardMaterial({ color: '#5f7d33', roughness: 0.6 });
+  const makeFrog = () => {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), frogM);
+    body.scale.set(1, 0.6, 1.2);
+    const eyeG = new THREE.SphereGeometry(0.025, 8, 6);
+    for (const s of [-1, 1]) { const e = new THREE.Mesh(eyeG, frogM); e.position.set(s * 0.045, 0.05, 0.06); g.add(e); }
+    g.add(body);
+    g.visible = false;
+    return g;
+  };
   for (let i = 0; i < def.w * def.h; i++) {
     const q = cellPos(def, at, i);
     const m = new THREE.Mesh(flat(pad.clone()), padM);
@@ -647,14 +658,18 @@ export function frogsStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, f
       a.dynamic.add(fl);
       if (fog) a.build.batch.add(G.cyl(0.015, 0.015, 1.0, 4), padM, mtx(q.x, wy + 0.5, q.z));
     }
-    if (on(i)) croakers.push({ q, next: 1 + rnd() * 6 });
+    if (on(i)) { const frog = makeFrog(); a.dynamic.add(frog); croakers.push({ q, next: 2 + rnd() * 12, frog, up: 0 }); }
   }
   const cam = camOf(a);
   a.onUpdate((dt) => {
     if (Math.hypot(cam.x - A.x, cam.z - A.z) > 30) return;
+    // now and then a frog climbs up onto its pad (and croaks), then slips back into the water
     for (const f of croakers) {
       f.next -= dt;
-      if (f.next <= 0) { f.next = 3.5 + rnd() * 6; audio.soundAt('frog', f.q.x, wy + 0.05, f.q.z); }
+      if (f.next <= 0) { f.next = 9 + rnd() * 14; f.up = 2.2; audio.soundAt('frog', f.q.x, wy + 0.05, f.q.z); }
+      f.up = Math.max(0, f.up - dt);
+      f.frog.visible = f.up > 0;
+      if (f.up > 0) f.frog.position.set(f.q.x, wy + 0.03 + Math.min(1, f.up * 3, (2.2 - f.up) * 6) * 0.04, f.q.z);
     }
   });
   if (fog) groundFog(a, A, v, n * cs + 1.4, wy + 0.05, def, null);

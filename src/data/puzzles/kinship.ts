@@ -137,7 +137,7 @@ const P: AreaPuzzles = {
       target: '01110/11010/10011/00001/11111',
       targetDisplay: 'world',
       difficulty: 7,
-      note: 'Sapos coaxam escondidos nas folhas de lírio do caminho — só se ouvem.',
+      note: 'Sapos escondidos na água: de vez em quando um sobe numa folha de lírio do caminho, coaxa e mergulha de novo.',
     }),
     puzzle('kinship.oak.2', {
       grid: `
@@ -233,7 +233,7 @@ const P: AreaPuzzles = {
       target: '111000/101100/100100/110110/011001/001111',
       targetDisplay: 'world',
       difficulty: 9,
-      note: 'Coração: sapos coaxando dentro da neblina.',
+      note: 'Coração: os sapos, dentro da neblina — só se vê um de vez em quando, entre a névoa.',
     }),
     puzzle('kinship.heart.4', {
       grid: `

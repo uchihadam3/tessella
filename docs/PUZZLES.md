@@ -86,7 +86,7 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
-| kinship.oak.1 | 5×5 | well + Placa | 1 | 7 | Sapos coaxam escondidos nas folhas de lírio do caminho — só se ouvem. |
+| kinship.oak.1 | 5×5 | well + Placa | 1 | 7 | Sapos escondidos na água: de vez em quando um sobe numa folha de lírio do caminho, coaxa e mergulha de novo. |
 | kinship.oak.2 | 5×5 | well + Placa | 1 | 7 | De tempos em tempos, um bando de pássaros cruza o céu em formação: o caminho. |
 | kinship.oak.3 | 5×5 | well + Placa | 1 | 7 | Um cervo roçou a casca só das árvores do caminho, na altura dele. |
 | kinship.oak.4 | 5×5 | well + Placa | 1 | 8 | Pingos da copa caem só em algumas poças e fazem ondinhas. |
@@ -98,7 +98,7 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 |---|---|---|---|---|---|
 | kinship.heart.1 | 6×6 | well + Placa | 1 | 9 | Coração: pedras no riacho, e formigas atravessando pelas firmes — só até a metade. |
 | kinship.heart.2 | 6×6 | well + Placa | 1 | 9 | Coração: o esquilo só corre quando os pássaros estão calmos — e eles só ficam calmos se você está longe. |
-| kinship.heart.3 | 6×6 | well + Placa | 1 | 9 | Coração: sapos coaxando dentro da neblina. |
+| kinship.heart.3 | 6×6 | well + Placa | 1 | 9 | Coração: os sapos, dentro da neblina — só se vê um de vez em quando, entre a névoa. |
 | kinship.heart.4 | 6×6 | well + Placa | 1 | 10 | Coração: vaga-lumes sobre as poças, e pingos que caem só em algumas. |
 | kinship.heart.5 | 6×6 | well + Placa | 1 | 10 | Coração: o bando mostra a primeira metade; as árvores inclinadas, a partir do outro poço, a outra. |
 
@@ -394,7 +394,7 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | mosaic.light.1 | 4×4 | well + Placa | 1 | 2 | A luz da pérgola cai no chão, ao lado do painel; os poços no piso dizem que aquele chão é o painel. |
 | mosaic.light.2 | 4×4 | well + Placa | 1 | 3 | Uma estela faz sombra num pedaço do caminho; atrás dela o caminho inteiro está gravado. |
 | mosaic.light.3 | 5×5 | well + Placa | 1 | 3 | O próprio cabo que liga este painel faz o caminho: sai de um poço no chão, dobra pelas casas e entra no outro. |
-| mosaic.light.4 | 5×5 | well + Placa | 1 | 4 | Um piso de lajes todas iguais. Não há nada para ver — mas andando por cima, as lajes do caminho soam ocas. |
+| mosaic.light.4 | 5×5 | well + Placa | 1 | 4 | Uma placa de areia lisa com os dois poços, sem nada. De perto não se vê nada; de longe, olhando rente ao chão, uma miragem de água brilha nas casas do caminho. |
 | mosaic.light.5 | 5×5 | well + Placa | 1 | 4 | Tiras de pano penduradas sobre cada casa. As de fora do caminho estão amarradas no chão; as do caminho estão soltas e o vento as balança. |
 | mosaic.light.6 | 5×5 | well + Placa | 1 | 5 | O rastro de um bicho que foi de um poço d'água ao outro — o vento cobriu um trecho de areia, e o resto se deduz. |
 
@@ -415,7 +415,7 @@ Gerado por `npm run verify:puzzles`. Cada linha: id, tamanho, linguagens, soluç
 | id | tamanho | linguagens | soluções | dif. | percepção |
 |---|---|---|---|---|---|
 | mosaic.heart.1 | 5×5 | well + Placa | 1 | 8 | Coração: dois muros furados atrás de um tanque. O ponto onde os furos se alinham fica no ar, sobre a água — só se vê no reflexo. |
-| mosaic.heart.2 | 6×6 | well + Placa | 1 | 8 | Coração: um labirinto com vários caminhos de um poço ao outro. Só o chão de um deles soa oco. |
+| mosaic.heart.2 | 6×6 | well + Placa | 1 | 8 | Coração: um labirinto com vários caminhos de um poço ao outro. Olhando ao longo dos corredores, a miragem só brilha no chão do caminho certo. |
 | mosaic.heart.3 | 6×6 | well + Placa | 1 | 8 | Coração: blocos escuros sobre tocos nas dunas. Só se encaixam vistos do alto da escada do santuário. |
 | mosaic.heart.4 | 6×6 | well + Placa | 1 | 9 | Coração: os mesmos canais, mas a água secou. Pelas comportas, deduzir por onde ela correria de um poço ao outro — sem se perder nos becos. |
 | mosaic.heart.5 | 5×5 | well + Placa | 1 | 9 | Coração: duas lamparinas, uma escultura — cada pedra faz duas sombras. O caminho é só onde as duas caem juntas, a sombra mais escura. |

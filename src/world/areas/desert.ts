@@ -16,8 +16,8 @@
  *             spot (marked by footprints)
  *
  * From the sixth panel on there is no drawing of the panel anywhere: the answer comes out of
- * something in the world, and each panel has its own trick — the route of its own cable, slabs that
- * ring hollow underfoot, cloth strips of which only some move, an animal's tracks, stones on a wall
+ * something in the world, and each panel has its own trick — the route of its own cable, a mirage
+ * seen only from afar, cloth strips of which only some move, an animal's tracks, stones on a wall
  * completed by their reflection, a scribbled wall read through red glass, a lamp's shadow, water in
  * channels, pierced walls or scattered blocks that line up from one spot, a maze; in the heart, two
  * of those at once.
@@ -601,30 +601,58 @@ export function wellMouth(a: AreaCtx, stone: THREE.Material, q: V2, y: number, r
   a.dynamic.add(d);
 }
 
-// ───────────────────────── the floor that sounds hollow ─────────────────────────
+// ───────────────────────── the mirage ─────────────────────────
+
+const mirageVert = /* glsl */ `
+varying vec3 vW;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const mirageFrag = /* glsl */ `
+uniform float uTime, uNear, uGraze;
+varying vec3 vW;
+void main() {
+  vec3 V = cameraPosition - vW;
+  float d = length(V);
+  V /= d;
+  // like a real mirage: the hot ground shows the sky only seen very slantwise, from afar
+  float graze = 1.0 - smoothstep(uGraze * 0.55, uGraze, V.y);
+  float far = smoothstep(uNear, uNear * 1.5, d);
+  float sh = 0.55 + 0.45 * sin(vW.x * 3.1 + uTime * 2.3) * sin(vW.z * 2.7 - uTime * 1.7);
+  vec3 col = mix(vec3(0.70, 0.80, 0.90), vec3(0.96, 0.98, 1.0), sh * 0.6);
+  gl_FragColor = vec4(col, graze * far * (0.35 + 0.35 * sh));
+}`;
+
+/** shimmering "water" on the given cells, seen only from afar, very slantwise */
+function mirage(a: AreaCtx, cells: V2[], y: number, cs: number, rot: number, near: number, graze: number) {
+  const u = { uTime: { value: 0 }, uNear: { value: near }, uGraze: { value: graze } };
+  const m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: mirageVert, fragmentShader: mirageFrag, transparent: true, depthWrite: false });
+  const geo = flat(new THREE.PlaneGeometry(cs * 1.02, cs * 1.02));
+  for (const q of cells) {
+    const me = new THREE.Mesh(geo, m);
+    me.position.set(q.x, y, q.z);
+    me.rotation.y = rot;
+    me.renderOrder = 4;
+    a.dynamic.add(me);
+  }
+  a.onUpdate((_, t) => { u.uTime.value = t; });
+}
 
 /**
- * A square of plain, identical slabs with two well-mouths. Nothing on it shows the way — but walk
- * on it: the slabs of the path ring hollow under your feet, the others are solid.
- * (With `loops`, a maze stands on it instead — see mazeStation.)
+ * A plate of smooth, hot sand with two well-mouths, and nothing on it. Close by there is nothing to
+ * see; from far off, looking along the ground, a mirage of water shimmers on the path's cells.
  */
-export function hollowStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, slab: THREE.Material, y?: number): Panel {
+export function mirageStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, plate: THREE.Material): Panel {
   const v = unit(far);
-  const cs = 1.1, n = Math.max(def.w, def.h), half = (n * cs) / 2;
+  const cs = 1.3, n = Math.max(def.w, def.h), half = (n * cs) / 2;
   const rot = Math.atan2(-v.x, -v.z);
-  const fy = (y ?? levelOver(a, A, half + 0.8)) + 0.08;
-  floorSlab(a.build, stone, A.x, fy, A.z, n * cs + 1.2, n * cs + 1.2, rot, y === undefined ? 1.6 : 0.1);
+  const fy = levelOver(a, A, half + 0.8) + 0.06;
+  floorSlab(a.build, plate, A.x, fy, A.z, n * cs + 1.2, n * cs + 1.2, rot, 1.6, 'sand');
   const at = frame(def.w, def.h, A, v, cs);
   const { on, wells } = cellsOf(def);
-  for (let i = 0; i < def.w * def.h; i++) {
-    const q = at(Math.floor(i / def.w), i % def.w);
-    a.build.batch.add(G.box(cs * 0.97, 0.06, cs * 0.97, 0.01), slab, mtx(q.x, fy + 0.03, q.z, rot));
-    a.world.collision.addFloor({ x: q.x, z: q.z, hw: cs / 2, hd: cs / 2, rot, top: fy + 0.061, bottom: fy - 0.2, surface: on(i) && !wells.includes(i) ? 'hollow' : 'stone' });
-  }
-  for (const i of wells) wellMouth(a, stone, at(Math.floor(i / def.w), i % def.w), fy + 0.06);
+  for (const i of wells) wellMouth(a, stone, at(Math.floor(i / def.w), i % def.w), fy);
+  mirage(a, [...Array(def.w * def.h).keys()].filter((i) => on(i)).map((i) => at(Math.floor(i / def.w), i % def.w)), fy + 0.012, cs, rot, 11, 0.13);
   a.exclude(A.x, A.z, half + 2);
-  const panel = lonePanel(a, def, group, P, face, y);
-  panel.view.root.userData.clue = { x: A.x, z: A.z, tx: A.x + v.x, tz: A.z + v.z, look: 'down', walk: pathOrder(def).map((i) => at(Math.floor(i / def.w), i % def.w)) };
+  const panel = lonePanel(a, def, group, P, face);
+  panel.view.root.userData.clue = { x: A.x - v.x * 16, z: A.z - v.z * 16, tx: A.x, tz: A.z, up: fy };
   return panel;
 }
 
@@ -1293,7 +1321,7 @@ export function ruinsAlignStation(a: AreaCtx, def: PuzzleDef, group: string, P: 
 /**
  * A roofless ruin of corridors taller than you, its plan the panel's grid: you go in at one well
  * and the only way through to the other well is the path. With `loops` there are several ways
- * through — then the floor of the right one rings hollow.
+ * through — then only the right one's floor shows a mirage, looking along a corridor.
  */
 export function mazeStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, far: V2, stone: THREE.Material, floorM: THREE.Material, loops = 0): Panel {
   const v = unit(far), u = rightOf(v);
@@ -1304,11 +1332,8 @@ export function mazeStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, fa
   const at = frame(def.w, def.h, A, v, cs);
   const open = treeAround(def, def.id.length * 17 + 3, 1, loops);
   const { on, wells } = cellsOf(def);
-  // floors: the path rings hollow in a maze with loops
-  if (loops) for (let i = 0; i < def.w * def.h; i++) {
-    const q = at(Math.floor(i / def.w), i % def.w);
-    a.world.collision.addFloor({ x: q.x, z: q.z, hw: cs / 2, hd: cs / 2, rot, top: fy + 0.001, bottom: fy - 0.3, surface: on(i) && !wells.includes(i) ? 'hollow' : 'stone' });
-  }
+  // with loops there are other ways through: only the right way's floor shows a mirage, looking along a corridor
+  if (loops) mirage(a, [...Array(def.w * def.h).keys()].filter((i) => on(i) && !wells.includes(i)).map((i) => at(Math.floor(i / def.w), i % def.w)), fy + 0.012, cs, rot, 5, 0.22);
   const wall = (p: V2, along: V2, len: number) => {
     const ry = Math.atan2(along.x, along.z);
     a.build.batch.add(G.box(t, WH, len + t, 0.02), stone, mtx(p.x, fy + WH / 2, p.z, ry));

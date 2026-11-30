@@ -94,7 +94,7 @@ const P: AreaPuzzles = {
       target: '11000/01000/11000/10011/11110',
       targetDisplay: 'world',
       difficulty: 4,
-      note: 'Um piso de lajes todas iguais. Não há nada para ver — mas andando por cima, as lajes do caminho soam ocas.',
+      note: 'Uma placa de areia lisa com os dois poços, sem nada. De perto não se vê nada; de longe, olhando rente ao chão, uma miragem de água brilha nas casas do caminho.',
     }),
     puzzle('mosaic.light.5', {
       grid: `
@@ -244,7 +244,7 @@ const P: AreaPuzzles = {
       target: '111000/101100/110110/011011/101001/111001',
       targetDisplay: 'world',
       difficulty: 8,
-      note: 'Coração: um labirinto com vários caminhos de um poço ao outro. Só o chão de um deles soa oco.',
+      note: 'Coração: um labirinto com vários caminhos de um poço ao outro. Olhando ao longo dos corredores, a miragem só brilha no chão do caminho certo.',
     }),
     puzzle('mosaic.heart.3', {
       grid: `

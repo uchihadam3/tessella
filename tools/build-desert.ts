@@ -19,7 +19,7 @@ const G: Record<string, Spec[]> = {
     { path: 'W100/0100/0111/000W', difficulty: 3, note: 'Uma estela faz sombra num pedaço do caminho; atrás dela o caminho inteiro está gravado.' },
     // from here on nothing shows the drawing: each panel has its own way to be found
     { path: '00W00/00100/01100/01000/0111W', difficulty: 3, floor: true, note: 'O próprio cabo que liga este painel faz o caminho: sai de um poço no chão, dobra pelas casas e entra no outro.' },
-    { path: 'W1000/01000/11000/1001W/11110', difficulty: 4, floor: true, note: 'Um piso de lajes todas iguais. Não há nada para ver — mas andando por cima, as lajes do caminho soam ocas.' },
+    { path: 'W1000/01000/11000/1001W/11110', difficulty: 4, floor: true, note: 'Uma placa de areia lisa com os dois poços, sem nada. De perto não se vê nada; de longe, olhando rente ao chão, uma miragem de água brilha nas casas do caminho.' },
     { path: '0W000/01110/W0011/11001/01111', difficulty: 4, floor: true, note: 'Tiras de pano penduradas sobre cada casa. As de fora do caminho estão amarradas no chão; as do caminho estão soltas e o vento as balança.' },
     { path: '00111/0110W/110W0/10010/11110', difficulty: 5, floor: true, seen: '...../...../...../??.../??...', note: 'O rastro de um bicho que foi de um poço d\'água ao outro — o vento cobriu um trecho de areia, e o resto se deduz.' },
   ],
@@ -34,7 +34,7 @@ const G: Record<string, Spec[]> = {
   ],
   heart: [
     { path: '11100/10110/110W0/0110W/00111', difficulty: 8, note: 'Coração: dois muros furados atrás de um tanque. O ponto onde os furos se alinham fica no ar, sobre a água — só se vê no reflexo.' },
-    { path: '111000/101100/110110/011011/W01001/11100W', difficulty: 8, floor: true, note: 'Coração: um labirinto com vários caminhos de um poço ao outro. Só o chão de um deles soa oco.' },
+    { path: '111000/101100/110110/011011/W01001/11100W', difficulty: 8, floor: true, note: 'Coração: um labirinto com vários caminhos de um poço ao outro. Olhando ao longo dos corredores, a miragem só brilha no chão do caminho certo.' },
     { path: '01W000/110000/100111/111101/000011/W11110', difficulty: 8, note: 'Coração: blocos escuros sobre tocos nas dunas. Só se encaixam vistos do alto da escada do santuário.' },
     { path: '111111/100001/11000W/011110/000011/00000W', difficulty: 9, floor: true, note: 'Coração: os mesmos canais, mas a água secou. Pelas comportas, deduzir por onde ela correria de um poço ao outro — sem se perder nos becos.' },
     { path: '00000/01111/1100W/101W0/11100', difficulty: 9, note: 'Coração: duas lamparinas, uma escultura — cada pedra faz duas sombras. O caminho é só onde as duas caem juntas, a sombra mais escura.' },

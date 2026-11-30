@@ -13,7 +13,7 @@ import type { PuzzleDef } from '../../puzzle/types';
 import type { AreaId } from '../../data/areas';
 import { rng } from '../noise';
 import { audio } from '../../audio';
-import { hoodStation, pergolaStation, cableStation, hollowStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, shadowStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
+import { hoodStation, pergolaStation, cableStation, mirageStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, shadowStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
 import { DESERT_SEEN } from '../../data/puzzles/mosaic';
 import { leavesStation, mushroomStation, birdsStation, stonesStation, antsStation, shedStation, leanStation, squirrelStation, firefliesStation, frogsStation, flockStation, flock, barkStation, dripsStation, dripsAndFliesStation, fogStation } from './grove';
 
@@ -491,7 +491,7 @@ export function buildMosaic(world: World, pm: PanelManager): AreaCtx {
     pergolaStation(a, ld[0], 'light', L(-34, 3.6), R, sand, sandS),
     pergolaStation(a, ld[1], 'light', L(-34, -3.6), nR, sand, sandS, { stele: { fromCol: 2, cols: 2 } }),
     cableStation(a, ld[2], 'light', cableA, nR, sandS, lvl(cableA, 3.2)),
-    hollowStation(a, ld[3], 'light', L(-27, -12.4), R, L(-27, -7.6), F, sand, sandS),
+    mirageStation(a, ld[3], 'light', L(-27, -12.6), R, L(-27, -7.6), F, sand, sandS),
     swayStation(a, ld[4], 'light', L(-26.6, 15.2), F, L(-21.6, 15.2), F, M.woodDark(), sand),
     tracksStation(a, ld[5], 'light', L(-21.5, -12), nR, L(-21.5, -16.2), nR, sand, DESERT_SEEN['mosaic.light.6'] ?? ''),
   ];

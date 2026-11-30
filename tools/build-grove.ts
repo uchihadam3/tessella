@@ -23,7 +23,7 @@ const G: Record<string, Spec[]> = {
     { path: '11W00/100W1/11001/01011/01110', difficulty: 6, floor: true, note: 'Vaga-lumes piscam, raros, sobre as moitas do caminho.' },
   ],
   oak: [
-    { path: '01110/11010/W0011/00001/W1111', difficulty: 7, floor: true, note: 'Sapos coaxam escondidos nas folhas de lírio do caminho — só se ouvem.' },
+    { path: '01110/11010/W0011/00001/W1111', difficulty: 7, floor: true, note: 'Sapos escondidos na água: de vez em quando um sobe numa folha de lírio do caminho, coaxa e mergulha de novo.' },
     { path: '00111/00101/00101/11101/W00W1', difficulty: 7, floor: true, note: 'De tempos em tempos, um bando de pássaros cruza o céu em formação: o caminho.' },
     { path: '11110/W0011/00001/11101/W0111', difficulty: 7, floor: true, note: 'Um cervo roçou a casca só das árvores do caminho, na altura dele.' },
     { path: 'W1111/00001/11101/10111/1W000', difficulty: 8, floor: true, note: 'Pingos da copa caem só em algumas poças e fazem ondinhas.' },
@@ -32,7 +32,7 @@ const G: Record<string, Spec[]> = {
   heart: [
     { path: '1W0111/101101/10W001/100111/100100/111100', difficulty: 9, floor: true, note: 'Coração: pedras no riacho, e formigas atravessando pelas firmes — só até a metade.' },
     { path: '00W000/111000/100111/110W01/011001/001111', difficulty: 9, floor: true, note: 'Coração: o esquilo só corre quando os pássaros estão calmos — e eles só ficam calmos se você está longe.' },
-    { path: '111000/101100/100100/1101W0/01100W/001111', difficulty: 9, floor: true, note: 'Coração: sapos coaxando dentro da neblina.' },
+    { path: '111000/101100/100100/1101W0/01100W/001111', difficulty: 9, floor: true, note: 'Coração: os sapos, dentro da neblina — só se vê um de vez em quando, entre a névoa.' },
     { path: '111100/100110/100011/10W101/100101/11110W', difficulty: 10, floor: true, note: 'Coração: vaga-lumes sobre as poças, e pingos que caem só em algumas.' },
     { path: '111000/10W000/100111/10010W/101100/111000', difficulty: 10, floor: true, note: 'Coração: o bando mostra a primeira metade; as árvores inclinadas, a partir do outro poço, a outra.' },
   ],

@@ -88,7 +88,8 @@ export const STRINGS = {
     creditsText: [
       ['Uma produção', 'Uchihadam Production'],
       ['Criação e direção', 'Uchihadam'],
-      ['Design, programação, arte e música', 'Uchihadam Production com Claude'],
+      ['Design, programação e arte', 'Uchihadam Production com Claude'],
+      ['Música (CC0, OpenGameArt)', 'kistol · centurionofwar · nene · tozan · Komiku · Polygondan · tsorthan-grove · haeldb · Joth · randommind · synth-thetic'],
       ['Inspirado pelo jeito de ensinar sem palavras de', 'The Witness (Thekla, Inc.)'],
       ['Feito com', 'Three.js · Web Audio · TypeScript'],
     ],
@@ -182,7 +183,8 @@ export const STRINGS = {
     creditsText: [
       ['A production by', 'Uchihadam Production'],
       ['Created and directed by', 'Uchihadam'],
-      ['Design, code, art and music', 'Uchihadam Production with Claude'],
+      ['Design, code and art', 'Uchihadam Production with Claude'],
+      ['Music (CC0, OpenGameArt)', 'kistol · centurionofwar · nene · tozan · Komiku · Polygondan · tsorthan-grove · haeldb · Joth · randommind · synth-thetic'],
       ['Inspired by the wordless teaching of', 'The Witness (Thekla, Inc.)'],
       ['Made with', 'Three.js · Web Audio · TypeScript'],
     ],

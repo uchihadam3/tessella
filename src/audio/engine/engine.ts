@@ -7,6 +7,7 @@ import type { AmbienceLayer, AudioAPI, MusicCue, SpatialHandle, Surface, Volumes
 import { Ambience, Spatial } from './ambience';
 import { Core } from './core';
 import { type Cue, Director, type Progress } from './music';
+import { Tracks, TRACK_FOR } from './tracks';
 import { Sfx } from './sfx';
 import { Renderer } from './render';
 import { BufferBank } from './synth';
@@ -50,6 +51,7 @@ class Engine {
   core: Core | null = null;
   bank: BufferBank | null = null;
   director: Director | null = null;
+  tracks: Tracks | null = null;
   sfx: Sfx | null = null;
   amb: Ambience | null = null;
   spatial: Spatial | null = null;
@@ -108,6 +110,7 @@ class Engine {
         bank.warm('celesta', 62, 96, 1);
         bank.warm('piano', 48, 76, 1);
         this.director = new Director(core, bank, makeTheme);
+        this.tracks = new Tracks(core);
         this.sfx = new Sfx(core, bank);
         this.amb = new Ambience(core, bank);
         this.spatial = new Spatial(core, bank);
@@ -124,7 +127,7 @@ class Engine {
         }
         this.pending = [];
         this.timer = window.setInterval(() => this.tick(), TICK_MS);
-        if (this.cue) this.director.set(this.cue.cue, this.cue.fade);
+        if (this.cue) this.setMusic(this.cue.cue, this.cue.fade);
         await settle(resuming, 150);
       } catch (e) {
         report('unlock', e);
@@ -149,7 +152,21 @@ class Engine {
 
   setMusic(cue: Cue, fade = 4): void {
     this.cue = { cue, fade };
-    this.director?.set(cue, fade);
+    if (!this.director || !this.tracks) return;
+    const tracks = this.tracks, director = this.director;
+    if (!TRACK_FOR[cue]) {
+      tracks.stop(fade);
+      director.set(cue, fade);
+      return;
+    }
+    // a recorded track for this place: the generated music steps aside while it loads and plays;
+    // if it cannot be had (offline single file), the generated theme plays instead
+    director.set('silence', Math.min(fade, 2));
+    void tracks.play(cue, fade).then((ok) => {
+      if (this.cue?.cue !== cue) return;
+      if (!ok) director.set(cue, fade);
+      tracks.forgetOthers();
+    });
   }
 }
 

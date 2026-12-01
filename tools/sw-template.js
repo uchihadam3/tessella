@@ -43,6 +43,16 @@ self.addEventListener('fetch', (e) => {
     })());
     return;
   }
+  // the music: kept once heard, in its own cache (it does not change between versions)
+  if (url.pathname.includes('/music/')) {
+    e.respondWith(
+      caches.open('music-tessella').then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
+        if (res.ok) c.put(req, res.clone());
+        return res;
+      }))),
+    );
+    return;
+  }
   e.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then(async (res) => {
       if (res.ok && url.pathname.includes('/icons/')) (await caches.open(CACHE)).put(req, res.clone());

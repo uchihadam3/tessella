@@ -21,7 +21,7 @@ import { G, mtx, floorSlab } from '../arch';
 import { M, mat } from '../materials';
 import type { Panel } from '../../puzzle/panels';
 import type { PuzzleDef } from '../../puzzle/types';
-import { type V2, frame, flat, unit, rightOf, lonePanel, pathOrder, cellsOf, rand, levelOver, stoneRing } from './desert';
+import { bake, type V2, frame, flat, unit, rightOf, lonePanel, pathOrder, cellsOf, rand, levelOver, stoneRing } from './desert';
 
 export type Measure = 'rows' | 'cols' | 'neighbours';
 export interface FieldOpts {
@@ -159,7 +159,7 @@ export function fieldStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, f
     const pl = new THREE.Mesh(flat(new THREE.PlaneGeometry(cs - 0.16, cs - 0.16)), flooded ? deep : water);
     pl.position.set(q.x, flooded ? fy + 0.2 : wy, q.z);
     pl.rotation.y = rot;
-    a.dynamic.add(pl);
+    bake(a, pl);
     if (wells.includes(i)) wellStone(a, q, fy + 0.02, (o.runs || o.show === 'growth') && i === m.start);
     if (flooded) continue;
     if (o.show === 'harvest') {
@@ -214,7 +214,7 @@ export function fieldStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, f
         const s = new THREE.Mesh(new THREE.PlaneGeometry(cs * 0.6, 0.05), stain);
         s.position.set(q.x - v.x * 0.205, fy + 0.25 + j * 0.24, q.z - v.z * 0.205);
         s.rotation.y = Math.atan2(-v.x, -v.z);
-        a.dynamic.add(s);
+        bake(a, s);
       }
     }
   }

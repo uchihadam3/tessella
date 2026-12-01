@@ -381,7 +381,8 @@ export function pergolaStation(a: AreaCtx, def: PuzzleDef, group: string, V: V2,
     a.build.batch.add(G.sphere(1, 20), M.sandSmooth(), mtx(q.x, fy - 0.08, q.z, ry, eu * 1.55, 0.28, ev * 1.55));
   }
 
-  a.dynamic.add(g);
+  if (o.gleam) a.dynamic.add(g);
+  else bake(a, g); // (still: merged)
   const panel = sidePanel(a, def, group, V, v, (w * cs) / 2, o.y !== undefined ? o.y : undefined);
   panel.view.root.userData.clue = { x: V.x, z: V.z, tx: pc.x, tz: pc.z, y: fy };
   if (o.spot) panel.view.root.userData.spot = o.spot;
@@ -439,6 +440,12 @@ export const groundY = (a: AreaCtx, x: number, z: number) => a.world.collision.g
  * Citadel puts two or three of the island's ways together for one panel).
  */
 export const SHARE: { panel: Panel | null } = { panel: null };
+
+/** a still object put into the area's merged geometry (few draw calls) instead of drawn on its own */
+export function bake(a: AreaCtx, o: THREE.Object3D) {
+  o.updateMatrixWorld(true);
+  o.traverse((m) => { const mm = m as THREE.Mesh; if (mm.isMesh && !(mm as THREE.InstancedMesh).isInstancedMesh) a.build.batch.add(mm.geometry, mm.material as THREE.Material, mm.matrixWorld); });
+}
 
 export function lonePanel(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, y?: number): Panel {
   if (SHARE.panel) return SHARE.panel;

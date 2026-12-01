@@ -276,7 +276,7 @@ export function buildSpire(world: World, pm: PanelManager): SpireRuntime {
   let ang = Math.PI / 2;
   let y = baseY;
   const lightStep = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: new THREE.Color('#bfd4ff'), emissiveIntensity: 1.2, transparent: true, opacity: 0.85 });
-  const stepMeshes: THREE.Mesh[] = [];
+  const stepMats: THREE.Matrix4[] = [];
   const landings: { x: number; z: number; y: number; ang: number }[] = [];
   const defs = [...a.group('ascent'), ...a.group('heights'), ...a.group('sky'), ...a.group('apex')];
   const nLand = defs.length;
@@ -300,17 +300,19 @@ export function buildSpire(world: World, pm: PanelManager): SpireRuntime {
         const aa = a0 + (a1 - a0) * t;
         const sx = cx + Math.cos(aa) * orbit, sz = cz + Math.sin(aa) * orbit;
         const sy = y + (ny - y) * (st + 0.5) / (steps + 1);
-        const m = new THREE.Mesh(G.box(3.0, 0.16, 0.9, 0.03), lightStep);
-        m.position.set(sx, sy - 0.08, sz);
-        m.rotation.y = -aa;
-        a.dynamic.add(m);
-        stepMeshes.push(m);
+        stepMats.push(mtx(sx, sy - 0.08, sz, -aa));
         world.collision.addFloor({ x: sx, z: sz, hw: 1.6, hd: 0.55, rot: -aa, top: sy, bottom: -1000, surface: 'crystal', tag: 'spire.steps' });
       }
     }
     ang = nextAng;
     y = ny;
   }
+  // the steps of light: one instanced mesh (hundreds of steps, one draw)
+  const steps = new THREE.InstancedMesh(G.box(3.0, 0.16, 0.9, 0.03), lightStep, stepMats.length);
+  stepMats.forEach((m, i) => steps.setMatrixAt(i, m));
+  steps.userData.keep = true;
+  steps.frustumCulled = false;
+  a.dynamic.add(steps);
   a.topY = y;
   // the ways stand on the landings (not on the rock far below); the tower's top turns a lens
   // (landings lie one over another round the tower: each way measures from its own landing)
@@ -354,20 +356,21 @@ export function buildSpire(world: World, pm: PanelManager): SpireRuntime {
   a.setOpen = (o, instant = false) => {
     open = o;
     world.collision.setEnabledByTag('spire.steps', o);
-    stepMeshes.forEach((m, i) => {
-      m.visible = o;
-      if (o && !instant) {
-        m.scale.setScalar(0.01);
-        const delay = i * 0.03;
-        let t0 = -delay;
-        a.onUpdate((dt) => {
-          if (t0 >= 1) return;
-          t0 += dt;
-          const e = Math.max(0, Math.min(1, t0));
-          m.scale.setScalar(Math.max(0.01, e));
+    steps.visible = o;
+    if (o && !instant) {
+      // the steps grow one after another, from the bottom up
+      let t0 = 0;
+      const tmp = new THREE.Matrix4(), sc = new THREE.Matrix4();
+      a.onUpdate((dt) => {
+        if (t0 > stepMats.length * 0.03 + 1) return;
+        t0 += dt;
+        stepMats.forEach((m, i) => {
+          const e = Math.max(0.01, Math.min(1, t0 - i * 0.03));
+          steps.setMatrixAt(i, tmp.copy(m).multiply(sc.makeScale(e, e, e)));
         });
-      }
-    });
+        steps.instanceMatrix.needsUpdate = true;
+      });
+    }
     (crownGlow.material as THREE.MeshStandardMaterial).emissiveIntensity = o ? 1.6 : 0.6;
   };
   a.setOpen(false, true);

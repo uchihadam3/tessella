@@ -18,7 +18,7 @@ import { G, mtx, floorSlab, solidBox } from '../arch';
 import { M, mat } from '../materials';
 import type { Panel } from '../../puzzle/panels';
 import type { PuzzleDef } from '../../puzzle/types';
-import { type V2, frame, flat, unit, lonePanel, cellsOf, rand } from './desert';
+import { bake, type V2, frame, flat, unit, lonePanel, cellsOf, rand } from './desert';
 
 const postM = () => mat('lkPost', { color: '#5b3d2a', roughness: 0.85, detail: 0.25, scale: 1.2, pattern: 'grain' });
 
@@ -146,8 +146,8 @@ export function iceBlock(a: AreaCtx, def: PuzzleDef, C: V2, far: V2, o: IceOpts)
   const floorY = y0 + 0.08;
   // the lines cut in the block's floor
   const line = new THREE.MeshBasicMaterial({ color: '#7fa8b8' });
-  for (let k = 0; k <= h; k++) { const q = at(k - 0.5, (w - 1) / 2); const l = new THREE.Mesh(flat(new THREE.PlaneGeometry(w * cs, 0.02)), line); l.position.set(q.x, floorY, q.z); l.rotation.y = rot; a.dynamic.add(l); }
-  for (let k = 0; k <= w; k++) { const q = at((h - 1) / 2, k - 0.5); const l = new THREE.Mesh(flat(new THREE.PlaneGeometry(0.02, h * cs)), line); l.position.set(q.x, floorY, q.z); l.rotation.y = rot; a.dynamic.add(l); }
+  for (let k = 0; k <= h; k++) { const q = at(k - 0.5, (w - 1) / 2); const l = new THREE.Mesh(flat(new THREE.PlaneGeometry(w * cs, 0.02)), line); l.position.set(q.x, floorY, q.z); l.rotation.y = rot; bake(a, l); }
+  for (let k = 0; k <= w; k++) { const q = at((h - 1) / 2, k - 0.5); const l = new THREE.Mesh(flat(new THREE.PlaneGeometry(0.02, h * cs)), line); l.position.set(q.x, floorY, q.z); l.rotation.y = rot; bake(a, l); }
   // the bubbles: the path's layer right on the floor, the others higher up (in random order of look)
   const truth = (def.target ?? '').replace(/\//g, '');
   const drawings = [truth.replace(/[^0]/g, '1'), ...o.layers.map((l) => l.replace(/\//g, '').replace(/W/g, '1'))];
@@ -176,7 +176,7 @@ export function iceBlock(a: AreaCtx, def: PuzzleDef, C: V2, far: V2, o: IceOpts)
     const c = new THREE.Mesh(new THREE.BoxGeometry(cs * 1.02, T * 0.98, cs * 1.02), crack);
     c.position.set(q.x, y0 + 0.05 + T / 2, q.z);
     c.rotation.y = rot;
-    a.dynamic.add(c);
+    bake(a, c);
   }
   // the wells: a hole bored through the block
   for (const i of cellsOf(def).wells) {

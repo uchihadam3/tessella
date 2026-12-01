@@ -321,14 +321,77 @@ export class AreaCtx implements AreaRuntime {
     this.updaters.push(fn);
   }
 
+  /** the area's small moving things, in cells of the ground: a cell far from the camera is not drawn */
+  private cells: { g: THREE.Group; x: number; z: number; r: number }[] = [];
+  private lowBatch: { m: THREE.Mesh; x: number; z: number; r: number }[] = [];
+  private centre = new THREE.Vector3();
+  private radius = 0;
+  private cullT = 0;
+  private far = false;
+  private lag = 0;
+  private skip = 0;
+
   update(dt: number, t: number) {
     for (const d of this.doors.values()) d.update(dt);
     this.totem?.update(dt, t);
+    // far away, the area's own animations run a few times a second only (nobody sees them closely)
+    if ((this.cullT -= dt) <= 0) {
+      this.cullT = 0.25;
+      const cam = this.world.camPos;
+      for (const c of this.cells) {
+        const show = Math.hypot(cam.x - c.x, cam.z - c.z) < 95 + c.r;
+        if (c.g.visible !== show) { c.g.visible = show; c.g.matrixWorldAutoUpdate = show; }
+      }
+      // the merged still things: low ones far away are not drawn (tall ones are landmarks)
+      for (const b of this.lowBatch) b.m.visible = Math.hypot(cam.x - b.x, cam.z - b.z) - b.r < 240;
+      this.far = this.radius > 0 && Math.hypot(cam.x - this.centre.x, cam.z - this.centre.z) > this.radius + 160;
+    }
+    if (this.far) {
+      this.lag += dt;
+      if (++this.skip % 8) return;
+      dt = this.lag;
+      this.lag = 0;
+    }
     for (const u of this.updaters) u(dt, t);
   }
 
   finalize(): AreaRuntime {
     this.world.root.add(this.build.batch.finalize());
+    // sort the small things into cells (30 m): big ones (beams, sails, towers' lamps) stay always drawn
+    const box = new THREE.Box3(), sph = new THREE.Sphere();
+    const byCell = new Map<string, { g: THREE.Group; items: THREE.Box3 }>();
+    const all = new THREE.Box3();
+    for (const o of [...this.dynamic.children]) {
+      box.setFromObject(o);
+      if (box.isEmpty()) continue;
+      all.union(box);
+      box.getBoundingSphere(sph);
+      if (sph.radius > 7 || o.userData.keep) continue;
+      const key = `${Math.floor(sph.center.x / 30)},${Math.floor(sph.center.z / 30)}`;
+      let c = byCell.get(key);
+      if (!c) {
+        c = { g: new THREE.Group(), items: new THREE.Box3() };
+        c.g.userData.castAs = 'bad';
+        byCell.set(key, c);
+        this.dynamic.add(c.g);
+      }
+      c.items.union(box);
+      c.g.add(o);
+    }
+    for (const c of byCell.values()) {
+      c.items.getBoundingSphere(sph);
+      this.cells.push({ g: c.g, x: sph.center.x, z: sph.center.z, r: sph.radius });
+    }
+    if (!all.isEmpty()) { all.getBoundingSphere(sph); this.centre.copy(sph.center); this.radius = sph.radius; }
+    for (const m of this.build.batch.group.children as THREE.Mesh[]) {
+      const geo = m.geometry;
+      if (!geo) continue;
+      geo.computeBoundingBox();
+      const bb = geo.boundingBox!;
+      if (bb.max.y - bb.min.y > 14) continue;
+      bb.getBoundingSphere(sph);
+      this.lowBatch.push({ m, x: sph.center.x, z: sph.center.z, r: sph.radius });
+    }
     return this;
   }
 

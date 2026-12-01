@@ -21,7 +21,7 @@ import { G, mtx, floorSlab } from '../arch';
 import { M, mat } from '../materials';
 import type { Panel } from '../../puzzle/panels';
 import type { PuzzleDef } from '../../puzzle/types';
-import { type V2, frame, flat, unit, lonePanel, pathOrder, cellsOf, rand, levelOver } from './desert';
+import { bake, type V2, frame, flat, unit, lonePanel, pathOrder, cellsOf, rand, levelOver } from './desert';
 
 export const COLOURS: Record<string, string> = { N: '#ff3b30', E: '#34c759', S: '#ffcc00', W: '#3a8bff' };
 const rockM = () => mat('cliffRock', { color: '#8d8a82', roughness: 0.95, detail: 0.45, scale: 1.1 });
@@ -293,7 +293,7 @@ export function foamStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, fa
         const s = new THREE.Mesh(new THREE.SphereGeometry(cs * (0.7 + rnd() * 0.25), 10, 8), mist);
         s.position.set(q.x + (rnd() - 0.5) * cs * 0.4, 0.6 + rnd() * 0.6, q.z + (rnd() - 0.5) * cs * 0.4);
         s.scale.y = 0.6;
-        a.dynamic.add(s);
+        bake(a, s);
       }
     }
   }
@@ -377,7 +377,7 @@ export function flashWall(a: AreaCtx, def: PuzzleDef, lens: Lens, Wc: V2, o: { r
         s.position.set(Wc.x + right.x * lx + toL.x * (0.5 + rnd() * 0.3), ly + (rnd() - 0.5) * 0.2, Wc.z + right.z * lx + toL.z * (0.5 + rnd() * 0.3));
         s.scale.z = 0.5;
         s.rotation.y = rot;
-        a.dynamic.add(s);
+        bake(a, s);
       }
     }
   }

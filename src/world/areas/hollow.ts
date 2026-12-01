@@ -55,52 +55,58 @@ function drawnPath(def: PuzzleDef, state: Uint8Array): number[] | null {
   return out;
 }
 
-/** a bed of crystals over the grid at A (row 0 towards far); returns their materials, one a cell */
-function crystalBed(a: AreaCtx, def: PuzzleDef, A: V2, far: V2, y: number, cs: number, broken: (i: number) => boolean): THREE.MeshStandardMaterial[] {
+/** lights that can be set one by one (one instanced mesh: few draw calls) */
+interface Lights { set(k: number, c: THREE.Color): void; dark(): void; n: number }
+const OFF = new THREE.Color('#2e2c40');
+function lights(a: AreaCtx, geo: THREE.BufferGeometry, mats: THREE.Matrix4[]): Lights {
+  const im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }), Math.max(1, mats.length));
+  im.count = mats.length;
+  mats.forEach((m, k) => { im.setMatrixAt(k, m); im.setColorAt(k, OFF); });
+  if (im.instanceColor) im.instanceColor.needsUpdate = true;
+  a.dynamic.add(im);
+  const bright = new THREE.Color();
+  return {
+    n: mats.length,
+    set(k, c) { if (k < 0 || k >= mats.length) return; im.setColorAt(k, bright.copy(c).multiplyScalar(1.8)); im.instanceColor!.needsUpdate = true; },
+    dark() { for (let k = 0; k < mats.length; k++) im.setColorAt(k, OFF); if (im.instanceColor) im.instanceColor.needsUpdate = true; },
+  };
+}
+
+/** a bed of crystals over the grid at A (row 0 towards far); returns them, one a cell (-1: none) */
+function crystalBed(a: AreaCtx, def: PuzzleDef, A: V2, far: V2, y: number, cs: number, broken: (i: number) => boolean): { l: Lights; slot: number[] } {
   const w = def.w, h = def.h;
   const v = unit(far), rot = Math.atan2(-v.x, -v.z);
   floorSlab(a.build, mat('hlDais', { color: '#2c2a3c', roughness: 0.5, detail: 0.2, scale: 2 }), A.x, y + 0.25, A.z, w * cs + 0.6, h * cs + 0.6, rot, 0.3, 'crystal');
   const at = frame(w, h, A, v, cs);
   const geo = new THREE.OctahedronGeometry(cs * 0.3, 0);
-  const mats: THREE.MeshStandardMaterial[] = [];
+  const mats: THREE.Matrix4[] = [];
+  const slot: number[] = [];
   const { wells } = cellsOf(def);
   for (let i = 0; i < w * h; i++) {
     const q = at(Math.floor(i / w), i % w);
-    const m = new THREE.MeshStandardMaterial({ color: '#3d3a55', emissive: '#000000', emissiveIntensity: 2.2, roughness: 0.25, metalness: 0.1 });
-    mats.push(m);
+    slot.push(-1);
     if (wells.includes(i)) {
       a.build.batch.add(G.cyl(cs * 0.3, cs * 0.34, 0.18, 12), mat('hlWell', { color: '#8a6bff', roughness: 0.3 }), mtx(q.x, y + 0.34, q.z));
       continue;
     }
     if (broken(i)) {
-      // a broken crystal: a stump
       a.build.batch.add(new THREE.CylinderGeometry(cs * 0.08, cs * 0.16, cs * 0.18, 5), mat('hlStump', { color: '#2a283a', roughness: 0.7 }), mtx(q.x, y + 0.34, q.z));
       continue;
     }
-    const c = new THREE.Mesh(geo, m);
-    c.position.set(q.x, y + 0.4 + cs * 0.28, q.z);
-    c.scale.y = 1.7;
-    c.rotation.y = (i * 0.7) % 3;
-    a.dynamic.add(c);
+    slot[i] = mats.length;
+    mats.push(mtx(q.x, y + 0.4 + cs * 0.28, q.z, (i * 0.7) % 3, 1, 1.7, 1));
   }
   a.exclude(A.x, A.z, (Math.max(w, h) * cs) / 2 + 1.5);
-  return mats;
+  return { l: lights(a, geo, mats), slot };
 }
 
-/** a pillar of n crystal rings at C; returns their materials, bottom first */
-function ringPillar(a: AreaCtx, C: V2, y: number, n: number): THREE.MeshStandardMaterial[] {
+/** a pillar of n crystal rings at C; returns them, bottom first */
+function ringPillar(a: AreaCtx, C: V2, y: number, n: number): Lights {
   a.build.batch.add(G.cyl(0.12, 0.16, n * 0.34 + 0.8, 10), mat('hlCore', { color: '#24222f', roughness: 0.5 }), mtx(C.x, y + (n * 0.34 + 0.8) / 2, C.z));
   a.world.collision.addBlocker({ x: C.x, z: C.z, r: 0.5, y0: y - 1, y1: y + n * 0.34 + 1 });
-  const mats: THREE.MeshStandardMaterial[] = [];
-  for (let k = 0; k < n; k++) {
-    const m = new THREE.MeshStandardMaterial({ color: '#3d3a55', emissive: '#000000', emissiveIntensity: 2.2, roughness: 0.25 });
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.08, 8, 20).rotateX(Math.PI / 2), m);
-    ring.position.set(C.x, y + 0.5 + k * 0.34, C.z);
-    a.dynamic.add(ring);
-    mats.push(m);
-  }
+  const mats = Array.from({ length: n }, (_, k) => mtx(C.x, y + 0.5 + k * 0.34, C.z));
   a.exclude(C.x, C.z, 2);
-  return mats;
+  return lights(a, new THREE.TorusGeometry(0.36, 0.08, 8, 20).rotateX(Math.PI / 2), mats);
 }
 
 /** a panel whose wrong (but well-formed) answers the cave echoes, as `o` says */
@@ -119,7 +125,7 @@ export function echoStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, fa
   // the echo: a list of (time, what to light)
   let events: { t: number; fn: () => void }[] = [];
   let clock = 0;
-  const allDark = () => { bed?.forEach((m) => m.emissive.copy(DARK)); pillar?.forEach((m) => m.emissive.copy(DARK)); };
+  const allDark = () => { bed?.l.dark(); pillar?.dark(); };
   panel.onFailed.push((p) => {
     const path = drawnPath(def, p.state);
     if (!path) return;
@@ -138,13 +144,13 @@ export function echoStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, fa
         const target = mapCell(i);
         if (broken(target)) continue;
         const right = on(i);
-        events.push({ t: t0 + k * 0.16, fn: () => { bed[target].emissive.copy(right ? RIGHT : WRONG); audio.tile(right, 0, 0, 1, 1, 'echo'); } });
+        events.push({ t: t0 + k * 0.16, fn: () => { bed.l.set(bed.slot[target], right ? RIGHT : WRONG); audio.tile(right, 0, 0, 1, 1, 'echo'); } });
         k++;
       }
     }
     if (pillar) {
       const n = o.show === 'misses' ? inner.filter((i) => !on(i)).length : inner.filter((i) => on(i)).length;
-      for (let k = 0; k < n; k++) events.push({ t: t0 + (bed ? inner.length * 0.16 : 0) + k * 0.22, fn: () => pillar[k].emissive.copy(o.show === 'misses' ? WRONG : RIGHT) });
+      for (let k = 0; k < n; k++) events.push({ t: t0 + (bed ? inner.length * 0.16 : 0) + k * 0.22, fn: () => pillar.set(k, o.show === 'misses' ? WRONG : RIGHT) });
     }
     // and the echo dies away
     events.push({ t: t0 + 14, fn: allDark });

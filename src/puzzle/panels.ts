@@ -572,7 +572,15 @@ export class PanelManager {
     for (const p of this.panels) {
       const d2 = p.view.root.position.distanceToSquared(cp);
       if (p === this.engaged || d2 < 60 * 60) p.view.update(dt, time);
-      if (doLod && p !== this.engaged) p.view.setResolution(this.lodFor(p, d2));
+      if (doLod && p !== this.engaged) {
+        p.view.setResolution(this.lodFor(p, d2));
+        // far panels are not drawn at all (a panel is a speck beyond a hundred metres)
+        p.view.root.visible = d2 < 120 * 120;
+      }
+    }
+    if (doLod) for (const c of this.cables) {
+      const s = c.mesh.geometry.boundingSphere ?? (c.mesh.geometry.computeBoundingSphere(), c.mesh.geometry.boundingSphere!);
+      c.mesh.visible = s.center.distanceTo(cp) < 130 + s.radius;
     }
   }
 

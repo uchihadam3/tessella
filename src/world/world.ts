@@ -113,7 +113,11 @@ export class World {
     this.updaters.push(fn);
   }
 
+  /** where the camera was last frame (the areas leave out their small things far from it) */
+  readonly camPos = new THREE.Vector3();
+
   update(dt: number, t: number, focus: THREE.Vector3) {
+    this.camPos.copy(focus);
     windUniforms.uTime.value = t;
     this.sky.update(dt, t, focus);
     const s = this.sky.current();

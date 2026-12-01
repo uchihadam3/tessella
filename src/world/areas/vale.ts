@@ -23,7 +23,14 @@ import type { PuzzleDef } from '../../puzzle/types';
 import { type V2, unit, lonePanel, cellsOf, rand } from './desert';
 
 const cardM = () => mat('vCard', { color: '#d9c08f', roughness: 0.85, detail: 0.15, scale: 3 });
-const holeM = () => new THREE.MeshBasicMaterial({ color: '#17110b' });
+const HOLE = new THREE.MeshBasicMaterial({ color: '#17110b' });
+const holeM = () => HOLE;
+
+/** a still object put into the area's merged geometry (few draw calls), not drawn on its own */
+function bake(a: AreaCtx, o: THREE.Object3D) {
+  o.updateMatrixWorld(true);
+  o.traverse((m) => { const mm = m as THREE.Mesh; if (mm.isMesh) a.build.batch.add(mm.geometry, mm.material as THREE.Material, mm.matrixWorld); });
+}
 const brassM = () => mat('vBrass', { color: '#e0b04a', roughness: 0.35, metalness: 0.6, detail: 0.1, scale: 2 });
 const ironM = () => mat('vIron', { color: '#8e9aa6', roughness: 0.45, metalness: 0.55, detail: 0.15, scale: 2 });
 const timberM = () => mat('vTimber', { color: '#5a4029', roughness: 0.85, detail: 0.25, scale: 1.2, pattern: 'grain' });
@@ -80,7 +87,7 @@ export function cardRack(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, cs = 0.3
     const card = cardMesh(def, r, cs);
     card.position.set(C.x, y0 + H + 0.9 - (r + 0.5) * cs * 1.7, C.z);
     card.rotation.y = rot;
-    a.dynamic.add(card);
+    bake(a, card);
   }
   a.exclude(C.x, C.z, 3);
 }
@@ -95,7 +102,7 @@ export function scatterCards(a: AreaCtx, def: PuzzleDef, spots: (V2 | null)[], f
     // lying on the grass, turned any way; face down if flipped
     card.rotation.set(-Math.PI / 2 + (flips[r] === 'F' ? Math.PI : 0), 0, rnd() * Math.PI * 2);
     card.position.set(q.x, y + 0.05, q.z);
-    a.dynamic.add(card);
+    bake(a, card);
     a.exclude(q.x, q.z, 1.6);
   });
 }
@@ -287,11 +294,9 @@ export function gearWall(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: GearO
       g.position.set(q.x, q.y, q.z);
       g.rotation.y = rot;
       g.castShadow = true;
-      const holder = new THREE.Group();
-      holder.add(g);
-      a.dynamic.add(holder);
       g.rotation.z = (r * 7 + c * 3) * 0.3;
-      if (turning.has(i)) spinning.push({ m: g, dir });
+      if (turning.has(i)) { a.dynamic.add(g); spinning.push({ m: g, dir }); }
+      else bake(a, g);
     }
     if ('ABX'.includes(ch)) {
       // a well: the sails' shaft or the millstone's — a big hub
@@ -299,7 +304,7 @@ export function gearWall(a: AreaCtx, def: PuzzleDef, C: V2, toward: V2, o: GearO
       const hub = new THREE.Mesh(hubGeo, mat('vHub', { color: '#2b2f33', roughness: 0.4, metalness: 0.8 }));
       hub.position.set(q.x, q.y, q.z);
       hub.rotation.y = rot;
-      a.dynamic.add(hub);
+      bake(a, hub);
     }
   }
   if (spinning.length) a.onUpdate((dt) => { for (const s of spinning) s.m.rotation.z += s.dir * dt * 0.9; });

@@ -247,7 +247,7 @@ faz sentido quando se percebe o truque — e o truque de cada um é diferente. N
 | 9 | avenida | **o rastro**: pegadas de um bicho de um poço d'água ao outro; o vento cobriu um trecho (deduzir) |
 | 10 | pátio | **só a água vê**: um muro liso; as pedras quase rentes, da cor do muro, só mostram os fundos escuros — e só no reflexo |
 | 11 | pátio | **o vidro vermelho**: uma parede rabiscada de vermelho; pelo vidro vermelho de uma janela, só o caminho fica |
-| 12 | pátio | **a mica**: areia clara; nas casas do caminho, lascas de mica que só brilham para quem está do lado oposto ao sol, na altura dele |
+| 12 | pátio | **a anamorfose**: em volta de uma coluna de bronze polido, o caminho pintado no chão todo esticado em arco; só no reflexo da coluna ele se endireita (vista de onde está o painel) |
 | 13 | pátio | **a água**: canais com comportas; a água corre por todos os abertos, até becos; o caminho é por onde ela chega ao outro poço |
 | 14 | pátio | **os furos**: dois muros furados; de um ponto só os furos se alinham e o céu aparece |
 | 15 | pátio | **as peças**: blocos sobre hastes, espalhados; de um ponto só se encaixam no caminho |

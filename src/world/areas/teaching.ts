@@ -14,7 +14,7 @@ import type { AreaId } from '../../data/areas';
 import { rng } from '../noise';
 import { audio } from '../../audio';
 import { lonePanel, pathOrder } from './desert';
-import { hoodStation, pergolaStation, cableStation, mirageStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, glintStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
+import { hoodStation, pergolaStation, cableStation, mirageStation, swayStation, tracksStation, mirrorHalfStation, redGlassStation, glintStation, anamorphStation, channelsStation, pierceStation, ruinsAlignStation, mazeStation } from './desert';
 import { DESERT_SEEN } from '../../data/puzzles/mosaic';
 import { fieldStation } from './terraces';
 import { socketStation, piecesStation, placePieces, railsStation, crane, pit } from './quarry';
@@ -588,7 +588,7 @@ export function buildMosaic(world: World, pm: PanelManager): AreaCtx {
   const court = [
     mirrorHalfStation(a, cd[0], 'court', L(2.6, 10.6), nR, L(-2, 15.6), nR, sand, cy),
     redGlassStation(a, cd[1], 'court', L(-11.2, 10.4), nR, L(-15, 14.6), nR, L(-15, 9.4), sand, cy),
-    glintStation(a, cd[2], 'court', L(-7.2, -11.4), R, L(-10.5, -14.2), R, sand, sandS, cy),
+    anamorphStation(a, cd[2], 'court', L(-7.2, -11.4), R, L(-10.5, -14.2), sand, cy),
     channelsStation(a, cd[3], 'court', L(0.4, -5), nF, L(5, -5), F, sand, cy),
     pierceStation(a, cd[4], 'court', L(13, 6.2), R, new THREE.Vector3(L(15.2, 7.6).x, cy + 1.62, L(15.2, 7.6).z), R, sand, cy, { tilt: 0.3 }),
     ruinsAlignStation(a, cd[5], 'court', L(-11.2, -2.6), nF, new THREE.Vector3(L(-13.8, -1.4).x, cy + 1.62, L(-13.8, -1.4).z), nR, mat('ruinBlock', { color: '#8c6c49', roughness: 0.9, detail: 0.25, scale: 1.4 }), M.iron(), cy, { kMax: 1.3 }),

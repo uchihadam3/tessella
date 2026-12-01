@@ -1426,3 +1426,98 @@ export function mazeStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, fa
   panel.view.root.userData.clue = { x: at(Math.floor(wells[0] / def.w), wells[0] % def.w).x, z: at(Math.floor(wells[0] / def.w), wells[0] % def.w).z, tx: A.x, tz: A.z, floor: fy, walk: pathOrder(def).map((i) => at(Math.floor(i / def.w), i % def.w)) };
   return panel;
 }
+
+// ───────────────────────── the bronze cylinder (anamorphosis) ─────────────────────────
+
+const anaVert = /* glsl */ `
+varying vec3 vW; varying vec3 vN;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`;
+const anaFrag = /* glsl */ `
+uniform sampler2D uMap;
+uniform vec2 uMin;
+uniform float uSize, uFloor;
+varying vec3 vW; varying vec3 vN;
+void main() {
+  vec3 I = normalize(vW - cameraPosition);
+  vec3 R = reflect(I, normalize(vN));
+  vec3 col;
+  if (R.y < -0.01) {
+    vec3 F = vW + R * ((uFloor - vW.y) / R.y);
+    vec2 uv = (F.xz - uMin) / uSize;
+    vec3 sand = vec3(0.86, 0.72, 0.52);
+    vec4 p = (uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) ? texture2D(uMap, vec2(uv.x, 1.0 - uv.y)) : vec4(0.0);
+    col = mix(sand, p.rgb, p.a);
+  } else col = mix(vec3(0.95, 0.82, 0.7), vec3(0.55, 0.65, 0.85), clamp(R.y * 2.0, 0.0, 1.0));
+  // polished bronze
+  float fres = pow(1.0 - abs(dot(-I, normalize(vN))), 3.0);
+  gl_FragColor = vec4(col * vec3(0.92, 0.7, 0.45) * 0.78 + vec3(0.05, 0.03, 0.01) + fres * 0.12, 1.0);
+}`;
+
+/**
+ * Cylindrical anamorphosis: round a polished bronze column at A the path is painted on the floor all
+ * smeared into an arc — nonsense looked at directly. Seen in the column, from where the panel is, the
+ * reflection puts it straight again: the grid, the path, the wells.
+ */
+export function anamorphStation(a: AreaCtx, def: PuzzleDef, group: string, P: V2, face: V2, A: V2, stone: THREE.Material, y: number): Panel {
+  const v = unit({ x: P.x - A.x, z: P.z - A.z });
+  const right = { x: v.z, z: -v.x };
+  const rc = 0.42, Hc = 1.7, eyeD = 3.3, eyeH = 1.62;
+  const floorY = y + 0.06;
+  const E = new THREE.Vector3(A.x + v.x * eyeD, floorY + eyeH, A.z + v.z * eyeD);
+  const { on, wells } = cellsOf(def);
+  const w = def.w, h = def.h;
+  // where on the floor each point of the column shows (seen from E)
+  const phiMax = 1.05, h0 = 0.22, h1 = 1.2;
+  const hits: { x: number; z: number; i: number }[] = [];
+  const NS = 700, NH = 420;
+  for (let s = 0; s < NS; s++) for (let t = 0; t < NH; t++) {
+    const fx = (s + 0.5) / NS, fy = (t + 0.5) / NH;
+    const phi = -phiMax + fx * 2 * phiMax;
+    const hh = h1 - fy * (h1 - h0);
+    const n = new THREE.Vector3(v.x * Math.cos(phi) + right.x * Math.sin(phi), 0, v.z * Math.cos(phi) + right.z * Math.sin(phi));
+    const Pc = new THREE.Vector3(A.x + n.x * rc, floorY + hh, A.z + n.z * rc);
+    const I = Pc.clone().sub(E).normalize();
+    const R = I.clone().sub(n.clone().multiplyScalar(2 * I.dot(n)));
+    if (R.y > -0.02) continue;
+    const F = Pc.clone().add(R.multiplyScalar((floorY - Pc.y) / R.y));
+    const c = Math.min(w - 1, Math.floor(fx * w)), r = Math.min(h - 1, Math.floor(fy * h));
+    // (a thin gap between the cells, as on the panel)
+    const gx = fx * w - Math.floor(fx * w), gy = fy * h - Math.floor(fy * h);
+    if (gx < 0.08 || gx > 0.92 || gy < 0.08 || gy > 0.92) continue;
+    hits.push({ x: F.x, z: F.z, i: r * w + c });
+  }
+  let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity;
+  for (const p of hits) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z); }
+  const size = Math.max(maxX - minX, maxZ - minZ, 2 * rc) + 1.2;
+  const mn = { x: (minX + maxX) / 2 - size / 2, z: (minZ + maxZ) / 2 - size / 2 };
+  const px = 1024;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = px;
+  const g = cv.getContext('2d')!;
+  g.clearRect(0, 0, px, px);
+  for (const p of hits) {
+    const lit = on(p.i), well = wells.includes(p.i);
+    if (!lit && !well) continue;
+    g.fillStyle = well ? '#2b5fa8' : '#7a2414';
+    const X = ((p.x - mn.x) / size) * px, Z = ((p.z - mn.z) / size) * px;
+    g.fillRect(X - 1.5, Z - 1.5, 3, 3);
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  // the floor: sand with the smeared painting
+  floorSlab(a.build, stone, mn.x + size / 2, y, mn.z + size / 2, size + 0.6, size + 0.6, 0, 0.3, 'sand');
+  const paint = new THREE.Mesh(flat(new THREE.PlaneGeometry(size, size)), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.95, depthWrite: false }));
+  paint.position.set(mn.x + size / 2, floorY + 0.004, mn.z + size / 2);
+  a.dynamic.add(paint);
+  // the bronze column, mirroring the floor
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(rc, rc, Hc, 64, 1), new THREE.ShaderMaterial({ uniforms: { uMap: { value: tex }, uMin: { value: new THREE.Vector2(mn.x, mn.z) }, uSize: { value: size }, uFloor: { value: floorY } }, vertexShader: anaVert, fragmentShader: anaFrag }));
+  col.position.set(A.x, floorY + Hc / 2, A.z);
+  a.dynamic.add(col);
+  a.build.batch.add(G.cyl(rc + 0.08, rc + 0.12, 0.12, 24), stone, mtx(A.x, floorY + 0.06, A.z));
+  a.build.batch.add(G.cyl(rc + 0.06, rc + 0.06, 0.1, 24), stone, mtx(A.x, floorY + Hc + 0.05, A.z));
+  a.world.collision.addBlocker({ x: A.x, z: A.z, r: rc + 0.15, y0: floorY - 1, y1: floorY + Hc + 0.2 });
+  a.exclude(A.x, A.z, size / 2 + 1.5);
+  const panel = lonePanel(a, def, group, P, face, y);
+  panel.view.root.userData.clue = { x: E.x, z: E.z, tx: A.x, tz: A.z, up: floorY + 0.7 };
+  return panel;
+}

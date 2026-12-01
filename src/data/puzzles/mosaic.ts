@@ -162,7 +162,7 @@ const P: AreaPuzzles = {
       target: '11110/10010/10001/11001/01111',
       targetDisplay: 'world',
       difficulty: 5,
-      note: 'Um canteiro de areia clara. Nas casas do caminho há mica: cada lasca só brilha para quem está do lado oposto ao sol, na altura certa.',
+      note: 'Em volta de uma coluna de bronze polido, uma pintura toda esticada em arco no chão. Olhando direto, não faz sentido; no reflexo da coluna, ela se endireita.',
     }),
     puzzle('mosaic.court.4', {
       grid: `
